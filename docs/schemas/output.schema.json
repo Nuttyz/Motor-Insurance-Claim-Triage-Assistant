@@ -1,0 +1,621 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AssessmentReference": {
+      "additionalProperties": false,
+      "properties": {
+        "output_pointer": {
+          "maxLength": 1024,
+          "pattern": "^/",
+          "title": "Output Pointer",
+          "type": "string"
+        },
+        "source_rule_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 21,
+          "title": "Source Rule Ids",
+          "type": "array"
+        },
+        "interpretation_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Interpretation Ids",
+          "type": "array"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "maxItems": 100,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "output_pointer"
+      ],
+      "title": "AssessmentReference",
+      "type": "object"
+    },
+    "ConfidenceScores": {
+      "additionalProperties": false,
+      "properties": {
+        "High": {
+          "const": 3,
+          "title": "High",
+          "type": "integer"
+        },
+        "Medium": {
+          "const": 2,
+          "title": "Medium",
+          "type": "integer"
+        },
+        "Low": {
+          "const": 1,
+          "title": "Low",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "title": "ConfidenceScores",
+      "type": "object"
+    },
+    "EffectivePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "registry_fingerprint": {
+          "title": "Registry Fingerprint",
+          "type": "string"
+        },
+        "source_policy_version": {
+          "title": "Source Policy Version",
+          "type": "string"
+        },
+        "interpretation_version": {
+          "title": "Interpretation Version",
+          "type": "string"
+        },
+        "operational": {
+          "$ref": "#/$defs/OperationalPolicy"
+        },
+        "repeated_claims_threshold": {
+          "exclusiveMinimum": 0,
+          "title": "Repeated Claims Threshold",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "registry_fingerprint",
+        "source_policy_version",
+        "interpretation_version",
+        "operational",
+        "repeated_claims_threshold"
+      ],
+      "title": "EffectivePolicy",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "source_pointer": {
+          "maxLength": 1024,
+          "pattern": "^/",
+          "title": "Source Pointer",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        }
+      },
+      "required": [
+        "source_pointer"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "OperationalPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "police_report_satisfies_incident_report": {
+          "const": true,
+          "title": "Police Report Satisfies Incident Report",
+          "type": "boolean"
+        },
+        "theft_damage_photos_required": {
+          "const": false,
+          "title": "Theft Damage Photos Required",
+          "type": "boolean"
+        },
+        "theft_photo_remark": {
+          "minLength": 1,
+          "title": "Theft Photo Remark",
+          "type": "string"
+        },
+        "third_party_evidence_subject": {
+          "const": "third_party_vehicle",
+          "title": "Third Party Evidence Subject",
+          "type": "string"
+        },
+        "shared_evidence_subject": {
+          "const": "both_vehicles",
+          "title": "Shared Evidence Subject",
+          "type": "string"
+        },
+        "late_submission_limit_days": {
+          "const": 30,
+          "title": "Late Submission Limit Days",
+          "type": "integer"
+        },
+        "unknown_late_reason_route": {
+          "const": "Manual review",
+          "title": "Unknown Late Reason Route",
+          "type": "string"
+        },
+        "repeated_claims_default_threshold": {
+          "exclusiveMinimum": 0,
+          "title": "Repeated Claims Default Threshold",
+          "type": "integer"
+        },
+        "history_window_months": {
+          "const": 12,
+          "title": "History Window Months",
+          "type": "integer"
+        },
+        "exclude_current_claim": {
+          "const": true,
+          "title": "Exclude Current Claim",
+          "type": "boolean"
+        },
+        "history_anchor": {
+          "const": "claim_submitted_date",
+          "title": "History Anchor",
+          "type": "string"
+        },
+        "route_precedence": {
+          "items": {
+            "enum": [
+              "Standard processing",
+              "Manual review",
+              "Fraud review",
+              "Rejection review"
+            ],
+            "type": "string"
+          },
+          "title": "Route Precedence",
+          "type": "array"
+        },
+        "confidence_scores": {
+          "$ref": "#/$defs/ConfidenceScores"
+        },
+        "human_final_decision_required": {
+          "const": true,
+          "title": "Human Final Decision Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "police_report_satisfies_incident_report",
+        "theft_damage_photos_required",
+        "theft_photo_remark",
+        "third_party_evidence_subject",
+        "shared_evidence_subject",
+        "late_submission_limit_days",
+        "unknown_late_reason_route",
+        "repeated_claims_default_threshold",
+        "history_window_months",
+        "exclude_current_claim",
+        "history_anchor",
+        "route_precedence",
+        "confidence_scores",
+        "human_final_decision_required"
+      ],
+      "title": "OperationalPolicy",
+      "type": "object"
+    },
+    "RunMetadata": {
+      "additionalProperties": false,
+      "description": "Application-owned audit fields, not fields for an LLM to invent.",
+      "properties": {
+        "contract_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "claim_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/EffectivePolicy"
+        },
+        "effective_policy_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Effective Policy Fingerprint",
+          "type": "string"
+        },
+        "processing_status": {
+          "enum": [
+            "completed",
+            "degraded",
+            "replay"
+          ],
+          "title": "Processing Status",
+          "type": "string"
+        },
+        "generation_mode": {
+          "enum": [
+            "live_llm",
+            "deterministic_fallback",
+            "saved_output_replay"
+          ],
+          "title": "Generation Mode",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "model_name": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Name"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "provider_requests": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Provider Requests",
+          "type": "integer"
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Ms"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TokenUsage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "prior_claims_12m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prior Claims 12M"
+        },
+        "fallback_reason": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Reason"
+        },
+        "replayed_from_run_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replayed From Run Id"
+        },
+        "human_review_required": {
+          "const": true,
+          "default": true,
+          "title": "Human Review Required",
+          "type": "boolean"
+        },
+        "references": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AssessmentReference"
+          },
+          "maxItems": 100,
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "run_id",
+        "generated_at",
+        "policy",
+        "effective_policy_fingerprint",
+        "processing_status",
+        "generation_mode"
+      ],
+      "title": "RunMetadata",
+      "type": "object"
+    },
+    "TokenUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "total_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Tokens"
+        }
+      },
+      "title": "TokenUsage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "claim_summary": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Claim Summary",
+      "type": "string"
+    },
+    "initial_coverage_assessment": {
+      "enum": [
+        "Likely covered",
+        "Possibly covered",
+        "Not covered",
+        "Cannot determine"
+      ],
+      "title": "Initial Coverage Assessment",
+      "type": "string"
+    },
+    "missing_information": {
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "risk_flags": {
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Risk Flags",
+      "type": "array"
+    },
+    "recommended_routing": {
+      "enum": [
+        "Standard processing",
+        "Manual review",
+        "Fraud review",
+        "Rejection review"
+      ],
+      "title": "Recommended Routing",
+      "type": "string"
+    },
+    "reasoning": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reasoning",
+      "type": "string"
+    },
+    "confidence_level": {
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "title": "Confidence Level",
+      "type": "string"
+    },
+    "confidence_score": {
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Confidence Score",
+      "type": "integer"
+    },
+    "confidence_rationale": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Confidence Rationale",
+      "type": "string"
+    },
+    "remarks": {
+      "default": [],
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Remarks",
+      "type": "array"
+    },
+    "metadata": {
+      "$ref": "#/$defs/RunMetadata"
+    }
+  },
+  "required": [
+    "claim_summary",
+    "initial_coverage_assessment",
+    "missing_information",
+    "risk_flags",
+    "recommended_routing",
+    "reasoning",
+    "confidence_level",
+    "confidence_score",
+    "confidence_rationale",
+    "metadata"
+  ],
+  "title": "TriageOutput",
+  "type": "object"
+}

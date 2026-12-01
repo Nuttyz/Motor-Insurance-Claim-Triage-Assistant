@@ -1,0 +1,496 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ClaimHistory": {
+      "additionalProperties": false,
+      "description": "A summary count is explicitly PRIOR claims; an unknown scope stays unknown.",
+      "properties": {
+        "prior_claim_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prior Claim Count"
+        },
+        "observation_window_months": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observation Window Months"
+        },
+        "as_of_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of Date"
+        },
+        "claim_records": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ClaimRecord"
+              },
+              "maxItems": 500,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Records"
+        },
+        "records_completeness": {
+          "default": "unknown",
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ],
+          "title": "Records Completeness",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "ClaimHistory",
+      "type": "object"
+    },
+    "ClaimRecord": {
+      "additionalProperties": false,
+      "description": "Raw history can include the current claim; the rule engine must exclude it.",
+      "properties": {
+        "claim_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "submitted_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Submitted Date"
+        }
+      },
+      "required": [
+        "claim_id"
+      ],
+      "title": "ClaimRecord",
+      "type": "object"
+    },
+    "DocumentEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_type": {
+          "enum": [
+            "claim_form",
+            "driving_license",
+            "vehicle_registration",
+            "damage_photos",
+            "incident_report",
+            "police_report",
+            "third_party_contact",
+            "damage_evidence",
+            "other"
+          ],
+          "title": "Document Type",
+          "type": "string"
+        },
+        "original_label": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Label"
+        },
+        "status": {
+          "default": "submitted",
+          "enum": [
+            "submitted",
+            "missing",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "quality": {
+          "default": "not_assessed",
+          "enum": [
+            "adequate",
+            "unclear",
+            "not_assessed"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "subject": {
+          "default": "unknown",
+          "enum": [
+            "customer_vehicle",
+            "third_party_vehicle",
+            "both_vehicles",
+            "unknown"
+          ],
+          "title": "Subject",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_type"
+      ],
+      "title": "DocumentEvidence",
+      "type": "object"
+    },
+    "FieldProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "field_pointer": {
+          "maxLength": 1024,
+          "pattern": "^/",
+          "title": "Field Pointer",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "source_provided",
+            "mocked_background",
+            "user_confirmed_test_interpretation",
+            "user_provided"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "source_reference": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Reference"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "field_pointer",
+        "origin"
+      ],
+      "title": "FieldProvenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "claim_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "customer_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Customer Id"
+    },
+    "vehicle": {
+      "anyOf": [
+        {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vehicle"
+    },
+    "incident_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Incident Date"
+    },
+    "claim_submitted_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Claim Submitted Date"
+    },
+    "claim_description": {
+      "anyOf": [
+        {
+          "maxLength": 20000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Claim Description"
+    },
+    "documents_submitted": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/DocumentEvidence"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Documents Submitted"
+    },
+    "customer_claim_history": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ClaimHistory"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "event_type": {
+      "anyOf": [
+        {
+          "enum": [
+            "collision",
+            "theft",
+            "fire",
+            "flood",
+            "third_party_property_damage",
+            "other"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Event Type"
+    },
+    "reported_submission_delay_days": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reported Submission Delay Days"
+    },
+    "late_submission_reason": {
+      "anyOf": [
+        {
+          "maxLength": 20000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Late Submission Reason"
+    },
+    "late_reason_validity": {
+      "default": "unknown",
+      "enum": [
+        "unknown",
+        "valid",
+        "invalid"
+      ],
+      "title": "Late Reason Validity",
+      "type": "string"
+    },
+    "late_reason_assessment_source": {
+      "anyOf": [
+        {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Late Reason Assessment Source"
+    },
+    "third_party_involved": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Third Party Involved"
+    },
+    "outside_permitted_geography": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Outside Permitted Geography"
+    },
+    "provenance": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FieldProvenance"
+      },
+      "maxItems": 300,
+      "title": "Provenance",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claim_id"
+  ],
+  "title": "ClaimInput",
+  "type": "object"
+}

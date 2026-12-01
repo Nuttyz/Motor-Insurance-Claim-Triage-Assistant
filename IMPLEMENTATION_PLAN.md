@@ -2,7 +2,7 @@
 
 Prepared: 1 December 2026  
 Confirmed submission deadline: 11 December 2026 (Asia/Bangkok)  
-Status: Implementation started. Step 1 project setup is complete; policy execution, claim triage, design PDF, and live evaluation remain future milestones. Track completion and verification in [TODO.md](TODO.md).
+Status: Steps 1-3 (project setup, policy registry, and data contracts) are complete. Synthetic fixtures are next; policy execution, claim triage, design PDF, and live evaluation remain future milestones. Track completion and verification in [TODO.md](TODO.md).
 
 Decision status: policy/document, fixture, routing, and confidence decisions are finalized for the prototype. Case 1 intentionally lacks only third-party contact information and evidence of damage to the third party's vehicle. The accepted repeated-claims trigger is **at least 3 prior submitted claims within a rolling 12-month period, excluding the current claim**, with the numerical threshold configurable. Python packaging, validated configuration, offline setup diagnostics, dependency locking, and setup tests are implemented. Live API access is unverified because the API key and model are not configured.
 
@@ -460,7 +460,7 @@ On **11 December**, perform the final artifact/version check and submit. The use
 
 ## 12. Planned repository layout and run contract
 
-The layout below is the target structure. Step 1 has created the Python package/configuration/setup CLI, development environment, pinned dependency file, README, TODO checklist, setup tests, secret exclusions, and placeholder directories. Policy, schemas, fixtures, triage, prompts, UI, evaluation, and design artifacts will be added in their respective milestones; a directory's existence does not indicate that its feature is implemented.
+The layout below is the target structure. Steps 1-3 have created project setup, the validated policy registry, input/output data contracts, audit/reference checks, human-readable references, JSON Schema exports, offline diagnostics/validation commands, and tests. See `docs/data_contracts.md` for the precise application contracts and their validation boundaries. Fixtures, policy execution, triage, prompts, UI, evaluation, and design artifacts remain future milestones; a directory's existence does not indicate that its feature is implemented.
 
 ```text
 project/
@@ -473,6 +473,8 @@ project/
   app.py
   src/claim_triage/
     __init__.py
+    resources/
+      policy_rules.json  # Canonical source rules and versioned agreed interpretations
     schemas.py           # Claim, interpretation, assessment, final response
     policy.py            # Load and validate policy registry
     rules.py             # Dates, documents, flags, coverage, routing
@@ -483,7 +485,6 @@ project/
     cli.py               # Single-case and evaluation commands
   policy/
     policy_rules.md      # Faithful source wording and page references
-    policy_rules.json    # Source IDs plus versioned user-confirmed interpretations
   prompts/
     interpret_v1.md
     explain_v1.md

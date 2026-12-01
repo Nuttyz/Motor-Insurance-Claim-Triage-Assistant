@@ -2,7 +2,7 @@
 
 An assignment prototype supporting claim officers during initial triage. Final claim decisions remain with a human officer.
 
-**Current milestone: project setup.** Configuration and offline setup diagnostics are implemented. Claim triage, the UI, policy execution, and live evaluation are subsequent milestones. Follow [TODO.md](TODO.md) for progress and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the finalized design decisions.
+**Completed milestones: project setup, policy registry, and data contracts.** Configuration, offline diagnostics, a versioned policy registry, typed input/output contracts, and JSON Schema exports are implemented. Claim triage, the UI, policy execution, and live evaluation are subsequent milestones. Follow [TODO.md](TODO.md) for progress and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the finalized design decisions.
 
 ## Local setup
 
@@ -59,7 +59,7 @@ ruff format --check .
 python -m build --no-isolation
 ```
 
-All current tests are offline and use synthetic values. Tests cover configuration precedence, invalid thresholds/timeouts, credential redaction, and distinguishing configured credentials from verified API access.
+All current tests are offline and use synthetic values. Tests cover configuration precedence, invalid thresholds/timeouts, credential redaction, distinguishing configured credentials from verified API access, policy integrity/reference validation, effective threshold overrides, grounding context, and parity with the human-readable reference.
 
 To update the lock deliberately after dependency changes:
 
@@ -71,13 +71,39 @@ pip-compile --extra dev --all-build-deps --allow-unsafe --strip-extras \
 
 Use the lock for routine installation; regeneration can select newer versions within the declared bounds.
 
+## Policy registry
+
+```bash
+claim-triage check-policy
+```
+
+This offline command validates all 21 source rules and 12 user-confirmed interpretations and displays versioned effective configuration. The canonical JSON is packaged at `src/claim_triage/resources/policy_rules.json`; [policy/policy_rules.md](policy/policy_rules.md) provides a human-readable reference with source pages, assumptions, and configuration. The registry can be loaded from another working directory or an installed wheel without requiring the original PDF.
+
+Original policy wording remains separate from prototype interpretations. Each run can resolve a configurable history threshold without changing source/default records. Registry and effective configuration have separate SHA-256 fingerprints for traceability. `grounding_context(repeated_claims_threshold=...)` includes the full policy, interpretations, and applied threshold. Structural checks catch missing rules and invalid references; a reviewer still needs to check semantic fidelity against the assignment.
+
+Registry validation is not claim evaluation. Document checks, date arithmetic, and routing execution arrive in step 5.
+
+## Data contracts
+
+The [contract reference](docs/data_contracts.md) defines `ClaimInput`, document evidence/subjects, scoped history, provenance, the seven-field `TriageAssessment`, and `TriageOutput` with application-owned audit metadata. Unknown inventories/history remain unknown, and synthetic completion happens only in the fixture layer. No route is selected by the schema.
+
+```bash
+claim-triage show-schema input
+claim-triage show-schema assessment
+claim-triage show-schema output
+claim-triage validate-claim path/to/claim.json
+```
+
+These commands are offline. `validate-claim` checks a JSON file without triaging it. Machine-readable exports are in `docs/schemas/`. Pydantic validation and `validate_output_context()` additionally enforce cross-field and reference invariants that plain JSON Schema does not capture; provider-specific schema adaptation is deferred to LLM integration.
+
 ## Directory layout
 
 - `src/claim_triage/`: Python package, configuration, and setup CLI.
 - `tests/`: offline tests.
-- `policy/`, `prompts/`: future versioned rules and actual LLM prompts.
+- `src/claim_triage/resources/`: canonical, packaged policy JSON.
+- `policy/`: human-readable policy reference; `prompts/`: future actual LLM prompts.
 - `data/cases/`, `data/edge_cases/`: future synthetic fixtures.
 - `evaluation/`, `reports/runs/`: future evaluator and saved synthetic live results.
-- `docs/`: future solution design and limitations.
+- `docs/`: data-contract reference and JSON Schema exports; solution design and limitations are future artifacts.
 
 The full submission will include runnable code, prompts, all five scenario evaluations, a README, an eight-page design PDF, and limitations. These future deliverables are tracked separately rather than represented as completed features.

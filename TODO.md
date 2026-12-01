@@ -2,12 +2,12 @@
 
 Updated: 1 December 2026. Target package-ready date: 10 December; deadline: 11 December 2026.
 
-Status: step 1 complete; step 2 (policy registry) is next. Checkboxes indicate completed milestones, not scheduled work. This checklist is updated as each milestone finishes.
+Status: steps 1-3 complete; step 4 (synthetic fixtures) is next. Checkboxes indicate completed milestones, not scheduled work. This checklist is updated as each milestone finishes.
 
 - [x] Planning: review the assignment and finalize policy, document, routing, fixture, confidence, and configurable history-threshold decisions.
 - [x] **1. Project setup:** Python environment, installable package, dependencies/lock, validated configuration, setup diagnostics, secret exclusions, and verification checks. Local setup verified; live API access remains the external prerequisite below.
-- [ ] **2. Policy registry:** preserve source rules separately from agreed prototype interpretations and configuration.
-- [ ] **3. Data contracts:** validated claim input and seven-field output, confidence labels/scores, remarks, and audit metadata.
+- [x] **2. Policy registry:** preserve source rules separately from agreed prototype interpretations and configuration; validate integrity and package the registry for offline use.
+- [x] **3. Data contracts:** validated claim input and seven-field output, confidence labels/scores, remarks, audit metadata, reference checks, JSON Schema exports, and offline validation commands.
 - [ ] **4. Synthetic fixtures:** complete the five scenarios, preserve intended gaps, record provenance, and define expectations.
 - [ ] **5. Policy checks:** documents, report equivalence, theft-photo exception, dates, coverage, risk, configurable history trigger, and routing precedence.
 - [ ] **6. LLM integration:** actual provider adapter, structured interpretation/explanation, full policy grounding, and confidence rationale.
@@ -28,6 +28,32 @@ Status: step 1 complete; step 2 (policy registry) is next. Checkboxes indicate c
 - [x] Save pinned dependency resolution in `requirements.lock`; verify all 62 pinned entries match installed versions.
 - [x] Validate configuration and setup CLI; run offline tests, lint, and packaging checks.
 - [x] Check credential/model availability without exposing values: neither `OPENAI_API_KEY` nor `MODEL_NAME` is configured in the current environment; no local `.env` exists.
+
+## Step 2 details
+
+- [x] Encode all 21 source rules with stable IDs, source fragments, applicable document scopes, PDF pages, and source-file fingerprint.
+- [x] Encode all 12 agreed interpretations separately with explicit authority and references to source rule IDs.
+- [x] Store typed operational defaults: report equivalence, theft-photo remark/exception, evidence subjects, late filing, history window, route precedence, confidence scores, and human decision boundary.
+- [x] Add immutable validated records, fail-closed registry loading, and separate registry/effective-configuration fingerprints.
+- [x] Apply the configurable history-threshold override to an effective record and grounding context without mutating the source/default data.
+- [x] Provide a human-readable reference in `policy/policy_rules.md` and offline `claim-triage check-policy` diagnostics.
+- [x] Verify installed-wheel loading outside the project directory and inclusion of the policy resource in distributions.
+- [x] Run the complete current suite: 30 tests pass; lint, format, and package builds pass.
+
+Step 2 encodes and validates policy data. It does not yet evaluate claim documents, calculate dates/history, or select routes; those behaviors remain in step 5.
+
+## Step 3 details
+
+- [x] Define versioned `ClaimInput`, document observations/subjects, scoped aggregate/raw history, and field-level provenance; distinguish null from empty/zero.
+- [x] Preserve original narrative/labels, normalize a small explicit document-alias set, reject invalid dates/counts/IDs, and retain material discrepancies for later rule checks.
+- [x] Define all seven mandatory assessment fields, exact enums/headings, High/3-Medium/2-Low/1 mapping, confidence rationale, and nonblocking remarks.
+- [x] Separate application-owned run metadata from model assessment; validate completed/degraded/replay modes, aware timestamps, usage, effective policy fingerprints, and the human-review boundary.
+- [x] Add claim identity, expected run configuration, rule/reference, JSON Pointer, and exact evidence-quote/span checks; document semantic validation boundaries.
+- [x] Publish input/assessment/output JSON Schema exports and the human-readable `docs/data_contracts.md` reference.
+- [x] Add offline `show-schema` and `validate-claim` CLI commands with bounded file input and value-redacted validation diagnostics.
+- [x] Verify all 95 tests, lint/format checks, dependency consistency, schema validity/parity, distribution contents, and isolated-wheel contract loading.
+
+These contracts do not calculate eligibility, document applicability, dates/history windows, or routing. Those remain in step 5. The five completed scenario fixtures remain in step 4; current test objects are explicitly synthetic unit-test inputs, not live AI results.
 
 ## External prerequisite for live integration
 
@@ -50,3 +76,11 @@ Completed on 1 December 2026 using Python 3.13.9 on macOS Apple Silicon:
 | Live model access | Unverified: key/model not configured; zero API requests |
 
 No claim assessment has been performed. A source/wheel build is packaging verification, not the later clean-environment reproduction milestone or evidence of a working triage pipeline.
+
+### Step 2 verification
+
+Completed 1 December 2026: 30 total tests passed (12 setup tests plus 18 policy tests), lint/format checks passed, and source/wheel builds succeeded. Checks cover incomplete/corrupt registries, source/interpretation separation, reference integrity, threshold overrides, stable fingerprints, Markdown parity, and offline diagnostics without credential disclosure. The wheel's registry loads from `/tmp` using isolated Python, and its source-file fingerprint matches the supplied PDF. No API requests were made.
+
+### Step 3 verification
+
+Completed 1 December 2026: 95 total tests passed (65 new contract/CLI tests), with lint, formatting, dependency checks, and source/wheel builds passing. All three exported schemas are valid Draft 2020-12 documents and match their Python models. The source archive includes contract documentation/schema files and excludes `.env`/`.venv`; isolated Python loads the contracts directly from the wheel outside the workspace. No provider request or claim triage was performed.

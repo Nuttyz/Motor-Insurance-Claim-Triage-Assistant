@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Seven mandatory fields plus confidence detail and nonblocking remarks.",
+  "properties": {
+    "claim_summary": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Claim Summary",
+      "type": "string"
+    },
+    "initial_coverage_assessment": {
+      "enum": [
+        "Likely covered",
+        "Possibly covered",
+        "Not covered",
+        "Cannot determine"
+      ],
+      "title": "Initial Coverage Assessment",
+      "type": "string"
+    },
+    "missing_information": {
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "risk_flags": {
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Risk Flags",
+      "type": "array"
+    },
+    "recommended_routing": {
+      "enum": [
+        "Standard processing",
+        "Manual review",
+        "Fraud review",
+        "Rejection review"
+      ],
+      "title": "Recommended Routing",
+      "type": "string"
+    },
+    "reasoning": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reasoning",
+      "type": "string"
+    },
+    "confidence_level": {
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "title": "Confidence Level",
+      "type": "string"
+    },
+    "confidence_score": {
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Confidence Score",
+      "type": "integer"
+    },
+    "confidence_rationale": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Confidence Rationale",
+      "type": "string"
+    },
+    "remarks": {
+      "default": [],
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Remarks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claim_summary",
+    "initial_coverage_assessment",
+    "missing_information",
+    "risk_flags",
+    "recommended_routing",
+    "reasoning",
+    "confidence_level",
+    "confidence_score",
+    "confidence_rationale"
+  ],
+  "title": "TriageAssessment",
+  "type": "object"
+}

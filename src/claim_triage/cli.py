@@ -3,6 +3,7 @@
 import argparse
 import json
 import platform
+from pathlib import Path
 
 from pydantic import ValidationError
 
@@ -20,19 +21,72 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Exit with status 2 if the API key or model name is missing (no API request)",
     )
+    commands.add_parser("check-policy", help="Validate policy and show effective configuration")
+    schema = commands.add_parser("show-schema", help="Print an application JSON Schema, offline")
+    schema.add_argument("contract", choices=["input", "assessment", "output"])
+    validate = commands.add_parser("validate-claim", help="Validate claim JSON without triaging it")
+    validate.add_argument("path", type=Path)
     args = parser.parse_args(argv)
+
+    if args.command == "show-schema":
+        from claim_triage.schemas import contract_json_schema
+
+        print(json.dumps(contract_json_schema(args.contract), indent=2))
+        return 0
+
+    if args.command == "validate-claim":
+        from claim_triage.schemas import ClaimInput
+
+        try:
+            with args.path.open("rb") as stream:
+                raw = stream.read(1_048_577)
+            if len(raw) > 1_048_576:
+                print(json.dumps({"claim_valid": False, "error": "Claim JSON exceeds 1 MiB"}))
+                return 2
+            ClaimInput.model_validate_json(raw)
+        except OSError:
+            print(json.dumps({"claim_valid": False, "error": "Claim JSON could not be read"}))
+            return 2
+        except ValidationError as exc:
+            print(json.dumps({"claim_valid": False, "errors": _safe_errors(exc)}, indent=2))
+            return 2
+        print(json.dumps({"claim_valid": True, "claim_evaluation_performed": False}))
+        return 0
 
     try:
         settings = Settings()
     except ValidationError as exc:
         # Validation errors can contain an entire settings input, including a key.
         # Only report field locations and error codes, never raw inputs/context.
-        errors = [
-            {"field": ".".join(map(str, e["loc"])) or "settings", "type": e["type"]}
-            for e in exc.errors(include_input=False, include_context=False, include_url=False)
-        ]
+        errors = _safe_errors(exc)
         print(json.dumps({"local_setup_valid": False, "configuration_errors": errors}, indent=2))
         return 2
+
+    if args.command == "check-policy":
+        from claim_triage.policy import PolicyRegistryError, load_policy
+
+        try:
+            registry = load_policy()
+            effective = registry.effective(
+                repeated_claims_threshold=settings.repeated_claims_threshold
+            )
+        except PolicyRegistryError:
+            print(json.dumps({"policy_valid": False, "error": "Policy registry validation failed"}))
+            return 2
+        print(
+            json.dumps(
+                {
+                    "policy_valid": True,
+                    "source_rule_count": len(registry.source_rules),
+                    "interpretation_count": len(registry.interpretations),
+                    "effective_policy": effective.model_dump(mode="json"),
+                    "effective_fingerprint": effective.fingerprint,
+                    "claim_evaluation_implemented": False,
+                },
+                indent=2,
+            )
+        )
+        return 0
 
     missing = settings.missing_api_settings()
     print(
@@ -55,6 +109,13 @@ def main(argv: list[str] | None = None) -> int:
         )
     )
     return 2 if args.require_api_config and missing else 0
+
+
+def _safe_errors(exc: ValidationError) -> list[dict]:
+    return [
+        {"field": ".".join(map(str, e["loc"])) or "input", "type": e["type"]}
+        for e in exc.errors(include_input=False, include_context=False, include_url=False)
+    ]
 
 
 if __name__ == "__main__":
