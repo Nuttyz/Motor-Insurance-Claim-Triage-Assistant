@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "motor-claim-triage"
+dynamic = ["version"]
+description = "Human-reviewed motor insurance claim triage assignment prototype"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=2,<3",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2,<3",
+  "streamlit>=1.40,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1,<2",
+  "hatchling>=1,<2",
+  "pip-tools>=7,<8",
+  "pytest>=8,<10",
+  "ruff>=0.9,<1",
+]
+
+[project.scripts]
+claim-triage = "claim_triage.cli:main"
+
+[tool.hatch.version]
+path = "src/claim_triage/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claim_triage"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/pyproject.toml", "/requirements.lock", "/.env.example"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

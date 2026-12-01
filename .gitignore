@@ -1,0 +1,26 @@
+# Local credentials and generated environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python/build/tool outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Local audit output is not automatically submission evidence.
+logs/
+reports/local/
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
