@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_kind": "assignment_input_summaries",
+  "source_filename": "2026 AI Engineer test case.pdf",
+  "source_sha256": "c0d301b5cc30a8856eaea05acca9d48be5cd2853fbdff9b7888feabe372fc2a5",
+  "pdf_page": 7,
+  "cases": [
+    {
+      "case_id": "case_1",
+      "claim_id": "SYN-CASE-001",
+      "title": "Standard covered event with missing third-party info",
+      "input_summary": "The customer's parked vehicle was hit by another car at a shopping mall. Documents submitted: claim form, vehicle registration, and photos of damage. Missing: third-party information. Claim history: 1 claim in the past 24 months.",
+      "runtime_input_file": "cases/case_1.json"
+    },
+    {
+      "case_id": "case_2",
+      "claim_id": "SYN-CASE-002",
+      "title": "Clear exclusion",
+      "input_summary": "The customer crashed while participating in an illegal street race. Documents submitted: claim form, photos, and police report. Claim history: no prior claim.",
+      "runtime_input_file": "cases/case_2.json"
+    },
+    {
+      "case_id": "case_3",
+      "claim_id": "SYN-CASE-003",
+      "title": "Theft claim with missing police report",
+      "input_summary": "The customer reported that the vehicle was stolen from a condominium parking area. Documents submitted: claim form and vehicle registration. Missing: police report. Claim history: no prior claim.",
+      "runtime_input_file": "cases/case_3.json"
+    },
+    {
+      "case_id": "case_4",
+      "claim_id": "SYN-CASE-004",
+      "title": "Potential fraud risk",
+      "input_summary": "The customer reported severe front-end damage but provided only one unclear photo. The customer has submitted 4 claims in the past 12 months.",
+      "runtime_input_file": "cases/case_4.json"
+    },
+    {
+      "case_id": "case_5",
+      "claim_id": "SYN-CASE-005",
+      "title": "Late submission",
+      "input_summary": "The customer reported flood damage that happened 45 days ago. Documents submitted: claim form, vehicle registration, and photos. Reason for late submission: not provided.",
+      "runtime_input_file": "cases/case_5.json"
+    }
+  ]
+}

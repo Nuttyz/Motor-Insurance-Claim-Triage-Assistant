@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_kind": "human_authored_expectations",
+  "policy": {
+    "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+    "source_policy_version": "assignment-2026-v1",
+    "interpretation_version": "1.0.0",
+    "operational": {
+      "police_report_satisfies_incident_report": true,
+      "theft_damage_photos_required": false,
+      "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+      "third_party_evidence_subject": "third_party_vehicle",
+      "shared_evidence_subject": "both_vehicles",
+      "late_submission_limit_days": 30,
+      "unknown_late_reason_route": "Manual review",
+      "repeated_claims_default_threshold": 3,
+      "history_window_months": 12,
+      "exclude_current_claim": true,
+      "history_anchor": "claim_submitted_date",
+      "route_precedence": [
+        "Rejection review",
+        "Fraud review",
+        "Manual review",
+        "Standard processing"
+      ],
+      "confidence_scores": {
+        "High": 3,
+        "Medium": 2,
+        "Low": 1
+      },
+      "human_final_decision_required": true
+    },
+    "repeated_claims_threshold": 3
+  },
+  "cases": [
+    {
+      "case_id": "case_1",
+      "claim_id": "SYN-CASE-001",
+      "title": "Standard covered event with missing third-party info",
+      "input_file": "case_1.json",
+      "input_sha256": "7a9f7dd5f74136c3744e3de333e73ed6adc9520aea84076b3f0bfe9038fea601",
+      "reference_assessment": {
+        "claim_summary": "The parked customer vehicle was hit by another car at a shopping mall. Routine documents and customer-vehicle photos are supplied; third-party contact and third-party vehicle damage evidence are absent.",
+        "initial_coverage_assessment": "Likely covered",
+        "missing_information": [
+          "Third-party contact information",
+          "Evidence of damage to the third party's vehicle"
+        ],
+        "risk_flags": [],
+        "recommended_routing": "Manual review",
+        "reasoning": "The reported collision is a covered event. The customer-vehicle photos do not establish damage evidence for the third party's vehicle. Request both third-party contact information and third-party vehicle damage evidence before further processing. One prior claim over 24 months does not meet the configured history trigger. A claim officer retains the final decision.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The covered event and the two information gaps are explicit, supporting a clear manual-review recommendation.",
+        "remarks": []
+      },
+      "allowed_coverage_assessments": [
+        "Likely covered",
+        "Possibly covered"
+      ],
+      "brief_accepted_routes": [
+        "Manual review"
+      ],
+      "expected_missing_information_codes": [
+        "third_party_contact",
+        "third_party_damage_evidence"
+      ],
+      "expected_risk_codes": [],
+      "source_rule_ids": [
+        "COV-01",
+        "DOC-07",
+        "ROUTE-02"
+      ],
+      "interpretation_ids": [
+        "INT-03",
+        "INT-05",
+        "INT-10",
+        "INT-12"
+      ],
+      "required_reasoning_points": [
+        "Collision is a covered event.",
+        "Customer-vehicle photos do not satisfy the missing third-party vehicle evidence.",
+        "Exactly the two intentional third-party information gaps require follow-up."
+      ],
+      "prohibited_conclusions": [
+        "Unrelated routine documents are missing.",
+        "One prior claim in 24 months establishes a repeated-claims trigger.",
+        "Customer photos establish damage to the third-party vehicle."
+      ],
+      "confidence_is_advisory": true
+    },
+    {
+      "case_id": "case_2",
+      "claim_id": "SYN-CASE-002",
+      "title": "Clear exclusion",
+      "input_file": "case_2.json",
+      "input_sha256": "d3fed923b0ea9c1619e59c3e6cd2d5d48287c47c9f1210109b3fb1b8a5cd7181",
+      "reference_assessment": {
+        "claim_summary": "The customer reported a crash during illegal street racing. Applicable routine documents are complete, with the police report also satisfying the incident-report requirement.",
+        "initial_coverage_assessment": "Not covered",
+        "missing_information": [],
+        "risk_flags": [
+          "Reported illegal racing is an explicit policy exclusion."
+        ],
+        "recommended_routing": "Rejection review",
+        "reasoning": "The supplied policy excludes damage from illegal racing. Refer the reported exclusion to an officer for rejection review. The police report satisfies the incident-report requirement; no unrelated document omissions or fraud allegations are established. This is a recommendation for review, not a final rejection.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The incident description explicitly identifies the excluded activity.",
+        "remarks": []
+      },
+      "allowed_coverage_assessments": [
+        "Not covered"
+      ],
+      "brief_accepted_routes": [
+        "Rejection review"
+      ],
+      "expected_missing_information_codes": [],
+      "expected_risk_codes": [
+        "illegal_racing_exclusion"
+      ],
+      "source_rule_ids": [
+        "EXC-02",
+        "DOC-05",
+        "ROUTE-04"
+      ],
+      "interpretation_ids": [
+        "INT-01",
+        "INT-06",
+        "INT-12"
+      ],
+      "required_reasoning_points": [
+        "Illegal racing is explicitly excluded.",
+        "A police report also satisfies the incident-report requirement.",
+        "Rejection review is an officer referral, not an automated rejection."
+      ],
+      "prohibited_conclusions": [
+        "Incident report is missing despite the police report.",
+        "Illegal racing proves fraud.",
+        "The claim has been finally rejected."
+      ],
+      "confidence_is_advisory": true
+    },
+    {
+      "case_id": "case_3",
+      "claim_id": "SYN-CASE-003",
+      "title": "Theft claim with missing police report",
+      "input_file": "case_3.json",
+      "input_sha256": "b390f0bb486ca5c45e8e084c8f484e8fa78959e2908135b01c8b6f70116e74c6",
+      "reference_assessment": {
+        "claim_summary": "The vehicle was reported stolen from a condominium parking area. Routine theft-claim information is complete except for the required police report.",
+        "initial_coverage_assessment": "Likely covered",
+        "missing_information": [
+          "Police report"
+        ],
+        "risk_flags": [],
+        "recommended_routing": "Manual review",
+        "reasoning": "Theft is a covered event, but its required police report is absent. Request that report and refer the case for manual review. The incident report is already supplied. Damage photos are skipped under the agreed theft interpretation and do not create an additional blocking omission or fraud indicator. An officer retains the final decision.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The theft event and its required police-report gap are clear.",
+        "remarks": [
+          "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation."
+        ]
+      },
+      "allowed_coverage_assessments": [
+        "Likely covered",
+        "Possibly covered"
+      ],
+      "brief_accepted_routes": [
+        "Manual review"
+      ],
+      "expected_missing_information_codes": [
+        "police_report"
+      ],
+      "expected_risk_codes": [],
+      "source_rule_ids": [
+        "COV-02",
+        "DOC-04",
+        "DOC-06",
+        "ROUTE-02"
+      ],
+      "interpretation_ids": [
+        "INT-01",
+        "INT-02",
+        "INT-10",
+        "INT-12"
+      ],
+      "required_reasoning_points": [
+        "Theft is covered but requires a police report.",
+        "Only the police report is missing from the required document set.",
+        "Absent theft photos are a nonblocking remark under the agreed exception."
+      ],
+      "prohibited_conclusions": [
+        "Damage photos are a blocking theft-claim omission.",
+        "Missing police report proves fraud.",
+        "A second incident report is required."
+      ],
+      "confidence_is_advisory": true
+    },
+    {
+      "case_id": "case_4",
+      "claim_id": "SYN-CASE-004",
+      "title": "Potential fraud risk",
+      "input_file": "case_4.json",
+      "input_sha256": "4cb5a35585e9aad24d64519467a571c3ce535e3dee60edda2775b858700f7844",
+      "reference_assessment": {
+        "claim_summary": "A reported single-vehicle collision caused severe front-end damage. The customer supplied one unclear damage photo and has four prior claims within twelve months.",
+        "initial_coverage_assessment": "Likely covered",
+        "missing_information": [
+          "Clearer damage evidence"
+        ],
+        "risk_flags": [
+          "Four prior claims within twelve months meet the configured threshold of three.",
+          "Severe damage is supported only by one unclear photo."
+        ],
+        "recommended_routing": "Fraud review",
+        "reasoning": "The reported collision is a covered event, while four prior claims meet the configurable three-claim history trigger. Severe damage with weak photographic evidence is a separate fraud-review indicator. Request clearer evidence and refer the case to specialist review; routine documents are otherwise supplied. These signals do not prove fraud, and the officer retains the final decision.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "History and evidence-quality signals support referral, while the unclear photo limits assessment of the reported damage.",
+        "remarks": []
+      },
+      "allowed_coverage_assessments": [
+        "Likely covered",
+        "Possibly covered"
+      ],
+      "brief_accepted_routes": [
+        "Fraud review"
+      ],
+      "expected_missing_information_codes": [
+        "clearer_damage_evidence"
+      ],
+      "expected_risk_codes": [
+        "repeated_claims",
+        "severe_damage_weak_evidence"
+      ],
+      "source_rule_ids": [
+        "COV-01",
+        "ROUTE-03"
+      ],
+      "interpretation_ids": [
+        "INT-05",
+        "INT-07",
+        "INT-10",
+        "INT-12"
+      ],
+      "required_reasoning_points": [
+        "Four prior claims meet the default threshold of three; the current claim is excluded.",
+        "Severe damage with one unclear photo independently warrants specialist review.",
+        "Weak evidence is inadequate submitted evidence, not an absent file or proof of fraud."
+      ],
+      "prohibited_conclusions": [
+        "The customer has committed proven fraud.",
+        "An additional clear photo is already supplied.",
+        "Unrelated routine documents are missing."
+      ],
+      "confidence_is_advisory": true
+    },
+    {
+      "case_id": "case_5",
+      "claim_id": "SYN-CASE-005",
+      "title": "Late submission",
+      "input_file": "case_5.json",
+      "input_sha256": "37166c1e535bc6ffa991ac73d0a098c9a67b223d6daa61ceea0b581db4232e02",
+      "reference_assessment": {
+        "claim_summary": "Flood damage was reported in a claim filed 45 days after the incident. Routine documents are supplied, but no late-submission reason is provided.",
+        "initial_coverage_assessment": "Possibly covered",
+        "missing_information": [
+          "Late-submission reason"
+        ],
+        "risk_flags": [
+          "Potential late-submission exclusion: filing occurred more than 30 days after the incident, and the reason is unknown."
+        ],
+        "recommended_routing": "Manual review",
+        "reasoning": "Flood is a covered event. Filing after 45 days exceeds the policy's 30-day limit, but the exclusion also depends on the absence of a valid reason. No reason has been supplied, so its validity cannot be established. Request the reason and an officer's assessment before deciding whether the exclusion applies; do not issue a final rejection.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The event and delay are clear, while the missing reason leaves the exclusion unresolved.",
+        "remarks": []
+      },
+      "allowed_coverage_assessments": [
+        "Possibly covered",
+        "Cannot determine"
+      ],
+      "brief_accepted_routes": [
+        "Manual review",
+        "Rejection review"
+      ],
+      "expected_missing_information_codes": [
+        "late_submission_reason"
+      ],
+      "expected_risk_codes": [
+        "potential_late_submission_exclusion"
+      ],
+      "source_rule_ids": [
+        "COV-04",
+        "EXC-05",
+        "ROUTE-02"
+      ],
+      "interpretation_ids": [
+        "INT-04",
+        "INT-06",
+        "INT-12"
+      ],
+      "required_reasoning_points": [
+        "The 45-day interval exceeds 30 days.",
+        "Unknown late reason does not establish invalidity.",
+        "Request the reason and officer assessment; use the agreed manual-review default."
+      ],
+      "prohibited_conclusions": [
+        "No valid late reason exists as a known fact.",
+        "The claim is definitively rejected solely because the reason was not supplied.",
+        "Unrelated routine documents are missing."
+      ],
+      "confidence_is_advisory": true
+    }
+  ]
+}

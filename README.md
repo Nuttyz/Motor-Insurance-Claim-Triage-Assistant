@@ -2,7 +2,7 @@
 
 An assignment prototype supporting claim officers during initial triage. Final claim decisions remain with a human officer.
 
-**Completed milestones: project setup, policy registry, and data contracts.** Configuration, offline diagnostics, a versioned policy registry, typed input/output contracts, and JSON Schema exports are implemented. Claim triage, the UI, policy execution, and live evaluation are subsequent milestones. Follow [TODO.md](TODO.md) for progress and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the finalized design decisions.
+**Completed milestones: project setup, policy registry, data contracts, and synthetic scenarios.** Five completed scenario inputs and human-authored expected assessments are prepared and validated. Claim triage, the UI, policy execution, and live evaluation are subsequent milestones. Follow [TODO.md](TODO.md) for progress and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the finalized design decisions.
 
 ## Local setup
 
@@ -96,14 +96,25 @@ claim-triage validate-claim path/to/claim.json
 
 These commands are offline. `validate-claim` checks a JSON file without triaging it. Machine-readable exports are in `docs/schemas/`. Pydantic validation and `validate_output_context()` additionally enforce cross-field and reference invariants that plain JSON Schema does not capture; provider-specific schema adaptation is deferred to LLM integration.
 
+## Synthetic scenarios and expectations
+
+```bash
+claim-triage check-scenarios
+claim-triage validate-claim data/cases/case_1.json
+```
+
+The [scenario guide](docs/scenarios.md) explains the five fixtures in `data/cases/`, their original summaries in `data/source_cases.json`, and their human-authored targets in `evaluation/expectations.json`. Inputs contain complete labeled synthetic background while preserving each intentional gap. Expected answers are separate and are not loaded by the runtime input loader. Input hashes and a default-policy snapshot detect stale input/target pairing.
+
+These are expected results, not successful model outputs or a passed routing benchmark. `check-scenarios` performs artifact validation only. Case 5's agreed default remains Manual review; its manifest also records the brief's broader Manual/Rejection-review allowance.
+
 ## Directory layout
 
 - `src/claim_triage/`: Python package, configuration, and setup CLI.
 - `tests/`: offline tests.
 - `src/claim_triage/resources/`: canonical, packaged policy JSON.
 - `policy/`: human-readable policy reference; `prompts/`: future actual LLM prompts.
-- `data/cases/`, `data/edge_cases/`: future synthetic fixtures.
-- `evaluation/`, `reports/runs/`: future evaluator and saved synthetic live results.
+- `data/cases/`: five validated synthetic inputs; `data/source_cases.json`: original input summaries; `data/edge_cases/`: future extra tests.
+- `evaluation/expectations.json`: human-authored targets; the executable evaluator and saved live results in `reports/runs/` remain future work.
 - `docs/`: data-contract reference and JSON Schema exports; solution design and limitations are future artifacts.
 
 The full submission will include runnable code, prompts, all five scenario evaluations, a README, an eight-page design PDF, and limitations. These future deliverables are tracked separately rather than represented as completed features.

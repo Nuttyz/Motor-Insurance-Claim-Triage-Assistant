@@ -26,7 +26,39 @@ def main(argv: list[str] | None = None) -> int:
     schema.add_argument("contract", choices=["input", "assessment", "output"])
     validate = commands.add_parser("validate-claim", help="Validate claim JSON without triaging it")
     validate.add_argument("path", type=Path)
+    scenarios = commands.add_parser(
+        "check-scenarios", help="Validate synthetic input/expectation artifacts, offline"
+    )
+    scenarios.add_argument("--cases-dir", type=Path, default=Path("data/cases"))
+    scenarios.add_argument(
+        "--expectations", type=Path, default=Path("evaluation/expectations.json")
+    )
     args = parser.parse_args(argv)
+
+    if args.command == "check-scenarios":
+        from claim_triage.evaluation_cases import load_scenario_catalog
+        from claim_triage.policy import load_policy
+
+        try:
+            claims, expectations = load_scenario_catalog(
+                args.cases_dir, args.expectations, load_policy()
+            )
+        except (OSError, ValueError):
+            print(json.dumps({"scenarios_valid": False, "error": "Scenario validation failed"}))
+            return 2
+        print(
+            json.dumps(
+                {
+                    "scenarios_valid": True,
+                    "case_count": len(claims),
+                    "expectation_kind": expectations.artifact_kind,
+                    "claim_evaluation_performed": False,
+                    "api_requests_made": 0,
+                },
+                indent=2,
+            )
+        )
+        return 0
 
     if args.command == "show-schema":
         from claim_triage.schemas import contract_json_schema

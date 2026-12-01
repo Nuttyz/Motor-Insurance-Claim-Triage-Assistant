@@ -2,13 +2,13 @@
 
 Updated: 1 December 2026. Target package-ready date: 10 December; deadline: 11 December 2026.
 
-Status: steps 1-3 complete; step 4 (synthetic fixtures) is next. Checkboxes indicate completed milestones, not scheduled work. This checklist is updated as each milestone finishes.
+Status: steps 1-4 complete; step 5 (policy checks) is next. Checkboxes indicate completed milestones, not scheduled work. This checklist is updated as each milestone finishes.
 
 - [x] Planning: review the assignment and finalize policy, document, routing, fixture, confidence, and configurable history-threshold decisions.
 - [x] **1. Project setup:** Python environment, installable package, dependencies/lock, validated configuration, setup diagnostics, secret exclusions, and verification checks. Local setup verified; live API access remains the external prerequisite below.
 - [x] **2. Policy registry:** preserve source rules separately from agreed prototype interpretations and configuration; validate integrity and package the registry for offline use.
 - [x] **3. Data contracts:** validated claim input and seven-field output, confidence labels/scores, remarks, audit metadata, reference checks, JSON Schema exports, and offline validation commands.
-- [ ] **4. Synthetic fixtures:** complete the five scenarios, preserve intended gaps, record provenance, and define expectations.
+- [x] **4. Synthetic fixtures:** complete the five scenarios, preserve intended gaps, record provenance, and define separate human-authored expectations with input/policy integrity checks.
 - [ ] **5. Policy checks:** documents, report equivalence, theft-photo exception, dates, coverage, risk, configurable history trigger, and routing precedence.
 - [ ] **6. LLM integration:** actual provider adapter, structured interpretation/explanation, full policy grounding, and confidence rationale.
 - [ ] **7. End-to-end CLI:** genuine model-assisted single-case result and export.
@@ -53,7 +53,22 @@ Step 2 encodes and validates policy data. It does not yet evaluate claim documen
 - [x] Add offline `show-schema` and `validate-claim` CLI commands with bounded file input and value-redacted validation diagnostics.
 - [x] Verify all 95 tests, lint/format checks, dependency consistency, schema validity/parity, distribution contents, and isolated-wheel contract loading.
 
-These contracts do not calculate eligibility, document applicability, dates/history windows, or routing. Those remain in step 5. The five completed scenario fixtures remain in step 4; current test objects are explicitly synthetic unit-test inputs, not live AI results.
+These contracts do not calculate eligibility, document applicability, dates/history windows, or routing. Those remain in step 5. The scenario fixtures are separate artifacts prepared in step 4; synthetic test/reference objects are not live AI results.
+
+## Step 4 details
+
+- [x] Prepare five standalone `ClaimInput` files in `data/cases/` with complete synthetic background and each intentional scenario condition preserved.
+- [x] Retain original assignment input summaries separately in `data/source_cases.json`, tied to the source PDF fingerprint/page.
+- [x] Label every leaf field's origin; preserve source document labels and distinguish synthetic observation IDs from uploaded files.
+- [x] Keep case 1's two third-party gaps, case 2's complete reports via police-report equivalence, and case 3's police-only gap plus nonblocking theft-photo remark.
+- [x] Preserve case 4's single unclear photo, severe damage, and four dated prior claims; preserve case 5's exact 45-day delay and unknown late reason/validity.
+- [x] Define all seven fields of human-authored reference assessments, exact information/risk finding codes, allowed coverage alternatives, reasoning criteria, prohibited conclusions, and advisory confidence.
+- [x] Record case 5's agreed Manual review default separately from the brief's broader Manual/Rejection-review allowance.
+- [x] Add typed expectation loading and input/policy hash checks; runtime input loading needs no expected answers.
+- [x] Add offline `check-scenarios` diagnostics, scenario documentation, source-distribution artifacts, and integrity tests.
+- [x] Verify the complete 115-test suite, lint/format/build checks, source archive contents, and isolated-wheel input loading without importing evaluation answers.
+
+No actual model outputs or passed routing benchmark are claimed. Step 4 validates test construction and human-authored targets; actual policy execution is next.
 
 ## External prerequisite for live integration
 
@@ -84,3 +99,7 @@ Completed 1 December 2026: 30 total tests passed (12 setup tests plus 18 policy 
 ### Step 3 verification
 
 Completed 1 December 2026: 95 total tests passed (65 new contract/CLI tests), with lint, formatting, dependency checks, and source/wheel builds passing. All three exported schemas are valid Draft 2020-12 documents and match their Python models. The source archive includes contract documentation/schema files and excludes `.env`/`.venv`; isolated Python loads the contracts directly from the wheel outside the workspace. No provider request or claim triage was performed.
+
+### Step 4 verification
+
+Completed 1 December 2026: 115 total tests passed (20 new scenario tests). All five inputs satisfy `ClaimInput`; every leaf has unique, resolvable provenance. Expectations match input hashes and the default policy snapshot. Tests check exact intended gaps, fixed dates/history, reference separation, stale/corrupt artifacts, and safe offline CLI behavior. Lint/format and source/wheel builds pass; the source archive includes scenario artifacts and excludes local secrets/environment. Isolated-wheel loading confirms runtime inputs do not import evaluation answers. Zero API requests and no policy/model assessment were performed.
