@@ -1,0 +1,20 @@
+{
+  "claim_id": "SYN-CASE-004",
+  "interpretation_source": "manual_test",
+  "event_type": null,
+  "event_evidence": [],
+  "observations": [
+    {
+      "name": "severe_damage",
+      "value": true,
+      "evidence": [
+        {
+          "source_pointer": "/claim_description",
+          "quote": "severe front-end damage",
+          "start": null,
+          "end": null
+        }
+      ]
+    }
+  ]
+}

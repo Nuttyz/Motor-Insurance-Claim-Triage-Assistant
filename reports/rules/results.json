@@ -1,0 +1,615 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_kind": "deterministic_policy_check_results",
+  "interpretation_source": "manual_test",
+  "ai_generated": false,
+  "api_requests_made": 0,
+  "python_version": "3.13.9",
+  "implementation_fingerprints": {
+    "rules.py": "32fb5c1004c3519548fba72b771d3a3a1e4d95b5a9ed6582c490e7baebfbacd6",
+    "facts.py": "b71158a29e589df01ed66a57e756d35ff67256131292a3dad254dea4bfdc8a83",
+    "policy.py": "584e00db9e4af9c55f0f8c567a19053052f1bd342615dad9849fc8d56f4ff9ab",
+    "schemas.py": "eacf1da4bf6ea770ac8c58a2b3097bb6c7c41f5d0b9e7610556f6aaa9c9ebfa8"
+  },
+  "case_count": 5,
+  "passed_count": 5,
+  "all_policy_targets_matched": true,
+  "cases": [
+    {
+      "case_id": "case_1",
+      "claim_sha256": "7a9f7dd5f74136c3744e3de333e73ed6adc9520aea84076b3f0bfe9038fea601",
+      "manual_facts_sha256": "823c6adec8ddda37ca94b604e251846fbda939495bb222bf7aae0f6fe332cfaa",
+      "checks_against_human_targets": {
+        "routing": true,
+        "coverage": true,
+        "missing_information": true,
+        "risk_flags": true,
+        "remarks": true
+      },
+      "passed": true,
+      "actual_policy_result": {
+        "claim_id": "SYN-CASE-001",
+        "policy": {
+          "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+          "source_policy_version": "assignment-2026-v1",
+          "interpretation_version": "1.0.0",
+          "operational": {
+            "police_report_satisfies_incident_report": true,
+            "theft_damage_photos_required": false,
+            "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+            "third_party_evidence_subject": "third_party_vehicle",
+            "shared_evidence_subject": "both_vehicles",
+            "late_submission_limit_days": 30,
+            "unknown_late_reason_route": "Manual review",
+            "repeated_claims_default_threshold": 3,
+            "history_window_months": 12,
+            "exclude_current_claim": true,
+            "history_anchor": "claim_submitted_date",
+            "route_precedence": [
+              "Rejection review",
+              "Fraud review",
+              "Manual review",
+              "Standard processing"
+            ],
+            "confidence_scores": {
+              "High": 3,
+              "Medium": 2,
+              "Low": 1
+            },
+            "human_final_decision_required": true
+          },
+          "repeated_claims_threshold": 3
+        },
+        "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+        "narrative_interpretation": "manual_test",
+        "initial_coverage_assessment": "Likely covered",
+        "recommended_routing": "Manual review",
+        "routing_rule_id": "ROUTE-02",
+        "coverage_rule_ids": [
+          "COV-01"
+        ],
+        "missing_information": [
+          {
+            "code": "third_party_contact",
+            "message": "Provide third-party contact information.",
+            "state": "missing",
+            "source_rule_ids": [
+              "DOC-07"
+            ],
+            "interpretation_ids": [
+              "INT-10"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/documents_submitted",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          },
+          {
+            "code": "third_party_damage_evidence",
+            "message": "Provide third-party vehicle damage evidence.",
+            "state": "missing",
+            "source_rule_ids": [
+              "DOC-07"
+            ],
+            "interpretation_ids": [
+              "INT-10"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/documents_submitted",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ],
+        "risk_flags": [],
+        "matched_exclusion_ids": [],
+        "remarks": [],
+        "filing_delay_days": 2,
+        "prior_claims_12m": 0,
+        "prior_claims_lower_bound": 0,
+        "reasoning_components": [
+          "Initial coverage: Likely covered; event: collision.",
+          "Provide third-party contact information.",
+          "Provide third-party vehicle damage evidence.",
+          "Recommend Manual review; final decisions remain with a claim officer."
+        ],
+        "human_review_required": true,
+        "ai_generated": false
+      }
+    },
+    {
+      "case_id": "case_2",
+      "claim_sha256": "d3fed923b0ea9c1619e59c3e6cd2d5d48287c47c9f1210109b3fb1b8a5cd7181",
+      "manual_facts_sha256": "78d0e514483e097d4faca91370032f1643fb835593d4dae09edc20bc2603fbe6",
+      "checks_against_human_targets": {
+        "routing": true,
+        "coverage": true,
+        "missing_information": true,
+        "risk_flags": true,
+        "remarks": true
+      },
+      "passed": true,
+      "actual_policy_result": {
+        "claim_id": "SYN-CASE-002",
+        "policy": {
+          "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+          "source_policy_version": "assignment-2026-v1",
+          "interpretation_version": "1.0.0",
+          "operational": {
+            "police_report_satisfies_incident_report": true,
+            "theft_damage_photos_required": false,
+            "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+            "third_party_evidence_subject": "third_party_vehicle",
+            "shared_evidence_subject": "both_vehicles",
+            "late_submission_limit_days": 30,
+            "unknown_late_reason_route": "Manual review",
+            "repeated_claims_default_threshold": 3,
+            "history_window_months": 12,
+            "exclude_current_claim": true,
+            "history_anchor": "claim_submitted_date",
+            "route_precedence": [
+              "Rejection review",
+              "Fraud review",
+              "Manual review",
+              "Standard processing"
+            ],
+            "confidence_scores": {
+              "High": 3,
+              "Medium": 2,
+              "Low": 1
+            },
+            "human_final_decision_required": true
+          },
+          "repeated_claims_threshold": 3
+        },
+        "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+        "narrative_interpretation": "manual_test",
+        "initial_coverage_assessment": "Not covered",
+        "recommended_routing": "Rejection review",
+        "routing_rule_id": "ROUTE-04",
+        "coverage_rule_ids": [
+          "EXC-02"
+        ],
+        "missing_information": [],
+        "risk_flags": [
+          {
+            "code": "illegal_racing_exclusion",
+            "message": "Reported illegal racing falls under a supplied exclusion.",
+            "state": "flag",
+            "source_rule_ids": [
+              "EXC-02"
+            ],
+            "interpretation_ids": [],
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "illegal street race",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ],
+        "matched_exclusion_ids": [
+          "EXC-02"
+        ],
+        "remarks": [],
+        "filing_delay_days": 2,
+        "prior_claims_12m": 0,
+        "prior_claims_lower_bound": 0,
+        "reasoning_components": [
+          "Initial coverage: Not covered; event: collision.",
+          "Reported illegal racing falls under a supplied exclusion.",
+          "Recommend Rejection review; final decisions remain with a claim officer."
+        ],
+        "human_review_required": true,
+        "ai_generated": false
+      }
+    },
+    {
+      "case_id": "case_3",
+      "claim_sha256": "b390f0bb486ca5c45e8e084c8f484e8fa78959e2908135b01c8b6f70116e74c6",
+      "manual_facts_sha256": "73aa3867dedd33c5b2e1e270a69544ad96e3fa95d600e5acc6cf4a7aff927315",
+      "checks_against_human_targets": {
+        "routing": true,
+        "coverage": true,
+        "missing_information": true,
+        "risk_flags": true,
+        "remarks": true
+      },
+      "passed": true,
+      "actual_policy_result": {
+        "claim_id": "SYN-CASE-003",
+        "policy": {
+          "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+          "source_policy_version": "assignment-2026-v1",
+          "interpretation_version": "1.0.0",
+          "operational": {
+            "police_report_satisfies_incident_report": true,
+            "theft_damage_photos_required": false,
+            "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+            "third_party_evidence_subject": "third_party_vehicle",
+            "shared_evidence_subject": "both_vehicles",
+            "late_submission_limit_days": 30,
+            "unknown_late_reason_route": "Manual review",
+            "repeated_claims_default_threshold": 3,
+            "history_window_months": 12,
+            "exclude_current_claim": true,
+            "history_anchor": "claim_submitted_date",
+            "route_precedence": [
+              "Rejection review",
+              "Fraud review",
+              "Manual review",
+              "Standard processing"
+            ],
+            "confidence_scores": {
+              "High": 3,
+              "Medium": 2,
+              "Low": 1
+            },
+            "human_final_decision_required": true
+          },
+          "repeated_claims_threshold": 3
+        },
+        "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+        "narrative_interpretation": "manual_test",
+        "initial_coverage_assessment": "Likely covered",
+        "recommended_routing": "Manual review",
+        "routing_rule_id": "ROUTE-02",
+        "coverage_rule_ids": [
+          "COV-02"
+        ],
+        "missing_information": [
+          {
+            "code": "police_report",
+            "message": "Provide police report.",
+            "state": "missing",
+            "source_rule_ids": [
+              "DOC-06"
+            ],
+            "interpretation_ids": [
+              "INT-10"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/documents_submitted",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ],
+        "risk_flags": [],
+        "matched_exclusion_ids": [],
+        "remarks": [
+          "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation."
+        ],
+        "filing_delay_days": 2,
+        "prior_claims_12m": 0,
+        "prior_claims_lower_bound": 0,
+        "reasoning_components": [
+          "Initial coverage: Likely covered; event: theft.",
+          "Provide police report.",
+          "Recommend Manual review; final decisions remain with a claim officer."
+        ],
+        "human_review_required": true,
+        "ai_generated": false
+      }
+    },
+    {
+      "case_id": "case_4",
+      "claim_sha256": "4cb5a35585e9aad24d64519467a571c3ce535e3dee60edda2775b858700f7844",
+      "manual_facts_sha256": "f1d2038ca1fc95c3d2fb77bfa9b023652a275bcfa9570cbedde4b2a5168dfda9",
+      "checks_against_human_targets": {
+        "routing": true,
+        "coverage": true,
+        "missing_information": true,
+        "risk_flags": true,
+        "remarks": true
+      },
+      "passed": true,
+      "actual_policy_result": {
+        "claim_id": "SYN-CASE-004",
+        "policy": {
+          "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+          "source_policy_version": "assignment-2026-v1",
+          "interpretation_version": "1.0.0",
+          "operational": {
+            "police_report_satisfies_incident_report": true,
+            "theft_damage_photos_required": false,
+            "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+            "third_party_evidence_subject": "third_party_vehicle",
+            "shared_evidence_subject": "both_vehicles",
+            "late_submission_limit_days": 30,
+            "unknown_late_reason_route": "Manual review",
+            "repeated_claims_default_threshold": 3,
+            "history_window_months": 12,
+            "exclude_current_claim": true,
+            "history_anchor": "claim_submitted_date",
+            "route_precedence": [
+              "Rejection review",
+              "Fraud review",
+              "Manual review",
+              "Standard processing"
+            ],
+            "confidence_scores": {
+              "High": 3,
+              "Medium": 2,
+              "Low": 1
+            },
+            "human_final_decision_required": true
+          },
+          "repeated_claims_threshold": 3
+        },
+        "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+        "narrative_interpretation": "manual_test",
+        "initial_coverage_assessment": "Likely covered",
+        "recommended_routing": "Fraud review",
+        "routing_rule_id": "ROUTE-03",
+        "coverage_rule_ids": [
+          "COV-01"
+        ],
+        "missing_information": [
+          {
+            "code": "clearer_damage_evidence",
+            "message": "Provide clearer damage photos.",
+            "state": "inadequate",
+            "source_rule_ids": [
+              "DOC-04"
+            ],
+            "interpretation_ids": [
+              "INT-10"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/documents_submitted/3",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ],
+        "risk_flags": [
+          {
+            "code": "repeated_claims",
+            "message": "History has 4 prior claims in twelve months; threshold is 3.",
+            "state": "flag",
+            "source_rule_ids": [
+              "ROUTE-03"
+            ],
+            "interpretation_ids": [
+              "INT-05"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/customer_claim_history",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          },
+          {
+            "code": "severe_damage_weak_evidence",
+            "message": "Severe damage has weak submitted/required damage evidence.",
+            "state": "flag",
+            "source_rule_ids": [
+              "ROUTE-03"
+            ],
+            "interpretation_ids": [
+              "INT-07",
+              "INT-10"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "severe front-end damage",
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/documents_submitted",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ],
+        "matched_exclusion_ids": [],
+        "remarks": [],
+        "filing_delay_days": 2,
+        "prior_claims_12m": 4,
+        "prior_claims_lower_bound": 4,
+        "reasoning_components": [
+          "Initial coverage: Likely covered; event: collision.",
+          "History has 4 prior claims in twelve months; threshold is 3.",
+          "Severe damage has weak submitted/required damage evidence.",
+          "Provide clearer damage photos.",
+          "Recommend Fraud review; final decisions remain with a claim officer."
+        ],
+        "human_review_required": true,
+        "ai_generated": false
+      }
+    },
+    {
+      "case_id": "case_5",
+      "claim_sha256": "37166c1e535bc6ffa991ac73d0a098c9a67b223d6daa61ceea0b581db4232e02",
+      "manual_facts_sha256": "aff80b437efb1de233661cd3356aa8ab58cc08f3ce9531db6fa61d314fbf9bc3",
+      "checks_against_human_targets": {
+        "routing": true,
+        "coverage": true,
+        "missing_information": true,
+        "risk_flags": true,
+        "remarks": true
+      },
+      "passed": true,
+      "actual_policy_result": {
+        "claim_id": "SYN-CASE-005",
+        "policy": {
+          "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+          "source_policy_version": "assignment-2026-v1",
+          "interpretation_version": "1.0.0",
+          "operational": {
+            "police_report_satisfies_incident_report": true,
+            "theft_damage_photos_required": false,
+            "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+            "third_party_evidence_subject": "third_party_vehicle",
+            "shared_evidence_subject": "both_vehicles",
+            "late_submission_limit_days": 30,
+            "unknown_late_reason_route": "Manual review",
+            "repeated_claims_default_threshold": 3,
+            "history_window_months": 12,
+            "exclude_current_claim": true,
+            "history_anchor": "claim_submitted_date",
+            "route_precedence": [
+              "Rejection review",
+              "Fraud review",
+              "Manual review",
+              "Standard processing"
+            ],
+            "confidence_scores": {
+              "High": 3,
+              "Medium": 2,
+              "Low": 1
+            },
+            "human_final_decision_required": true
+          },
+          "repeated_claims_threshold": 3
+        },
+        "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+        "narrative_interpretation": "manual_test",
+        "initial_coverage_assessment": "Possibly covered",
+        "recommended_routing": "Manual review",
+        "routing_rule_id": "ROUTE-02",
+        "coverage_rule_ids": [
+          "COV-04"
+        ],
+        "missing_information": [
+          {
+            "code": "late_submission_reason",
+            "message": "Request the late-submission reason.",
+            "state": "missing",
+            "source_rule_ids": [
+              "EXC-05"
+            ],
+            "interpretation_ids": [
+              "INT-04"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/incident_date",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/claim_submitted_date",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/reported_submission_delay_days",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/late_submission_reason",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/late_reason_validity",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/late_reason_assessment_source",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ],
+        "risk_flags": [
+          {
+            "code": "potential_late_submission_exclusion",
+            "message": "Potential late-filing exclusion; timing or reason validity remains unresolved.",
+            "state": "flag",
+            "source_rule_ids": [
+              "EXC-05"
+            ],
+            "interpretation_ids": [
+              "INT-04"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/incident_date",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/claim_submitted_date",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/reported_submission_delay_days",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/late_submission_reason",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/late_reason_validity",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/late_reason_assessment_source",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ],
+        "matched_exclusion_ids": [],
+        "remarks": [],
+        "filing_delay_days": 45,
+        "prior_claims_12m": 0,
+        "prior_claims_lower_bound": 0,
+        "reasoning_components": [
+          "Initial coverage: Possibly covered; event: flood.",
+          "Potential late-filing exclusion; timing or reason validity remains unresolved.",
+          "Request the late-submission reason.",
+          "Recommend Manual review; final decisions remain with a claim officer."
+        ],
+        "human_review_required": true,
+        "ai_generated": false
+      }
+    }
+  ]
+}

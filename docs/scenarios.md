@@ -1,6 +1,6 @@
 # Five synthetic assignment scenarios
 
-Status: inputs and human-authored expected results, **not actual engine or live-model results**. This is fixture preparation (step 4). Policy execution and AI evaluation remain later milestones.
+Status: inputs and human-authored expected results prepared in step 4. Step 5 now compares actual deterministic policy results against them using manual observations; live-model results remain future work. See [policy checks](policy_checks.md) and `reports/rules/results.json` for the separate rules-only evidence.
 
 ## Artifacts and separation
 
@@ -37,7 +37,7 @@ The original summaries are preserved separately because these inputs intentional
 
 Coverage remains preliminary. The manifest explicitly lists acceptable alternative coverage labels, which still require consistent reasoning. Reference confidence is advisory: the exact High/3, Medium/2, Low/1 mapping is mandatory, but a model's supported confidence need not match the example word for word.
 
-The expected information requests are exact in meaning; an evaluator should allow equivalent wording while rejecting invented unrelated omissions. No actual output has yet been compared against these expectations.
+The expected information requests are exact in meaning; an evaluator should allow equivalent wording while rejecting invented unrelated omissions. The step 5 rules-only check compares actual finding codes and routes against these targets; AI wording/interpretation evaluation remains future work.
 
 ### Case 1
 
@@ -110,4 +110,4 @@ claims = load_claim_cases(Path("data/cases"))
 
 Only evaluation code should call `load_scenario_catalog()` or `load_expectations()`. A policy/default-threshold change or fixture edit requires a deliberate expectation review before its recorded snapshot/hash is updated. Hash agreement protects pairing and detects stale artifacts; it does not prove semantic correctness.
 
-The source distribution includes the scenario data, original summaries, expectations, and this guide. The wheel contains code and the policy resource; scenario files are explicit external input paths. The next milestone is the actual policy-check implementation, tested against these prepared inputs.
+The source distribution includes the scenario data, original summaries, expectations, and this guide. The wheel contains code and the policy resource; scenario files are explicit external input paths. Policy checks are now implemented; the next milestone adds real LLM interpretation and explanation.

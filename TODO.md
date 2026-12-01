@@ -2,14 +2,14 @@
 
 Updated: 1 December 2026. Target package-ready date: 10 December; deadline: 11 December 2026.
 
-Status: steps 1-4 complete; step 5 (policy checks) is next. Checkboxes indicate completed milestones, not scheduled work. This checklist is updated as each milestone finishes.
+Status: steps 1-5 complete; step 6 (LLM integration) is next. Checkboxes indicate completed milestones, not scheduled work. This checklist is updated as each milestone finishes.
 
 - [x] Planning: review the assignment and finalize policy, document, routing, fixture, confidence, and configurable history-threshold decisions.
 - [x] **1. Project setup:** Python environment, installable package, dependencies/lock, validated configuration, setup diagnostics, secret exclusions, and verification checks. Local setup verified; live API access remains the external prerequisite below.
 - [x] **2. Policy registry:** preserve source rules separately from agreed prototype interpretations and configuration; validate integrity and package the registry for offline use.
 - [x] **3. Data contracts:** validated claim input and seven-field output, confidence labels/scores, remarks, audit metadata, reference checks, JSON Schema exports, and offline validation commands.
 - [x] **4. Synthetic fixtures:** complete the five scenarios, preserve intended gaps, record provenance, and define separate human-authored expectations with input/policy integrity checks.
-- [ ] **5. Policy checks:** documents, report equivalence, theft-photo exception, dates, coverage, risk, configurable history trigger, and routing precedence.
+- [x] **5. Policy checks:** documents, report equivalence, theft-photo exception, dates, coverage, risk, configurable history trigger, routing precedence, and grounded observation interface; verified against all five prepared scenarios and boundary cases.
 - [ ] **6. LLM integration:** actual provider adapter, structured interpretation/explanation, full policy grounding, and confidence rationale.
 - [ ] **7. End-to-end CLI:** genuine model-assisted single-case result and export.
 - [ ] **8. Reliability:** consistency checks, bounded retries, failure/degraded states, injection defenses, and versioned audit records.
@@ -40,7 +40,7 @@ Status: steps 1-4 complete; step 5 (policy checks) is next. Checkboxes indicate 
 - [x] Verify installed-wheel loading outside the project directory and inclusion of the policy resource in distributions.
 - [x] Run the complete current suite: 30 tests pass; lint, format, and package builds pass.
 
-Step 2 encodes and validates policy data. It does not yet evaluate claim documents, calculate dates/history, or select routes; those behaviors remain in step 5.
+Step 2 encodes and validates policy data. Registry loading alone does not evaluate a claim; those behaviors are now implemented separately by the step 5 engine.
 
 ## Step 3 details
 
@@ -53,7 +53,7 @@ Step 2 encodes and validates policy data. It does not yet evaluate claim documen
 - [x] Add offline `show-schema` and `validate-claim` CLI commands with bounded file input and value-redacted validation diagnostics.
 - [x] Verify all 95 tests, lint/format checks, dependency consistency, schema validity/parity, distribution contents, and isolated-wheel contract loading.
 
-These contracts do not calculate eligibility, document applicability, dates/history windows, or routing. Those remain in step 5. The scenario fixtures are separate artifacts prepared in step 4; synthetic test/reference objects are not live AI results.
+These contracts do not calculate eligibility, document applicability, dates/history windows, or routing; the separate step 5 engine does. The scenario fixtures are separate artifacts prepared in step 4; synthetic test/reference objects are not live AI results.
 
 ## Step 4 details
 
@@ -68,7 +68,22 @@ These contracts do not calculate eligibility, document applicability, dates/hist
 - [x] Add offline `check-scenarios` diagnostics, scenario documentation, source-distribution artifacts, and integrity tests.
 - [x] Verify the complete 115-test suite, lint/format/build checks, source archive contents, and isolated-wheel input loading without importing evaluation answers.
 
-No actual model outputs or passed routing benchmark are claimed. Step 4 validates test construction and human-authored targets; actual policy execution is next.
+Step 4 established inputs and targets only. Step 5 now adds the separate rules-only comparisons below; no actual model outputs or AI benchmark are claimed.
+
+## Step 5 details
+
+- [x] Implement immutable `PolicyCheckResult` and findings with rule/interpretation IDs, input evidence, applied configuration, timing/history values, and explicit non-AI/human-review flags.
+- [x] Add `ClaimFacts` with cited tri-state observations; reject invalid references, duplicate indicators, wrong claim IDs, and fabricated quotes/spans. Do not classify narratives with keywords or read evaluation answers.
+- [x] Check every applicable document, report equivalence, theft-photo remark, vehicle evidence subject, shared evidence, unknown submission, and inadequate evidence; deduplicate report requests.
+- [x] Implement calendar-day filing checks, exact 30-day boundary, reported/date discrepancies, unknown versus explicitly invalid reasons, and officer-validity follow-up.
+- [x] Implement submission-anchored calendar-month history, current-claim exclusion, inclusive boundary/leap-day handling, scoped aggregates, dated records, partial lower bounds, and contradiction handling without annualization or invented zeros.
+- [x] Apply configurable repeated-claims thresholds and independent severe-damage/weak-evidence, suspicious-pattern, and material-inconsistency triggers; keep ordinary conflicts distinct.
+- [x] Apply all exclusion branches, coverage/routing separation, accepted route precedence, and retention of secondary flags. Unreviewed narratives cannot qualify for Standard processing.
+- [x] Add offline `check-rules`, manual test observations, and reproducible `evaluation/check_rules.py`; save actual deterministic results in `reports/rules/results.json`.
+- [x] Match all five prepared cases on route, permitted coverage, exact missing-information/risk codes, and remarks using manual observations.
+- [x] Verify the 175-test suite, lint/format/dependency/build checks, code/report fingerprint agreement, archive contents, and isolated-wheel policy execution without evaluation answers.
+
+LLM interpretation, AI confidence/summary/explanation, provider calls, and genuine model-assisted triage remain in steps 6-7. The rules-only evidence is explicitly labeled `manual_test` and `ai_generated: false`.
 
 ## External prerequisite for live integration
 
@@ -90,7 +105,7 @@ Completed on 1 December 2026 using Python 3.13.9 on macOS Apple Silicon:
 | `claim-triage check-setup` | Valid local setup; default threshold 3, window 12 months, current claim excluded |
 | Live model access | Unverified: key/model not configured; zero API requests |
 
-No claim assessment has been performed. A source/wheel build is packaging verification, not the later clean-environment reproduction milestone or evidence of a working triage pipeline.
+The step 1 checks above were setup/packaging checks, not the later clean-environment reproduction milestone. Step 5 now adds actual deterministic policy checks; no model-assisted claim assessment has been performed.
 
 ### Step 2 verification
 
@@ -103,3 +118,7 @@ Completed 1 December 2026: 95 total tests passed (65 new contract/CLI tests), wi
 ### Step 4 verification
 
 Completed 1 December 2026: 115 total tests passed (20 new scenario tests). All five inputs satisfy `ClaimInput`; every leaf has unique, resolvable provenance. Expectations match input hashes and the default policy snapshot. Tests check exact intended gaps, fixed dates/history, reference separation, stale/corrupt artifacts, and safe offline CLI behavior. Lint/format and source/wheel builds pass; the source archive includes scenario artifacts and excludes local secrets/environment. Isolated-wheel loading confirms runtime inputs do not import evaluation answers. Zero API requests and no policy/model assessment were performed.
+
+### Step 5 verification
+
+Completed 1 December 2026: 175 total tests passed (60 new policy/fact/CLI/report tests). All five deterministic scenario checks match routing, allowed coverage, exact finding codes, and remarks using explicitly manual observations. Cases include the standard path, every exclusion, history/timing boundaries and overrides, current-claim exclusion, leap days, unknown/conflicting data, optional theft photos, report equivalence, shared/unclear evidence, and referral precedence. Lint/format/dependency checks and source/wheel builds pass. Report fingerprints match current code and wheel; isolated execution works outside the workspace without importing evaluation targets. The source archive includes manual observations and deterministic evidence but excludes local secrets/environment. Zero provider requests; AI interpretation/explanation remains untested until integration.

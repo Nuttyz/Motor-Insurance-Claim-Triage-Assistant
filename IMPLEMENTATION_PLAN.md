@@ -2,7 +2,7 @@
 
 Prepared: 1 December 2026  
 Confirmed submission deadline: 11 December 2026 (Asia/Bangkok)  
-Status: Steps 1-4 (project setup, policy registry, data contracts, and synthetic scenarios/expectations) are complete. Policy checks are next; claim triage, design PDF, and live evaluation remain future milestones. Track completion and verification in [TODO.md](TODO.md).
+Status: Steps 1-5 are complete, including deterministic policy checks and routing. LLM integration is next; genuine model-assisted triage, design PDF, and live evaluation remain future milestones. Track completion and verification in [TODO.md](TODO.md).
 
 Decision status: policy/document, fixture, routing, and confidence decisions are finalized for the prototype. Case 1 intentionally lacks only third-party contact information and evidence of damage to the third party's vehicle. The accepted repeated-claims trigger is **at least 3 prior submitted claims within a rolling 12-month period, excluding the current claim**, with the numerical threshold configurable. Python packaging, validated configuration, offline setup diagnostics, dependency locking, and setup tests are implemented. Live API access is unverified because the API key and model are not configured.
 
@@ -460,7 +460,7 @@ On **11 December**, perform the final artifact/version check and submit. The use
 
 ## 12. Planned repository layout and run contract
 
-The layout below is the target structure. Steps 1-4 have created project setup, the validated policy registry, input/output contracts, audit/reference checks, JSON Schema exports, five completed synthetic inputs, separate human-authored expectations/source summaries, provenance/integrity checks, offline diagnostics, references, and tests. See `docs/data_contracts.md` and `docs/scenarios.md` for details. Policy execution, triage, prompts, UI, live evaluation, and design artifacts remain future milestones; prepared targets are not actual evaluation results.
+The layout below is the target structure. Steps 1-5 have created setup, the policy registry/contracts, five synthetic scenarios and separate targets, grounded manual test observations, deterministic policy checks/routing, offline diagnostics, documentation, tests, and reproducible rules-only evidence. See `docs/data_contracts.md`, `docs/scenarios.md`, and `docs/policy_checks.md`. LLM integration, full AI triage, prompts, UI, live evaluation, and design artifacts remain future milestones; rules-only matches do not establish AI quality.
 
 ```text
 project/
@@ -477,6 +477,7 @@ project/
       policy_rules.json  # Canonical source rules and versioned agreed interpretations
     schemas.py           # Claim, interpretation, assessment, final response
     policy.py            # Load and validate policy registry
+    facts.py             # Evidence-linked interpretation boundary
     rules.py             # Dates, documents, flags, coverage, routing
     provider.py          # One real LLM adapter and typed interface
     prompting.py         # Versioned prompt construction
@@ -491,15 +492,18 @@ project/
   data/
     cases/               # Five standalone runtime inputs with field provenance
     source_cases.json    # Original input summaries; never passed as expected answers
+    rule_facts/          # Explicitly manual observations for offline rule tests
     edge_cases/          # Additional controlled synthetic cases
   evaluation/
     expectations.json
+    check_rules.py       # Reproduce deterministic checks against human targets
     assess.py
   tests/
     test_rules.py
     test_contracts.py
     test_service_failures.py
   reports/
+    rules/results.json   # Actual deterministic results; not live AI outputs
     runs/                # Saved synthetic live outputs and metrics
     test_results.md
   docs/

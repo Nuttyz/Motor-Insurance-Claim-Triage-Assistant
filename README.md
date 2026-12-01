@@ -2,7 +2,7 @@
 
 An assignment prototype supporting claim officers during initial triage. Final claim decisions remain with a human officer.
 
-**Completed milestones: project setup, policy registry, data contracts, and synthetic scenarios.** Five completed scenario inputs and human-authored expected assessments are prepared and validated. Claim triage, the UI, policy execution, and live evaluation are subsequent milestones. Follow [TODO.md](TODO.md) for progress and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the finalized design decisions.
+**Completed milestones: steps 1-5, including deterministic policy checks and routing.** All five scenarios match their route/finding targets using explicitly manual narrative observations. LLM interpretation/explanation, full AI triage, UI, and live evaluation remain later milestones. Follow [TODO.md](TODO.md) for progress and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for finalized decisions.
 
 ## Local setup
 
@@ -81,7 +81,7 @@ This offline command validates all 21 source rules and 12 user-confirmed interpr
 
 Original policy wording remains separate from prototype interpretations. Each run can resolve a configurable history threshold without changing source/default records. Registry and effective configuration have separate SHA-256 fingerprints for traceability. `grounding_context(repeated_claims_threshold=...)` includes the full policy, interpretations, and applied threshold. Structural checks catch missing rules and invalid references; a reviewer still needs to check semantic fidelity against the assignment.
 
-Registry validation is not claim evaluation. Document checks, date arithmetic, and routing execution arrive in step 5.
+Registry validation is not claim evaluation. Document checks, date arithmetic, and routing execution are implemented separately in `claim_triage.rules`.
 
 ## Data contracts
 
@@ -105,7 +105,18 @@ claim-triage validate-claim data/cases/case_1.json
 
 The [scenario guide](docs/scenarios.md) explains the five fixtures in `data/cases/`, their original summaries in `data/source_cases.json`, and their human-authored targets in `evaluation/expectations.json`. Inputs contain complete labeled synthetic background while preserving each intentional gap. Expected answers are separate and are not loaded by the runtime input loader. Input hashes and a default-policy snapshot detect stale input/target pairing.
 
-These are expected results, not successful model outputs or a passed routing benchmark. `check-scenarios` performs artifact validation only. Case 5's agreed default remains Manual review; its manifest also records the brief's broader Manual/Rejection-review allowance.
+These remain human-authored targets, not model outputs. `check-scenarios` performs artifact validation only; the rules-only check below now compares actual deterministic results with those targets. Case 5's agreed default remains Manual review; its manifest also records the brief's broader Manual/Rejection-review allowance.
+
+## Policy checks and routing
+
+```bash
+claim-triage check-rules data/cases/case_2.json --facts data/rule_facts/case_2.json
+python evaluation/check_rules.py
+```
+
+The [policy-engine guide](docs/policy_checks.md) explains document checks, filing delay, calendar-month history counting, exclusions, and route precedence. The single-case command honors `REPEATED_CLAIMS_THRESHOLD`; the reproducible scenario check uses the reviewed default policy and writes `reports/rules/results.json`.
+
+`data/rule_facts/` holds manually supplied, evidence-linked observations for offline rule tests. The engine makes no provider calls or keyword-based narrative decisions. Without reviewed observations, it requests narrative interpretation before allowing Standard processing. These results are explicitly marked `ai_generated: false`; genuine model-assisted triage remains a later milestone.
 
 ## Directory layout
 
@@ -114,7 +125,9 @@ These are expected results, not successful model outputs or a passed routing ben
 - `src/claim_triage/resources/`: canonical, packaged policy JSON.
 - `policy/`: human-readable policy reference; `prompts/`: future actual LLM prompts.
 - `data/cases/`: five validated synthetic inputs; `data/source_cases.json`: original input summaries; `data/edge_cases/`: future extra tests.
-- `evaluation/expectations.json`: human-authored targets; the executable evaluator and saved live results in `reports/runs/` remain future work.
+- `data/rule_facts/`: manual observations for deterministic tests, separate from runtime claim inputs and expected assessments.
+- `evaluation/expectations.json`: human-authored targets; `evaluation/check_rules.py`: reproducible rules-only comparisons.
+- `reports/rules/results.json`: actual deterministic check evidence; the live evaluator/results in `reports/runs/` remain future work.
 - `docs/`: data-contract reference and JSON Schema exports; solution design and limitations are future artifacts.
 
 The full submission will include runnable code, prompts, all five scenario evaluations, a README, an eight-page design PDF, and limitations. These future deliverables are tracked separately rather than represented as completed features.

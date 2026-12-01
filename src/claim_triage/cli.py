@@ -33,6 +33,9 @@ def main(argv: list[str] | None = None) -> int:
     scenarios.add_argument(
         "--expectations", type=Path, default=Path("evaluation/expectations.json")
     )
+    rules = commands.add_parser("check-rules", help="Run deterministic policy checks; no AI call")
+    rules.add_argument("path", type=Path)
+    rules.add_argument("--facts", type=Path, help="Evidence-linked narrative observations JSON")
     args = parser.parse_args(argv)
 
     if args.command == "check-scenarios":
@@ -94,6 +97,32 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"local_setup_valid": False, "configuration_errors": errors}, indent=2))
         return 2
 
+    if args.command == "check-rules":
+        from claim_triage.facts import ClaimFacts
+        from claim_triage.fixtures import load_claim_case
+        from claim_triage.policy import load_policy
+        from claim_triage.rules import evaluate_claim
+
+        try:
+            claim = load_claim_case(args.path)
+            facts = ClaimFacts.model_validate_json(args.facts.read_text()) if args.facts else None
+            registry = load_policy()
+            result = evaluate_claim(
+                claim,
+                facts=facts,
+                registry=registry,
+                effective_policy=registry.effective(
+                    repeated_claims_threshold=settings.repeated_claims_threshold
+                ),
+            )
+        except (OSError, ValueError):
+            print(
+                json.dumps({"policy_checks_valid": False, "error": "Claim/fact validation failed"})
+            )
+            return 2
+        print(result.model_dump_json(indent=2))
+        return 0
+
     if args.command == "check-policy":
         from claim_triage.policy import PolicyRegistryError, load_policy
 
@@ -113,7 +142,8 @@ def main(argv: list[str] | None = None) -> int:
                     "interpretation_count": len(registry.interpretations),
                     "effective_policy": effective.model_dump(mode="json"),
                     "effective_fingerprint": effective.fingerprint,
-                    "claim_evaluation_implemented": False,
+                    "policy_checks_implemented": True,
+                    "ai_triage_implemented": False,
                 },
                 indent=2,
             )
@@ -136,6 +166,7 @@ def main(argv: list[str] | None = None) -> int:
                 "history_window_months": HISTORY_WINDOW_MONTHS,
                 "exclude_current_claim": EXCLUDE_CURRENT_CLAIM,
                 "triage_implemented": False,
+                "policy_checks_implemented": True,
             },
             indent=2,
         )

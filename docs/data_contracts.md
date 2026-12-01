@@ -2,7 +2,7 @@
 
 Contract version: **1.0.0**. Canonical implementation: `src/claim_triage/schemas.py`.
 
-These are application data contracts, not claim-decision logic. They validate shape, basic consistency, provenance references, and audit identity. Applying policy, counting history, selecting routes, verifying interpretation entailment, and checking recommendation completeness are subsequent milestones.
+These are application data contracts, not claim-decision logic. They validate shape, basic consistency, provenance references, and audit identity. Applying policy, counting history, and selecting routes are implemented separately in the step 5 engine; verifying interpretation entailment and full model-response consistency remain later workflow responsibilities.
 
 ## Use and exports
 

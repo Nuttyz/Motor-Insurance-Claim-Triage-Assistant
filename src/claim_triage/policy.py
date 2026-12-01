@@ -1,4 +1,4 @@
-"""Versioned policy data and integrity checks; claim evaluation is a later milestone."""
+"""Versioned policy data and integrity checks; claim evaluation lives in rules.py."""
 
 import hashlib
 import json

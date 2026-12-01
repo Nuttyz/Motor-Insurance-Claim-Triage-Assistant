@@ -1,0 +1,20 @@
+{
+  "claim_id": "SYN-CASE-002",
+  "interpretation_source": "manual_test",
+  "event_type": null,
+  "event_evidence": [],
+  "observations": [
+    {
+      "name": "illegal_racing",
+      "value": true,
+      "evidence": [
+        {
+          "source_pointer": "/claim_description",
+          "quote": "illegal street race",
+          "start": null,
+          "end": null
+        }
+      ]
+    }
+  ]
+}
