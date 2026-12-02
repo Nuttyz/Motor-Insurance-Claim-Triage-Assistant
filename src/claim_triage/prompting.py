@@ -23,8 +23,10 @@ def load_prompt(
     provider: str = "openai",
 ) -> Prompt:
     version = f"{stage}_v2"
-    if provider == "ollama":
-        version = f"{stage}_ollama_v3"
+    if stage == "explain":
+        version = "explain_v4"
+    elif provider == "ollama":
+        version = f"{stage}_ollama_v4"
     raw = (
         files("claim_triage")
         .joinpath("resources", "prompts", version + ".md")
@@ -35,7 +37,11 @@ def load_prompt(
         sha256=hashlib.sha256(raw.encode()).hexdigest(),
         instructions=raw
         + "\n\nTRUSTED POLICY AND AGREED INTERPRETATIONS\n"
-        + registry.grounding_context(repeated_claims_threshold=threshold),
+        + "\n".join(
+            line
+            for line in registry.grounding_context(repeated_claims_threshold=threshold).splitlines()
+            if not line.startswith("INTERPRETATION CONFIGURATION:")
+        ),
     )
 
 

@@ -99,7 +99,7 @@ def local_harness(number=1):
                 {key: ref[key] for key in ("source_pointer", "quote")}
                 for ref in content["event_evidence"]
             ]
-        else:
+        elif body["format"]["title"] == "LocalExplanationDraft":
             content["references"] = {
                 ref["output_pointer"].lstrip("/"): {
                     "source_rule_ids": ref["source_rule_ids"],
@@ -174,6 +174,8 @@ def test_local_config_needs_no_key_and_rejects_cloud_models():
 @pytest.mark.parametrize(
     "status,code,retryable",
     [
+        (401, "authentication_failed", False),
+        (403, "permission_denied", False),
         (404, "local_model_not_found", False),
         (500, "local_provider_http_error", True),
         (302, "local_provider_http_error", False),

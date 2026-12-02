@@ -1,0 +1,221 @@
+{
+  "claim_summary": "The customer reported severe front-end damage but provided only one unclear photo.",
+  "initial_coverage_assessment": "Likely covered",
+  "missing_information": [
+    "Provide clearer damage photos."
+  ],
+  "risk_flags": [
+    "History has 4 prior claims in twelve months; threshold is 3."
+  ],
+  "recommended_routing": "Fraud review",
+  "reasoning": "Initial coverage: Likely covered; event: collision. History has 4 prior claims in twelve months; threshold is 3. Provide clearer damage photos. Recommend Fraud review; final decisions remain with a claim officer.",
+  "confidence_level": "Medium",
+  "confidence_score": 2,
+  "confidence_rationale": "The history of 4 prior claims within 12 months meets the threshold for a repeated claims flag, but the unclear damage photo introduces uncertainty about the event's validity and potential fraud indicators.",
+  "remarks": [],
+  "metadata": {
+    "contract_version": "1.0.0",
+    "claim_id": "SYN-CASE-004",
+    "run_id": "328f9367-9c2b-4e3c-b68b-8611dd4cc291",
+    "generated_at": "2026-12-02T03:17:47.515162Z",
+    "policy": {
+      "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+      "source_policy_version": "assignment-2026-v1",
+      "interpretation_version": "1.0.0",
+      "operational": {
+        "police_report_satisfies_incident_report": true,
+        "theft_damage_photos_required": false,
+        "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+        "third_party_evidence_subject": "third_party_vehicle",
+        "shared_evidence_subject": "both_vehicles",
+        "late_submission_limit_days": 30,
+        "unknown_late_reason_route": "Manual review",
+        "repeated_claims_default_threshold": 3,
+        "history_window_months": 12,
+        "exclude_current_claim": true,
+        "history_anchor": "claim_submitted_date",
+        "route_precedence": [
+          "Rejection review",
+          "Fraud review",
+          "Manual review",
+          "Standard processing"
+        ],
+        "confidence_scores": {
+          "High": 3,
+          "Medium": 2,
+          "Low": 1
+        },
+        "human_final_decision_required": true
+      },
+      "repeated_claims_threshold": 3
+    },
+    "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+    "processing_status": "completed",
+    "generation_mode": "live_llm",
+    "provider": "ollama",
+    "model_name": "qwen3:8b",
+    "prompt_version": "interpret_ollama_v4@82b640de0720eda71c1f4c3edf93472c70826ad013b4e457f825a40140a68c5d/explain_v4@9f5a6ddd2b956cf7b68e412a9aeff230977de7acf611ae067184d3a61603c398",
+    "provider_requests": 2,
+    "latency_ms": 9072.185833996627,
+    "usage": {
+      "input_tokens": 5271,
+      "output_tokens": 274,
+      "total_tokens": 5545
+    },
+    "prior_claims_12m": 4,
+    "fallback_reason": null,
+    "replayed_from_run_id": null,
+    "human_review_required": true,
+    "references": [
+      {
+        "output_pointer": "/claim_summary",
+        "source_rule_ids": [
+          "COV-01"
+        ],
+        "interpretation_ids": [
+          "INT-09"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "output_pointer": "/reasoning",
+        "source_rule_ids": [
+          "COV-01",
+          "ROUTE-03",
+          "DOC-04"
+        ],
+        "interpretation_ids": [
+          "INT-06",
+          "INT-12",
+          "INT-10",
+          "INT-05"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/documents_submitted/3",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/customer_claim_history",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/claim_submitted_date",
+            "quote": "2026-11-22",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "output_pointer": "/confidence_rationale",
+        "source_rule_ids": [
+          "COV-01",
+          "ROUTE-03",
+          "DOC-04"
+        ],
+        "interpretation_ids": [
+          "INT-11"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/documents_submitted/3",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/customer_claim_history",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/claim_submitted_date",
+            "quote": "2026-11-22",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "output_pointer": "/missing_information/0",
+        "source_rule_ids": [
+          "DOC-04"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted/3",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "output_pointer": "/risk_flags/0",
+        "source_rule_ids": [
+          "ROUTE-03"
+        ],
+        "interpretation_ids": [
+          "INT-05"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/customer_claim_history",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "output_pointer": "/recommended_routing",
+        "source_rule_ids": [
+          "ROUTE-03"
+        ],
+        "interpretation_ids": [
+          "INT-06",
+          "INT-12"
+        ],
+        "evidence": []
+      },
+      {
+        "output_pointer": "/initial_coverage_assessment",
+        "source_rule_ids": [
+          "COV-01"
+        ],
+        "interpretation_ids": [
+          "INT-09"
+        ],
+        "evidence": []
+      }
+    ]
+  }
+}

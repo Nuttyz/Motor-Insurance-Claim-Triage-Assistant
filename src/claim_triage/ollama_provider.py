@@ -9,10 +9,8 @@ from pydantic import ValidationError
 from claim_triage.config import Settings
 from claim_triage.llm_contracts import (
     InterpretationDraft,
-    LocalExplanationDraft,
     LocalInterpretationDraft,
 )
-from claim_triage.policy import load_policy
 from claim_triage.provider import ConfigurationError, ProviderError, ProviderReply, strict_schema
 from claim_triage.schemas import TokenUsage
 
@@ -36,9 +34,7 @@ class OllamaProvider:
 
     async def generate(self, *, response_model, instructions, payload, timeout_seconds):
         wire_model = (
-            LocalInterpretationDraft
-            if response_model is InterpretationDraft
-            else LocalExplanationDraft
+            LocalInterpretationDraft if response_model is InterpretationDraft else response_model
         )
         schema = strict_schema(wire_model)
         evidence_choices = []
@@ -63,31 +59,24 @@ class OllamaProvider:
                     }
                 )
 
-        collect(payload.get("CLAIM_DATA", {}))
-        if evidence_choices:
+        view = payload.get("CLAIM_DATA", {})
+        if isinstance(view.get("claim_description"), str):
+            collect(view["claim_description"], "/claim_description")
+        for index, document in enumerate(view.get("documents_submitted") or ()):
+            if isinstance(document.get("description"), str):
+                collect(document["description"], f"/documents_submitted/{index}/description")
+        if evidence_choices and wire_model is LocalInterpretationDraft:
             schema["$defs"]["LocalEvidence"] = {"anyOf": evidence_choices}
-        if wire_model is not LocalInterpretationDraft:
-            registry = load_policy()
-            for name in ("LocalReference", "LocalReasoningReference"):
-                reference = schema["$defs"][name]["properties"]
-                reference["source_rule_ids"]["items"] = {
-                    "type": "string",
-                    "enum": [r.id for r in registry.source_rules],
-                }
-                reference["interpretation_ids"]["items"] = {
-                    "type": "string",
-                    "enum": [r.id for r in registry.interpretations],
-                }
-                if name == "LocalReasoningReference":
-                    reference["source_rule_ids"] = {
-                        "type": "array",
-                        "minItems": 1,
-                        "maxItems": 1,
-                        "items": {
-                            "type": "string",
-                            "const": payload["COMPUTED_POLICY_RESULT"]["routing_rule_id"],
-                        },
-                    }
+        # UTF-8 byte count is a conservative token upper bound for the selected Qwen
+        # byte-BPE input, plus a chat-template reserve. Never silently truncate input.
+        if (
+            len(instructions.encode())
+            + len(json.dumps(payload, ensure_ascii=False).encode())
+            + self.settings.max_output_tokens
+            + 512
+            > self.settings.ollama_context_length
+        ):
+            raise ProviderError("context_budget_exceeded", request_attempted=False)
         try:
             response = await self._client.post(
                 "/api/chat",
@@ -113,6 +102,10 @@ class OllamaProvider:
             raise ProviderError("provider_timeout", retryable=True) from None
         except httpx.RequestError:
             raise ProviderError("connection_failed", retryable=True) from None
+        if response.status_code in {401, 403}:
+            raise ProviderError(
+                "authentication_failed" if response.status_code == 401 else "permission_denied"
+            )
         if response.status_code == 404:
             raise ProviderError("local_model_not_found")
         if response.status_code != 200:
@@ -132,7 +125,7 @@ class OllamaProvider:
             if message.get("role") != "assistant" or message.get("tool_calls"):
                 raise ProviderError("unexpected_tool_output")
             value = wire_model.model_validate_json(message["content"])
-            if isinstance(value, (LocalInterpretationDraft, LocalExplanationDraft)):
+            if isinstance(value, LocalInterpretationDraft):
                 value = value.common_draft()
             counts = [data.get("prompt_eval_count"), data.get("eval_count")]
             usage = None

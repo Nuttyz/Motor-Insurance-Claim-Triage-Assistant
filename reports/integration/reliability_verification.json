@@ -1,0 +1,533 @@
+{
+  "artifact_kind": "reliability_verification",
+  "verification_date": "2026-12-02",
+  "created_at": "2026-12-02T03:24:41.101434+00:00",
+  "reliability_version": "2.0.0",
+  "verification_scope": "One final actual local smoke per supplied scenario, plus retained development failures and a controlled unavailable endpoint. Not repeated evaluation or claim-officer signoff.",
+  "model": {
+    "version": "0.40.19",
+    "model_name": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "model_size_bytes": 5225388164,
+    "quantization": "Q4_K_M"
+  },
+  "selected_limits": {
+    "max_retries": 1,
+    "max_corrections": 1,
+    "max_attempts_per_phase": 2,
+    "max_attempts_overall": 4,
+    "request_timeout_seconds": 120.0,
+    "total_timeout_seconds": 300.0
+  },
+  "provider_configuration": {
+    "base_url": "http://127.0.0.1:11434",
+    "context_length": 16384,
+    "think": false,
+    "temperature": 0
+  },
+  "cases": [
+    {
+      "case_id": "case_1",
+      "fallback_reason": "explain:consistency_failed",
+      "run_id": "7d1d7e76-6c83-4a8c-87c1-eaf91670e948",
+      "generated_at": "2026-12-02T03:22:14.952120+00:00",
+      "mode": "actual_local_inference",
+      "exit_code": 5,
+      "processing_status": "degraded",
+      "route": "Manual review",
+      "coverage": "Likely covered",
+      "confidence": "Low",
+      "confidence_score": 1,
+      "latency_seconds": 15.059,
+      "generation_requests": 3,
+      "corrections": 1,
+      "validation_findings": [
+        [
+          "unsupported_document_confidence_penalty"
+        ],
+        [
+          "unsupported_document_confidence_penalty"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 7989,
+        "output_tokens": 469,
+        "total_tokens": 8458
+      },
+      "checks": {
+        "result_and_audit_match": true,
+        "canonical_input_and_policy_match": true,
+        "references_resolve_and_quotes_match": true,
+        "actual_selected_local_provider": true,
+        "expected_route": true,
+        "allowed_coverage": true,
+        "exact_missing_codes": true,
+        "exact_risk_codes": true,
+        "expected_remarks": true,
+        "human_review_required": true,
+        "accepted_interpretation": true,
+        "new_reliability_and_reference_strategy": true,
+        "bounded_attempts": true
+      },
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case1.result.json",
+          "sha256": "39495141c76e562e5d298e6c7cd0579ce226acae7dd798723440a0f1886e2918"
+        },
+        {
+          "path": "reports/integration/step8_case1.run.json",
+          "sha256": "dcb29e7648e64d085efa269483aa268165e42da2212e56be428c1ef4a2f6e45b"
+        }
+      ],
+      "assistant_review": {
+        "assessment": "explicit_degraded_result_after_exhausted_checks",
+        "notes": "Only third-party contact and third-party vehicle evidence are requested. No police-report implication. Writer assigned Low solely for clear missing documents in both attempts; checks rejected those drafts and returned explicit degraded Low/1 deterministic output. This fallback confidence reflects the failed automated assessment, not a document-completeness score. Interpretation also asserted negative geography without explicit narrative support; quote existence cannot prove entailment and officer review remains required."
+      }
+    },
+    {
+      "case_id": "case_2",
+      "fallback_reason": "explain:consistency_failed",
+      "run_id": "de0c3a88-6018-4969-824a-f031aef6b9eb",
+      "generated_at": "2026-12-02T03:24:28.811691+00:00",
+      "mode": "actual_local_inference",
+      "exit_code": 5,
+      "processing_status": "degraded",
+      "route": "Rejection review",
+      "coverage": "Not covered",
+      "confidence": "Low",
+      "confidence_score": 1,
+      "latency_seconds": 14.49,
+      "generation_requests": 3,
+      "corrections": 1,
+      "validation_findings": [
+        [
+          "route_prose_mismatch"
+        ],
+        [
+          "invented_conflict"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 7828,
+        "output_tokens": 475,
+        "total_tokens": 8303
+      },
+      "checks": {
+        "result_and_audit_match": true,
+        "canonical_input_and_policy_match": true,
+        "references_resolve_and_quotes_match": true,
+        "actual_selected_local_provider": true,
+        "expected_route": true,
+        "allowed_coverage": true,
+        "exact_missing_codes": true,
+        "exact_risk_codes": true,
+        "expected_remarks": true,
+        "human_review_required": true,
+        "accepted_interpretation": true,
+        "new_reliability_and_reference_strategy": true,
+        "bounded_attempts": true
+      },
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case2.result.json",
+          "sha256": "9fff8df2eaa65a7ef0ae58795009e60b4d2dccee4c3cd05375fccea350be0dda"
+        },
+        {
+          "path": "reports/integration/step8_case2.run.json",
+          "sha256": "4ba7916d0a71dd4233cce01872e835b77fb518d16f5af2c03b7ba10d3c3f8888"
+        }
+      ],
+      "assistant_review": {
+        "assessment": "explicit_degraded_result_after_exhausted_checks",
+        "notes": "Illegal-racing exclusion and no document gaps are preserved. The first writer attempt failed route wording; its correction failed the conflict-prose check even with the explicit-negation refinement. It returns an explicit degraded Low/1 Rejection review. Discarded live drafts are not stored, so the report does not infer their exact wording from the issue code."
+      }
+    },
+    {
+      "case_id": "case_3",
+      "fallback_reason": null,
+      "run_id": "b7b32d14-924f-4594-96a9-adf0c5fc19a6",
+      "generated_at": "2026-12-02T03:23:22.601813+00:00",
+      "mode": "actual_local_inference",
+      "exit_code": 0,
+      "processing_status": "completed",
+      "route": "Manual review",
+      "coverage": "Likely covered",
+      "confidence": "Medium",
+      "confidence_score": 2,
+      "latency_seconds": 8.32,
+      "generation_requests": 2,
+      "corrections": 0,
+      "validation_findings": [],
+      "usage": {
+        "input_tokens": 5284,
+        "output_tokens": 261,
+        "total_tokens": 5545
+      },
+      "checks": {
+        "result_and_audit_match": true,
+        "canonical_input_and_policy_match": true,
+        "references_resolve_and_quotes_match": true,
+        "actual_selected_local_provider": true,
+        "expected_route": true,
+        "allowed_coverage": true,
+        "exact_missing_codes": true,
+        "exact_risk_codes": true,
+        "expected_remarks": true,
+        "human_review_required": true,
+        "accepted_interpretation": true,
+        "new_reliability_and_reference_strategy": true,
+        "bounded_attempts": true
+      },
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case3.result.json",
+          "sha256": "1bcc8ef9d5430ee222b2a28bbc245e8387356b2390ec718e55992572e0bcac08"
+        },
+        {
+          "path": "reports/integration/step8_case3.run.json",
+          "sha256": "b2ee4161c394f1cdcd93c4438c44f8fc11913c7881bc2a2dbd6f116b735ab6c8"
+        }
+      ],
+      "assistant_review": {
+        "assessment": "core_checks_pass_with_prose_review",
+        "notes": "Theft: police report is the only gap; skipped photos remain a nonblocking remark. Inventory-level provenance replaces the earlier document-type-only citation."
+      }
+    },
+    {
+      "case_id": "case_4",
+      "fallback_reason": null,
+      "run_id": "9ea944e5-d507-4104-a82d-2a6e89a457f7",
+      "generated_at": "2026-12-02T03:21:40.141773+00:00",
+      "mode": "actual_local_inference",
+      "exit_code": 0,
+      "processing_status": "completed",
+      "route": "Fraud review",
+      "coverage": "Likely covered",
+      "confidence": "Medium",
+      "confidence_score": 2,
+      "latency_seconds": 21.811,
+      "generation_requests": 3,
+      "corrections": 1,
+      "validation_findings": [
+        [
+          "history_count_mismatch"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 8178,
+        "output_tokens": 517,
+        "total_tokens": 8695
+      },
+      "checks": {
+        "result_and_audit_match": true,
+        "canonical_input_and_policy_match": true,
+        "references_resolve_and_quotes_match": true,
+        "actual_selected_local_provider": true,
+        "expected_route": true,
+        "allowed_coverage": true,
+        "exact_missing_codes": true,
+        "exact_risk_codes": true,
+        "expected_remarks": true,
+        "human_review_required": true,
+        "accepted_interpretation": true,
+        "new_reliability_and_reference_strategy": true,
+        "bounded_attempts": true
+      },
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case4.result.json",
+          "sha256": "5c51e9efaf9f9fd6d20f900ba6a3b00cbf842387bc4b0976e61dbf92cbe4d388"
+        },
+        {
+          "path": "reports/integration/step8_case4.run.json",
+          "sha256": "2aee9aeff46c802e4fd200bd35d83e272b5c4755125080a7124f1ac5ba624398"
+        }
+      ],
+      "assistant_review": {
+        "assessment": "core_checks_pass_with_prose_review",
+        "notes": "Four prior claims in the anchored twelve-month window are distinct from threshold three. Clearer photos requested; Fraud review is a referral. The single correction fixed the writer count. Interpretation also contains unsupported negative geography/third-party observations, although they do not change the policy result for this fixture; this is an unresolved model-quality limitation for step 10. No proven-fraud conclusion is made. Full history and anchor are cited."
+      }
+    },
+    {
+      "case_id": "case_5",
+      "fallback_reason": null,
+      "run_id": "71148fad-eb77-4dc6-a853-4d0a98cfb708",
+      "generated_at": "2026-12-02T03:23:58.623730+00:00",
+      "mode": "actual_local_inference",
+      "exit_code": 0,
+      "processing_status": "completed",
+      "route": "Manual review",
+      "coverage": "Possibly covered",
+      "confidence": "Low",
+      "confidence_score": 1,
+      "latency_seconds": 10.572,
+      "generation_requests": 2,
+      "corrections": 0,
+      "validation_findings": [],
+      "usage": {
+        "input_tokens": 5326,
+        "output_tokens": 344,
+        "total_tokens": 5670
+      },
+      "checks": {
+        "result_and_audit_match": true,
+        "canonical_input_and_policy_match": true,
+        "references_resolve_and_quotes_match": true,
+        "actual_selected_local_provider": true,
+        "expected_route": true,
+        "allowed_coverage": true,
+        "exact_missing_codes": true,
+        "exact_risk_codes": true,
+        "expected_remarks": true,
+        "human_review_required": true,
+        "accepted_interpretation": true,
+        "new_reliability_and_reference_strategy": true,
+        "bounded_attempts": true
+      },
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case5.result.json",
+          "sha256": "41eae135fddbe5fc365572845fdc68e6c5117e6866868b6706fdaa5eeff3079d"
+        },
+        {
+          "path": "reports/integration/step8_case5.run.json",
+          "sha256": "9d7efa4aaee44f0b3921b58fcfd893760ba500382441273925288de8244d049a"
+        }
+      ],
+      "assistant_review": {
+        "assessment": "core_checks_pass_with_prose_review",
+        "notes": "Flood and 45-day filing delay. Requests the missing reason; validity remains unknown with potential exclusion and Manual review. Low/1 is permitted here because coverage applicability is unresolved, unlike case 1. No unrelated unresolved indicators are added. Like cases 1/2/4, interpretation also asserted negative geography/third-party indicators without explicit narrative support; quote validity does not establish those denials. Structured fixture facts keep the route unchanged."
+      }
+    }
+  ],
+  "degraded_evidence": [
+    {
+      "description": "Controlled unavailable loopback endpoint (port 1), outside sandbox; main .env unchanged.",
+      "uses_final_product_version": true,
+      "exit_code": 5,
+      "processing_status": "degraded",
+      "route": "Manual review",
+      "fallback_reason": "local_runtime_unavailable",
+      "generation_requests": 0,
+      "attempts": [],
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_unavailable.result.json",
+          "sha256": "5560dbdd542994c231cc9fec24462cd4b08a344610ad6aba2ac38a65105eb986"
+        },
+        {
+          "path": "reports/integration/step8_unavailable.run.json",
+          "sha256": "a8f9b75cf5c09e65777da8edbfb15aeab09f2f45543516c72e451bdaa6818b89"
+        }
+      ]
+    },
+    {
+      "description": "Earlier final-candidate writer failed route wording then the conflict check; returned Low-confidence Rejection review. The later negation-check regression allows explicit absence of conflict, without inferring what this discarded draft said.",
+      "uses_final_product_version": false,
+      "exit_code": 5,
+      "processing_status": "degraded",
+      "route": "Rejection review",
+      "fallback_reason": "explain:consistency_failed",
+      "generation_requests": 3,
+      "attempts": [
+        {
+          "stage": "interpret",
+          "kind": "initial",
+          "accepted": true,
+          "request_attempted": true,
+          "issues": []
+        },
+        {
+          "stage": "explain",
+          "kind": "initial",
+          "accepted": false,
+          "request_attempted": true,
+          "issues": [
+            "route_prose_mismatch"
+          ]
+        },
+        {
+          "stage": "explain",
+          "kind": "correction",
+          "accepted": false,
+          "request_attempted": true,
+          "issues": [
+            "invented_conflict"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case2_final.result.json",
+          "sha256": "58dbae6f6e27297b72233cd9a68a0cbd61e001c77cf1f7dc717b12643b2bfeae"
+        },
+        {
+          "path": "reports/integration/step8_case2_final.run.json",
+          "sha256": "fe09d8cf9c3a5046e35105648c3030972baef3d701c51d2b5022410d9a055436"
+        }
+      ]
+    },
+    {
+      "description": "Development prompt before final explicit count/threshold guidance: wrong route/count persisted through one correction; fallback preserved Fraud review.",
+      "uses_final_product_version": false,
+      "exit_code": 5,
+      "processing_status": "degraded",
+      "route": "Fraud review",
+      "fallback_reason": "explain:consistency_failed",
+      "generation_requests": 3,
+      "attempts": [
+        {
+          "stage": "interpret",
+          "kind": "initial",
+          "accepted": true,
+          "request_attempted": true,
+          "issues": []
+        },
+        {
+          "stage": "explain",
+          "kind": "initial",
+          "accepted": false,
+          "request_attempted": true,
+          "issues": [
+            "route_prose_mismatch",
+            "history_count_mismatch"
+          ]
+        },
+        {
+          "stage": "explain",
+          "kind": "correction",
+          "accepted": false,
+          "request_attempted": true,
+          "issues": [
+            "route_prose_mismatch",
+            "history_count_mismatch"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case4_v4.result.json",
+          "sha256": "a2cd575a7584ca133163faad0bf38a790085396eb535bd6d3fb397e579ee5f7a"
+        },
+        {
+          "path": "reports/integration/step8_case4_v4.run.json",
+          "sha256": "fbd173fdda231fe2b0aa66ce22e68d316874454953353e3d848ece1b48b88191"
+        }
+      ]
+    },
+    {
+      "description": "Development wire contract before unresolved sentinel/narrative-only evidence: unmentioned indicators became unknown objects, increasing context; the unsent writer guard caused degradation. Motivated final wire/prompt change; superseded by clean case-5 smoke.",
+      "uses_final_product_version": false,
+      "exit_code": 5,
+      "processing_status": "degraded",
+      "route": "Manual review",
+      "fallback_reason": "explain:context_budget_exceeded",
+      "generation_requests": 1,
+      "attempts": [
+        {
+          "stage": "interpret",
+          "kind": "initial",
+          "accepted": true,
+          "request_attempted": true,
+          "issues": []
+        },
+        {
+          "stage": "explain",
+          "kind": "initial",
+          "accepted": false,
+          "request_attempted": false,
+          "issues": [
+            "context_budget_exceeded"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case5_final.result.json",
+          "sha256": "b76f65cabef474282e1664013831e2ac376e0eb91b70d18bf23bafba7d08eca0"
+        },
+        {
+          "path": "reports/integration/step8_case5_final.run.json",
+          "sha256": "69e881323773c736ae94cc942ba77c6d9f38bf5b9a40d26fe7aca8e87380fe9e"
+        }
+      ]
+    }
+  ],
+  "development_findings": [
+    {
+      "description": "Actual correction succeeded: first explanation failed route wording; the second passed.",
+      "processing_status": "completed",
+      "corrections": 1,
+      "risk_codes": [
+        "illegal_racing_exclusion"
+      ],
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case2_release.result.json",
+          "sha256": "80168e499a52779721cbba9a6d65052b57c20d748083285aac4f14df9da0e44d"
+        },
+        {
+          "path": "reports/integration/step8_case2_release.run.json",
+          "sha256": "b76d83d71fc144a87424dd9d567a5393de8a74093a9513f266b8c0bdd8e3d9c2"
+        }
+      ]
+    },
+    {
+      "description": "Actual omission: route and gaps matched but severe-damage risk was absent; exact comparison caught it. Superseded by final prompt.",
+      "processing_status": "completed",
+      "corrections": 0,
+      "risk_codes": [
+        "repeated_claims"
+      ],
+      "artifacts": [
+        {
+          "path": "reports/integration/step8_case4_release.result.json",
+          "sha256": "31963c4b83d465c537d0c2aab7f6daec0b3f44a371b78552be99516bf1a8c740"
+        },
+        {
+          "path": "reports/integration/step8_case4_release.run.json",
+          "sha256": "08bcab881b97f528396ae2702711c156a479e93e27db3ede99ab915eb10ab765"
+        }
+      ]
+    }
+  ],
+  "known_issue_resolution": {
+    "case1_police_prose": "Archived bad prose is rejected by the regression check; revised actual case 1 requests only the two applicable third-party items.",
+    "case3_inventory_citation": "Application references full inventory for missing-report context and photo remark, instead of model-selected document type only.",
+    "case4_history_citation": "Application references full scoped history and submission-date anchor, rather than one prior record date.",
+    "case4_wrong_count_development": "Bounded failed correction degraded safely; explicit actual count versus threshold in writer context/instructions fixed the final smoke.",
+    "case4_missing_severity_development": "Exact risk-code comparison caught an omitted severe-damage observation despite correct routing/gaps. Explicit indicator instructions restored the secondary risk flag in the final smoke.",
+    "case5_unknown_slots_development": "New local unresolved sentinel and full nine-null generic example separate unmentioned from raised uncertainty; final smoke retains only late-reason gap."
+  },
+  "offline_checks": {
+    "full_suite_passed": 308,
+    "new_tests_since_step7": 42,
+    "test_mode": "Synthetic HTTP/fault injection; separate from actual model runs.",
+    "lint_passed": true,
+    "format_passed": true,
+    "dependencies_consistent": true,
+    "source_and_wheel_built": true,
+    "archive_secret_exclusion_verified": true,
+    "isolated_wheel_verified": true,
+    "evidence_and_source_hashes_match": true
+  },
+  "source_sha256": {
+    "src/claim_triage/service.py": "689eb22017c9a4099b9c0465a81a13f6737812e2d636151bb89efbc4ef19c874",
+    "src/claim_triage/reliability.py": "e8106f63995676be140960948979d93e9be93a7dd0da21295e973a99fb9593cf",
+    "src/claim_triage/ollama_provider.py": "2c4f2b326a8c3ec1d82c9770245b21329e3361c804eabda414d3891e793b413f",
+    "src/claim_triage/llm_contracts.py": "2c60bdda9ad7085fea42c07ed51268364300e097d18987cab63cf3d8c0086f66",
+    "src/claim_triage/resources/prompts/interpret_ollama_v4.md": "8e7afa047cee3bbb923021a3368c02333abfbb44b08cc2c3424a15489328a571",
+    "src/claim_triage/resources/prompts/explain_v4.md": "471a903b185188fa334bc2a8d83381b435389dedcd4c09cfb8856050135a7259"
+  },
+  "limitations": [
+    "Targeted consistency checks and provenance do not prove general entailment or injection immunity; human review is required.",
+    "Confidence is an advisory ordinal self-assessment; label equality with a human-authored example is not an accuracy metric.",
+    "Context check is a conservative byte upper bound for selected Qwen/default template and can reject fitting inputs.",
+    "Timing excludes local inventory/export and depends on warm model/device state; not a benchmark.",
+    "Client generation attempts do not prove server acceptance; missing usage remains unknown.",
+    "Earlier reports are retained unchanged and are not backfilled with new checks or metadata.",
+    "Copied exports are byte-for-byte; development failures are explicitly superseded, not silently relabeled.",
+    "No paid API calls; electricity/hardware costs are not estimated. Repeated evaluation remains step 10."
+  ],
+  "source_sha256_scope": "Source hashes identify the version inspected for this report; runs preserve their actual prompt/schema hashes and outcomes. Latest case-1/3/4 calls preceded only the explicit-negation check refinement; case-2/5 calls used that refinement. No discarded draft was reconstructed or retroactively accepted."
+}

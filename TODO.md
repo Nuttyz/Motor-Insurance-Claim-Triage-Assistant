@@ -2,7 +2,7 @@
 
 Updated: 2 December 2026. Target package-ready date: 10 December; deadline: 11 December 2026.
 
-Status: steps 1-7 implementation/integration complete. The local `triage` CLI runs Ollama `qwen3:8b` and exports results/audits; 266 offline tests pass. A genuine CLI case-2 run completed with reviewed exports. The earlier five-case smoke matches routing/core fields, while prose/citation findings remain open under steps 8 and 10. Paid OpenAI calls remain deferred.
+Status: steps 1-8 implementation/integration complete. Local Ollama `qwen3:8b` now uses targeted consistency checks, application-owned citations, bounded correction/retry, and explicit deterministic degraded results. All 308 offline tests pass. The latest five-case local smoke produced three completed and two degraded assessments, all with expected routes and exact policy finding sets. See `reports/integration/reliability_verification.json` and `docs/reliability.md`; model interpretation/prose limitations remain for repeated evaluation in step 10. Paid OpenAI calls remain deferred.
 
 ## Local provider implementation
 
@@ -23,7 +23,7 @@ Status: steps 1-7 implementation/integration complete. The local `triage` CLI ru
 - [x] **5. Policy checks:** documents, report equivalence, theft-photo exception, dates, coverage, risk, configurable history trigger, routing precedence, and grounded observation interface; verified against all five prepared scenarios and boundary cases.
 - [x] **6. LLM integration:** local Ollama adapter plus optional OpenAI adapter, structured interpretation/explanation, evidence/reference validation, confidence, and audit assembly. All five actual local smokes match routing/core fields; 235 offline tests pass. This verifies integration, not uniformly correct prose; documented semantic findings remain for steps 8/10.
 - [x] **7. End-to-end CLI:** local-only `triage --case`, exact readable headings or JSON stdout, result/audit exports, runtime inventory, safe exits, and configurable threshold. Verified with 31 new offline tests and a genuine case-2 CLI run.
-- [ ] **8. Reliability:** broader consistency checks (including unsupported prose), bounded correction, failure/degraded states, injection defenses, and audit records. Address case 1's incorrect police-report implication without silently relabeling it a pass.
+- [x] **8. Reliability:** targeted unsupported-prose checks, application-owned citations, shared bounded retry/correction, context guard, explicit Low-confidence degraded states, injection defenses, and audit records. Archived case-1 police prose is rejected; original failures remain unchanged. Latest local smoke: three completed/two degraded, with model-quality limits retained for step 10.
 - [ ] **9. Streamlit interface:** case selection, editable input, results, policy references, review boundary, and JSON export.
 - [ ] **10. Evaluation:** repeat the five scenarios, standard path, boundaries, overrides, and failures; fix material issues and improve citation relevance. Initial local smoke review exists, with correct routes but nonuniform explanation quality.
 - [ ] **11. Results report:** actual inputs/outputs, assessments, limitations, latency, usage, and available cost measurements.
@@ -43,6 +43,23 @@ Status: steps 1-7 implementation/integration complete. The local `triage` CLI ru
 Step 7 verification (2 December 2026): 266 tests pass, including 31 new CLI tests through the real service and synthetic local HTTP. Tests cover all five scenarios, exact headings/theft remarks, result/audit round trips and identity, threshold overrides, bad inputs/configuration, remote-provider rejection, stopped/missing/invalid runtime, failed/incomplete generation, interruptions, export conflicts, concurrent creation/rollback, and secret redaction. Lint/format/dependency/build checks pass. The wheel runs CLI help, rejects bad input, and validates the actual audit from outside the workspace without importing evaluation answers or making requests. Distributions include the CLI modules/docs/tests and reviewed evidence, excluding local credentials/runtime files.
 
 The genuine CLI case-2 assessment used two local generation requests and took 38.210 seconds for the model workflow, including its cold start. It returned Rejection review, no missing documents, and High/3 confidence with correct exclusion reasoning. Result/audit exports match and their input hash/policy references validate. Reviewed copies and timing/usage/model identity are in `reports/integration/cli_verification.json`, `cli_case2.result.json`, and `cli_case2.run.json`. This is one actual CLI case, not a repeated CLI benchmark or claim-officer approval. The initially stopped server produced an actionable failure with no result; it was started locally with cloud disabled for verification.
+
+## Step 8 details
+
+- [x] Isolate the explanation writer from irrelevant raw inventory/history; attach application-owned citations covering the checked findings.
+- [x] Check route, confidence, policy references, unsupported document/history/conflict prose, and final-decision language; regress saved failures.
+- [x] Share one retry/correction allowance per phase, cap all generation attempts at four, and preserve the total deadline and honest usage traces, including unsent context-guard attempts.
+- [x] Return explicit Low-confidence deterministic degraded results on recoverable model failures; retain reliable specialist routes and prevent unreviewed Standard processing.
+- [x] Expose degraded results consistently in CLI/export/audit with exit 5; preserve hard errors for invalid setup/policy, authentication/permission failures, and interrupts.
+- [x] Verify offline failures/corrections/context/injection cases and actual local outputs; update docs and package evidence.
+
+Step 8 verification (2 December 2026): 308 offline tests pass (42 more than step 7), with lint/format/dependency checks passing. Tests cover shared retry/correction slots, the four-attempt cap, deadlines, refusals, invalid/hidden/structured-field evidence, named unmentioned versus unresolved slots, unsupported prose/confidence/alternative routes, injection attempts, hard authentication failures, unsent context guards, unknown usage, explicit degraded CLI exports, and retained specialist routes. Current prose checks also allow explicit statements that conflicts are absent.
+
+Source/wheel builds, packaged module/prompt/docs/test/evidence inclusion, configured-secret/local-environment exclusion, report/source hashes, and isolated-wheel execution outside the workspace pass. The installed wheel loads current prompts, validates all five new audits, renders CLI help, and constructs a zero-request fallback without importing evaluation targets or making requests.
+
+The latest local verification uses actual `qwen3:8b` calls, not simulated responses. Cases 3/4/5 completed; cases 1/2 exhausted correction and returned explicit degraded Low/1 results. All five retain the expected routes, allowed coverage, exact missing/risk codes, and remarks. Case 4's single correction fixed a wrong history count. Case 1's writer repeatedly penalized clear document gaps with Low confidence; case 2 failed route wording and then the conflict-prose check. Neither discarded explanation is presented as completed. A controlled unavailable loopback endpoint returns a contract-valid zero-generation Manual-review fallback with unknown usage and exit 5, without changing `.env`.
+
+Known police-report prose and inventory/history citation issues are addressed by regression checks, filtered writer context, and application-owned references to full checked sources. Detailed comparison also caught an omitted severe-damage flag during development; revised extraction guidance restored it in the latest case 4. Remaining interpretation weaknesses include negative observations not entailed by their quoted narratives; they do not affect these fixtures' routes but need evaluation and improvement. Targeted checks do not prove general entailment or injection immunity. The report preserves development failures, an earlier actual successful correction, measured latency/usage, model identity, file hashes, and assistant review, separately from the latest outcomes. Repeated accuracy evaluation and claim-officer review remain open.
 
 ## Step 1 details
 
@@ -126,7 +143,7 @@ The rules-only evidence remains explicitly labeled `manual_test` and `ai_generat
 - [x] Check local inference feasibility, select Ollama/`qwen3:8b`, install runtime/model, and implement adapter/configuration changes; keep real inference separate from mocked HTTP tests.
 - [x] Complete and review actual workflows through the selected local model: five non-thinking cases plus one thinking comparison; keep semantic-quality findings separate from successful structural integration.
 
-Step 6 evidence is `reports/integration/verification.json` and `reports/integration/local_smoke_review.json`, linked to unique actual outputs under `reports/runs/`. The original OpenAI failure is retained separately in `reports/integration/openai_verification_2026-12-01.json`. The smoke runner defaults to Ollama; remote use remains deferred. Step 7 now adds the user-facing CLI and its separate verification record. Broader reliability/fallback work (step 8) and repeated evaluation remain open.
+Step 6 evidence is `reports/integration/verification.json` and `reports/integration/local_smoke_review.json`, linked to unique actual outputs under `reports/runs/`. The original OpenAI failure is retained separately in `reports/integration/openai_verification_2026-12-01.json`. These are historical step-6 findings, not claims that earlier prose has been retroactively fixed. Step 7 adds the CLI; step 8 adds reliability/fallback and separate evidence above. Repeated evaluation remains open.
 
 ### Local verification evidence
 

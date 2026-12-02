@@ -206,7 +206,7 @@ def test_invalid_destinations_fail_before_inference(local, tmp_path, capsys, kin
         ("server", "local_provider_http_error"),
     ],
 )
-def test_local_failures_never_export_completed_results(local, tmp_path, capsys, kind, code):
+def test_local_failures_are_failed_or_explicitly_degraded(local, tmp_path, capsys, kind, code):
     def fault(request):
         if kind == "offline":
             raise httpx.ConnectError(SECRET, request=request)
@@ -236,11 +236,20 @@ def test_local_failures_never_export_completed_results(local, tmp_path, capsys, 
 
     local["fault"] = fault
     output, audit = tmp_path / "out.json", tmp_path / "audit.json"
-    assert main(command(2, "--output", output, "--audit-output", audit)) == 3
+    degraded = kind in {"offline", "incomplete", "bad_json", "server"}
+    assert main(command(2, "--output", output, "--audit-output", audit)) == (5 if degraded else 3)
     streams = capsys.readouterr()
-    assert json.loads(streams.err)["error"] == code
-    assert SECRET not in streams.err and not streams.out
-    assert not output.exists() and not audit.exists()
+    assert SECRET not in streams.err + streams.out
+    if degraded:
+        assert json.loads(streams.err)["fallback_reason"].endswith(code)
+        result = TriageOutput.model_validate_json(output.read_text())
+        assert result.metadata.processing_status == "degraded" and result.confidence_score == 1
+        assert result.metadata.generation_mode == "deterministic_fallback"
+        assert "DEGRADED RESULT" in streams.out
+        assert CliRunArtifact.model_validate_json(audit.read_text()).run.interpreted_facts is None
+    else:
+        assert json.loads(streams.err)["error"] == code and not streams.out
+        assert not output.exists() and not audit.exists()
 
 
 def test_export_race_does_not_overwrite_or_leave_partial_export_set(

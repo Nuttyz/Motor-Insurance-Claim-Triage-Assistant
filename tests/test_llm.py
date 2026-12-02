@@ -10,7 +10,7 @@ from openai import AsyncOpenAI
 
 from claim_triage.config import Settings
 from claim_triage.fixtures import load_claim_case
-from claim_triage.llm_contracts import ExplanationDraft, InterpretationDraft
+from claim_triage.llm_contracts import ExplanationDraft, InterpretationDraft, WritingDraft
 from claim_triage.policy import load_policy
 from claim_triage.prompting import claim_context, load_prompt
 from claim_triage.provider import ConfigurationError, OpenAIProvider, strict_schema
@@ -27,6 +27,7 @@ def settings(**changes):
             "openai_api_key": FAKE_KEY,
             "model_name": "synthetic-test-model",
             "max_retries": 0,
+            "max_corrections": 0,
             **changes,
         },
     )
@@ -85,40 +86,12 @@ class TransportHarness:
         else:
             claim = payload["CLAIM_DATA"]
             result = payload["COMPUTED_POLICY_RESULT"]
-            evidence = [
-                {
-                    "source_pointer": "/claim_description",
-                    "quote": claim["claim_description"],
-                    "start": None,
-                    "end": None,
-                }
-            ]
             value = {
                 "claim_summary": "Synthetic SDK-test summary: " + claim["claim_description"],
                 "reasoning": " ".join(result["reasoning_components"]),
                 "confidence_level": "Medium",
                 "confidence_score": 2,
                 "confidence_rationale": "Synthetic confidence based on cited facts.",
-                "references": [
-                    {
-                        "output_pointer": "/claim_summary",
-                        "source_rule_ids": result["coverage_rule_ids"] or ["ROUTE-02"],
-                        "interpretation_ids": [],
-                        "evidence": evidence,
-                    },
-                    {
-                        "output_pointer": "/reasoning",
-                        "source_rule_ids": [result["routing_rule_id"]],
-                        "interpretation_ids": [],
-                        "evidence": evidence,
-                    },
-                    {
-                        "output_pointer": "/confidence_rationale",
-                        "source_rule_ids": [],
-                        "interpretation_ids": ["INT-11"],
-                        "evidence": evidence,
-                    },
-                ],
             }
         response = api_response(value)
         if self.modify:
@@ -130,7 +103,7 @@ class TransportHarness:
         return httpx.Response(200, json=response)
 
 
-def run_harness(harness, *, config=None):
+def run_harness(harness, *, config=None, allow_degraded=False, claim=None):
     async def scenario():
         config_used = config or settings()
         async with AsyncOpenAI(
@@ -141,9 +114,10 @@ def run_harness(harness, *, config=None):
         ) as client:
             provider = OpenAIProvider(config_used, client=client)
             return await triage_claim(
-                load_claim_case(ROOT / f"data/cases/case_{harness.number}.json"),
+                claim or load_claim_case(ROOT / f"data/cases/case_{harness.number}.json"),
                 config_used,
                 provider=provider,
+                allow_degraded=allow_degraded,
             )
 
     return asyncio.run(scenario())
@@ -197,7 +171,7 @@ def test_prompts_include_all_rules_effective_configuration_and_no_identifiers():
     assert len(prompt.sha256) == 64
 
 
-@pytest.mark.parametrize("model", [InterpretationDraft, ExplanationDraft])
+@pytest.mark.parametrize("model", [InterpretationDraft, WritingDraft])
 def test_wire_schemas_are_strict_without_changing_application_schemas(model):
     original = model.model_json_schema()
     schema = strict_schema(model)
@@ -322,10 +296,10 @@ def test_no_key_is_a_setup_error_not_a_fake_provider_result():
         ("invented_fact_quote", "interpret"),
         ("hidden_id_citation", "interpret"),
         ("false_metadata", "interpret"),
-        ("invented_explanation_quote", "explain"),
-        ("wrong_policy_id", "explain"),
-        ("wrong_route_citation", "explain"),
-        ("missing_field_reference", "explain"),
+        ("attempted_reference_override", "explain"),
+        ("unsupported_policy_prose", "explain"),
+        ("wrong_route_rule_prose", "explain"),
+        ("missing_confidence_rationale", "explain"),
         ("wrong_route_prose", "explain"),
         ("wrong_confidence_mapping", "explain"),
         ("attempted_route_override", "explain"),
@@ -354,14 +328,14 @@ def test_untrusted_or_inconsistent_drafts_fail_without_completed_output(fault, e
         elif stage == "interpret" and fault == "false_metadata":
             value["interpretation_source"] = "manual_test"
         elif stage == "explain":
-            if fault == "invented_explanation_quote":
-                value["references"][0]["evidence"][0]["quote"] = "invented paid claim"
-            elif fault == "wrong_policy_id":
-                value["references"][0]["source_rule_ids"] = ["COV-99"]
-            elif fault == "wrong_route_citation":
-                value["references"][1]["source_rule_ids"] = ["ROUTE-01"]
-            elif fault == "missing_field_reference":
-                value["references"].pop()
+            if fault == "attempted_reference_override":
+                value["references"] = [{"quote": "invented paid claim"}]
+            elif fault == "unsupported_policy_prose":
+                value["reasoning"] += " Apply COV-99."
+            elif fault == "wrong_route_rule_prose":
+                value["reasoning"] += " Apply ROUTE-01."
+            elif fault == "missing_confidence_rationale":
+                value.pop("confidence_rationale")
             elif fault == "wrong_route_prose":
                 value["reasoning"] = "Standard processing is recommended."
             elif fault == "wrong_confidence_mapping":
@@ -385,7 +359,7 @@ def test_unsupported_high_confidence_on_unresolved_late_reason_is_rejected():
 
     with pytest.raises(LLMIntegrationError) as exc:
         run_harness(TransportHarness(5, modify=modify))
-    assert exc.value.code == "invalid_explanation_grounding"
+    assert exc.value.code == "consistency_failed"
 
 
 def test_high_confidence_for_explicit_missing_documents_remains_allowed():

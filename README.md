@@ -2,7 +2,9 @@
 
 An assignment prototype supporting claim officers during initial triage. Final claim decisions remain with a human officer.
 
-**Steps 1-7 implementation/integration are complete, using local Ollama with `qwen3:8b`.** The `triage` CLI supports readable/JSON output and result/audit exports; 266 offline tests and one genuine CLI case are verified. Earlier five-case smoke routes/core fields match expectations, but case-1 prose and some citations need improvement. See [CLI verification](reports/integration/cli_verification.json), [smoke review](reports/integration/local_smoke_review.json), and [TODO.md](TODO.md). Paid OpenAI testing remains deferred. Follow [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for finalized decisions.
+**Steps 1-8 implementation/integration are complete, using local Ollama with `qwen3:8b`.** The CLI now checks specified prose inconsistencies, bounds retry/correction attempts, supplies application-owned citations, and returns explicit degraded results on recoverable failures. See [Reliability](docs/reliability.md), [verification evidence](reports/integration/reliability_verification.json), and [TODO.md](TODO.md). Original prose/citation failures remain archived; targeted checks do not prove every sentence correct. Paid OpenAI testing remains deferred. Follow [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for finalized decisions.
+
+Verification: **308 offline tests pass**. The latest five actual local scenarios yielded **three completed and two degraded** assessments, all retaining expected routes and policy finding sets. Degraded cases exhausted their correction allowance; they are not successful AI explanations. Remaining extraction quality concerns and repeated evaluation are tracked explicitly.
 
 The selected no-payment setup is documented in [Local AI setup](docs/local_ai.md). Start Ollama with `sh scripts/start_ollama.sh`, configure the local values in `.env.example`, and run `python evaluation/smoke_llm.py`. The startup script disables cloud features; the smoke runner defaults to Ollama.
 
@@ -17,6 +19,8 @@ With Ollama running and local `.env` configured, run:
 ```
 
 Add `--format json` for machine-readable stdout. The default displays the seven required headings, confidence detail, remarks, and the human decision boundary. Choose new export filenames on each run; existing files are preserved. `--output` saves the result contract, while `--audit-output` also preserves the input, full run, and local model identity. See [CLI instructions](docs/cli.md) for settings, threshold override, formats, and exit codes. The command is local-only and uses the shared service; it has no mock/replay or paid fallback mode.
+
+A recoverable model/runtime failure produces an explicitly **degraded** deterministic result with **Low/1** confidence and exit **5**, rather than a completed AI assessment. It may still be exported. Supported specialist routing is retained; unverified Standard processing becomes Manual review. Inspect status/exit codes in automated callers.
 
 ## Local setup
 
@@ -63,7 +67,8 @@ The adapter uses the official OpenAI SDK. See the [official OpenAI quickstart](h
 | `REPEATED_CLAIMS_THRESHOLD` | `3` | Positive integer; prior claims required for the history trigger |
 | `REQUEST_TIMEOUT_SECONDS` | `20` in Settings; `120` in `.env.example` | Positive, finite per-call timeout |
 | `TOTAL_TIMEOUT_SECONDS` | `60` in Settings; `300` in `.env.example` | Overall deadline, at least the per-call timeout |
-| `MAX_RETRIES` | `1` | Allowed range 0-1, per phase |
+| `MAX_RETRIES` | `1` | Allowed range 0-1; shares a second-attempt slot with correction per phase |
+| `MAX_CORRECTIONS` | `1` | Allowed range 0-1; structured/consistency correction, four attempts overall |
 | `MAX_OUTPUT_TOKENS` | `4096` | Positive output-token budget per provider call |
 
 The accepted history rule uses a rolling **12-month** period anchored to the current claim's submission date, **excludes the current claim**, and defaults to **3 prior submitted claims**. The engine applies it before the model explains the result.
@@ -143,7 +148,7 @@ The [policy-engine guide](docs/policy_checks.md) explains document checks, filin
 python evaluation/smoke_llm.py
 ```
 
-The [integration guide](docs/llm_integration.md) documents `await triage_claim(claim, settings)`, packaged prompts, structured drafts, policy decisions, confidence/citation checks, and bounded requests. The smoke helper saves successful runs uniquely under `reports/runs/`. The implemented `triage` CLI supports explicit result/audit exports; failures never create a completed AI result.
+The [integration guide](docs/llm_integration.md) documents `await triage_claim(claim, settings)`, packaged prompts, structured drafts, policy decisions, confidence/citation checks, and bounded requests. The smoke helper saves completed or explicitly degraded runs uniquely under `reports/runs/`. The implemented `triage` CLI supports explicit result/audit exports; failures never create a completed AI result. The [reliability guide](docs/reliability.md) covers targeted checks, correction limits, conservative context handling, provenance, and unknown usage accounting.
 
 The previous OpenAI generation attempt received `credit_balance_exhausted`; paid testing remains deferred. The selected local integration and its verification status are documented in `docs/local_ai.md` and `reports/integration/verification.json`. Offline tests use mocked HTTP and remain separate from measured local-model outputs.
 

@@ -1,0 +1,993 @@
+{
+  "artifact_kind": "claim_triage_cli_run",
+  "artifact_version": "2.0.0",
+  "application_version": "0.1.0",
+  "claim": {
+    "schema_version": "1.0.0",
+    "claim_id": "SYN-CASE-004",
+    "customer_id": "SYN-CUSTOMER-004",
+    "vehicle": "Synthetic compact passenger sedan",
+    "incident_date": "2026-11-20",
+    "claim_submitted_date": "2026-11-22",
+    "claim_description": "The customer reported severe front-end damage but provided only one unclear photo.",
+    "documents_submitted": [
+      {
+        "document_id": "SYN-DOC-004-CLAIM-FORM",
+        "document_type": "claim_form",
+        "original_label": "claim form",
+        "status": "submitted",
+        "quality": "not_assessed",
+        "subject": "unknown",
+        "description": null
+      },
+      {
+        "document_id": "SYN-DOC-004-DRIVING-LICENSE",
+        "document_type": "driving_license",
+        "original_label": "driving license",
+        "status": "submitted",
+        "quality": "not_assessed",
+        "subject": "unknown",
+        "description": null
+      },
+      {
+        "document_id": "SYN-DOC-004-VEHICLE-REGISTRATION",
+        "document_type": "vehicle_registration",
+        "original_label": "vehicle registration",
+        "status": "submitted",
+        "quality": "not_assessed",
+        "subject": "unknown",
+        "description": null
+      },
+      {
+        "document_id": "SYN-DOC-004-DAMAGE-PHOTOS",
+        "document_type": "damage_photos",
+        "original_label": "one unclear photo",
+        "status": "submitted",
+        "quality": "unclear",
+        "subject": "customer_vehicle",
+        "description": "Exactly one unclear photo of severe front-end damage."
+      },
+      {
+        "document_id": "SYN-DOC-004-INCIDENT-REPORT",
+        "document_type": "incident_report",
+        "original_label": "incident report",
+        "status": "submitted",
+        "quality": "not_assessed",
+        "subject": "unknown",
+        "description": null
+      }
+    ],
+    "customer_claim_history": {
+      "prior_claim_count": 4,
+      "observation_window_months": 12,
+      "as_of_date": "2026-11-22",
+      "claim_records": [
+        {
+          "claim_id": "SYN-HISTORY-004-01",
+          "submitted_date": "2026-01-15"
+        },
+        {
+          "claim_id": "SYN-HISTORY-004-02",
+          "submitted_date": "2026-03-20"
+        },
+        {
+          "claim_id": "SYN-HISTORY-004-03",
+          "submitted_date": "2026-07-01"
+        },
+        {
+          "claim_id": "SYN-HISTORY-004-04",
+          "submitted_date": "2026-10-15"
+        }
+      ],
+      "records_completeness": "complete",
+      "notes": "Synthetic record dates complete the stated observation window; the current claim is not in this history."
+    },
+    "event_type": "collision",
+    "reported_submission_delay_days": null,
+    "late_submission_reason": null,
+    "late_reason_validity": "unknown",
+    "late_reason_assessment_source": null,
+    "third_party_involved": false,
+    "outside_permitted_geography": false,
+    "provenance": [
+      {
+        "field_pointer": "/schema_version",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/claim_id",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_id",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/vehicle",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/incident_date",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/claim_submitted_date",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/claim_description",
+        "origin": "source_provided",
+        "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+        "note": "Incident fact from the original case input summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/0/document_id",
+        "origin": "mocked_background",
+        "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+      },
+      {
+        "field_pointer": "/documents_submitted/0/document_type",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/0/original_label",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/0/status",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/0/quality",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/0/subject",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/0/description",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/1/document_id",
+        "origin": "mocked_background",
+        "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+      },
+      {
+        "field_pointer": "/documents_submitted/1/document_type",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/1/original_label",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/1/status",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/1/quality",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/1/subject",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/1/description",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/2/document_id",
+        "origin": "mocked_background",
+        "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+      },
+      {
+        "field_pointer": "/documents_submitted/2/document_type",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/2/original_label",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/2/status",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/2/quality",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/2/subject",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/2/description",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/3/document_id",
+        "origin": "mocked_background",
+        "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+      },
+      {
+        "field_pointer": "/documents_submitted/3/document_type",
+        "origin": "source_provided",
+        "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+        "note": "This submitted document type is named in the original input summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/3/original_label",
+        "origin": "source_provided",
+        "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+        "note": "This submitted document type is named in the original input summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/3/status",
+        "origin": "source_provided",
+        "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+        "note": "This submitted document type is named in the original input summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/3/quality",
+        "origin": "source_provided",
+        "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+        "note": "The original summary specifies one unclear photo of severe front-end damage."
+      },
+      {
+        "field_pointer": "/documents_submitted/3/subject",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/3/description",
+        "origin": "source_provided",
+        "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+        "note": "The original summary specifies one unclear photo of severe front-end damage."
+      },
+      {
+        "field_pointer": "/documents_submitted/4/document_id",
+        "origin": "mocked_background",
+        "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+      },
+      {
+        "field_pointer": "/documents_submitted/4/document_type",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/4/original_label",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/4/status",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/4/quality",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/4/subject",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/documents_submitted/4/description",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/prior_claim_count",
+        "origin": "user_confirmed_test_interpretation",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "The stated four-claim history is represented as four prior claims, excluding this claim."
+      },
+      {
+        "field_pointer": "/customer_claim_history/observation_window_months",
+        "origin": "source_provided",
+        "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+        "note": "History count/window stated in the original case summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/as_of_date",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/claim_records/0/claim_id",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/claim_records/0/submitted_date",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/claim_records/1/claim_id",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/claim_records/1/submitted_date",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/claim_records/2/claim_id",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/claim_records/2/submitted_date",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/claim_records/3/claim_id",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/claim_records/3/submitted_date",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/records_completeness",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/customer_claim_history/notes",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/event_type",
+        "origin": "user_confirmed_test_interpretation",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic single-vehicle collision background; no additional third-party involvement."
+      },
+      {
+        "field_pointer": "/reported_submission_delay_days",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/late_submission_reason",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/late_reason_validity",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/late_reason_assessment_source",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      },
+      {
+        "field_pointer": "/third_party_involved",
+        "origin": "user_confirmed_test_interpretation",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic single-vehicle collision background; no additional third-party involvement."
+      },
+      {
+        "field_pointer": "/outside_permitted_geography",
+        "origin": "mocked_background",
+        "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+        "note": "Synthetic background value; not supplied in the assignment summary."
+      }
+    ]
+  },
+  "local_runtime": {
+    "version": "0.40.19",
+    "model_name": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "model_size_bytes": 5225388164,
+    "quantization": "Q4_K_M"
+  },
+  "run": {
+    "output": {
+      "claim_summary": "Customer reported severe front-end damage with one unclear photo.",
+      "initial_coverage_assessment": "Likely covered",
+      "missing_information": [
+        "Provide clearer damage photos."
+      ],
+      "risk_flags": [
+        "History has 4 prior claims in twelve months; threshold is 3.",
+        "Severe damage has weak submitted/required damage evidence."
+      ],
+      "recommended_routing": "Fraud review",
+      "reasoning": "Initial coverage is likely covered for collision. History has 4 prior claims in 12 months, exceeding the threshold of 3. Severe damage has weak evidence, requiring clearer photos. Fraud review is recommended due to potential suspicious pattern and incomplete evidence.",
+      "confidence_level": "Medium",
+      "confidence_score": 2,
+      "confidence_rationale": "History count and severe damage with weak evidence indicate uncertainty, requiring officer review.",
+      "remarks": [],
+      "metadata": {
+        "contract_version": "1.0.0",
+        "claim_id": "SYN-CASE-004",
+        "run_id": "9ea944e5-d507-4104-a82d-2a6e89a457f7",
+        "generated_at": "2026-12-02T03:21:40.141773Z",
+        "policy": {
+          "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+          "source_policy_version": "assignment-2026-v1",
+          "interpretation_version": "1.0.0",
+          "operational": {
+            "police_report_satisfies_incident_report": true,
+            "theft_damage_photos_required": false,
+            "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+            "third_party_evidence_subject": "third_party_vehicle",
+            "shared_evidence_subject": "both_vehicles",
+            "late_submission_limit_days": 30,
+            "unknown_late_reason_route": "Manual review",
+            "repeated_claims_default_threshold": 3,
+            "history_window_months": 12,
+            "exclude_current_claim": true,
+            "history_anchor": "claim_submitted_date",
+            "route_precedence": [
+              "Rejection review",
+              "Fraud review",
+              "Manual review",
+              "Standard processing"
+            ],
+            "confidence_scores": {
+              "High": 3,
+              "Medium": 2,
+              "Low": 1
+            },
+            "human_final_decision_required": true
+          },
+          "repeated_claims_threshold": 3
+        },
+        "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+        "processing_status": "completed",
+        "generation_mode": "live_llm",
+        "provider": "ollama",
+        "model_name": "qwen3:8b",
+        "prompt_version": "interpret_ollama_v4@679e85966cef2073d832a539d6a885baaa30d9adc67e4b93f4c2d4a690da443e/explain_v4@f7034eeb079db079bff5d5f1b9502393b836ec580a75cafe92fcf140621f57e6/explain_v4+correction_v1@b49dfd84ec1be75e5d09917fe79543fa9f7ae592616f741b7c60290a69a3139e",
+        "provider_requests": 3,
+        "latency_ms": 21810.556583004654,
+        "usage": {
+          "input_tokens": 8178,
+          "output_tokens": 517,
+          "total_tokens": 8695
+        },
+        "prior_claims_12m": 4,
+        "fallback_reason": null,
+        "replayed_from_run_id": null,
+        "human_review_required": true,
+        "references": [
+          {
+            "output_pointer": "/claim_summary",
+            "source_rule_ids": [
+              "COV-01"
+            ],
+            "interpretation_ids": [
+              "INT-09"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+                "start": null,
+                "end": null
+              }
+            ]
+          },
+          {
+            "output_pointer": "/reasoning",
+            "source_rule_ids": [
+              "COV-01",
+              "ROUTE-03",
+              "DOC-04"
+            ],
+            "interpretation_ids": [
+              "INT-06",
+              "INT-12",
+              "INT-10",
+              "INT-05",
+              "INT-07"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/documents_submitted/3",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/customer_claim_history",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/documents_submitted",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/claim_submitted_date",
+                "quote": "2026-11-22",
+                "start": null,
+                "end": null
+              }
+            ]
+          },
+          {
+            "output_pointer": "/confidence_rationale",
+            "source_rule_ids": [
+              "COV-01",
+              "ROUTE-03",
+              "DOC-04"
+            ],
+            "interpretation_ids": [
+              "INT-11"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/documents_submitted/3",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/customer_claim_history",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/documents_submitted",
+                "quote": null,
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/claim_submitted_date",
+                "quote": "2026-11-22",
+                "start": null,
+                "end": null
+              }
+            ]
+          },
+          {
+            "output_pointer": "/missing_information/0",
+            "source_rule_ids": [
+              "DOC-04"
+            ],
+            "interpretation_ids": [
+              "INT-10"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/documents_submitted/3",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          },
+          {
+            "output_pointer": "/risk_flags/0",
+            "source_rule_ids": [
+              "ROUTE-03"
+            ],
+            "interpretation_ids": [
+              "INT-05"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/customer_claim_history",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          },
+          {
+            "output_pointer": "/risk_flags/1",
+            "source_rule_ids": [
+              "ROUTE-03"
+            ],
+            "interpretation_ids": [
+              "INT-07",
+              "INT-10"
+            ],
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+                "start": null,
+                "end": null
+              },
+              {
+                "source_pointer": "/documents_submitted",
+                "quote": null,
+                "start": null,
+                "end": null
+              }
+            ]
+          },
+          {
+            "output_pointer": "/recommended_routing",
+            "source_rule_ids": [
+              "ROUTE-03"
+            ],
+            "interpretation_ids": [
+              "INT-06",
+              "INT-12"
+            ],
+            "evidence": []
+          },
+          {
+            "output_pointer": "/initial_coverage_assessment",
+            "source_rule_ids": [
+              "COV-01"
+            ],
+            "interpretation_ids": [
+              "INT-09"
+            ],
+            "evidence": []
+          }
+        ]
+      }
+    },
+    "interpreted_facts": {
+      "claim_id": "SYN-CASE-004",
+      "interpretation_source": "llm",
+      "event_type": "collision",
+      "event_evidence": [
+        {
+          "source_pointer": "/claim_description",
+          "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+          "start": null,
+          "end": null
+        }
+      ],
+      "observations": [
+        {
+          "name": "outside_permitted_geography",
+          "value": false,
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "third_party_involved",
+          "value": false,
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "severe_damage",
+          "value": true,
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+              "start": null,
+              "end": null
+            }
+          ]
+        }
+      ]
+    },
+    "policy_result": {
+      "claim_id": "SYN-CASE-004",
+      "policy": {
+        "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+        "source_policy_version": "assignment-2026-v1",
+        "interpretation_version": "1.0.0",
+        "operational": {
+          "police_report_satisfies_incident_report": true,
+          "theft_damage_photos_required": false,
+          "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+          "third_party_evidence_subject": "third_party_vehicle",
+          "shared_evidence_subject": "both_vehicles",
+          "late_submission_limit_days": 30,
+          "unknown_late_reason_route": "Manual review",
+          "repeated_claims_default_threshold": 3,
+          "history_window_months": 12,
+          "exclude_current_claim": true,
+          "history_anchor": "claim_submitted_date",
+          "route_precedence": [
+            "Rejection review",
+            "Fraud review",
+            "Manual review",
+            "Standard processing"
+          ],
+          "confidence_scores": {
+            "High": 3,
+            "Medium": 2,
+            "Low": 1
+          },
+          "human_final_decision_required": true
+        },
+        "repeated_claims_threshold": 3
+      },
+      "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+      "narrative_interpretation": "llm",
+      "initial_coverage_assessment": "Likely covered",
+      "recommended_routing": "Fraud review",
+      "routing_rule_id": "ROUTE-03",
+      "coverage_rule_ids": [
+        "COV-01"
+      ],
+      "missing_information": [
+        {
+          "code": "clearer_damage_evidence",
+          "message": "Provide clearer damage photos.",
+          "state": "inadequate",
+          "source_rule_ids": [
+            "DOC-04"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted/3",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        }
+      ],
+      "risk_flags": [
+        {
+          "code": "repeated_claims",
+          "message": "History has 4 prior claims in twelve months; threshold is 3.",
+          "state": "flag",
+          "source_rule_ids": [
+            "ROUTE-03"
+          ],
+          "interpretation_ids": [
+            "INT-05"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/customer_claim_history",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "code": "severe_damage_weak_evidence",
+          "message": "Severe damage has weak submitted/required damage evidence.",
+          "state": "flag",
+          "source_rule_ids": [
+            "ROUTE-03"
+          ],
+          "interpretation_ids": [
+            "INT-07",
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        }
+      ],
+      "matched_exclusion_ids": [],
+      "remarks": [],
+      "filing_delay_days": 2,
+      "prior_claims_12m": 4,
+      "prior_claims_lower_bound": 4,
+      "reasoning_components": [
+        "Initial coverage: Likely covered; event: collision.",
+        "History has 4 prior claims in twelve months; threshold is 3.",
+        "Severe damage has weak submitted/required damage evidence.",
+        "Provide clearer damage photos.",
+        "Recommend Fraud review; final decisions remain with a claim officer."
+      ],
+      "human_review_required": true,
+      "ai_generated": false
+    },
+    "calls": [
+      {
+        "stage": "interpret",
+        "attempt": 1,
+        "kind": "initial",
+        "status": "response_completed",
+        "elapsed_ms": 7096.981583003071,
+        "prompt_version": "interpret_ollama_v4",
+        "prompt_sha256": "679e85966cef2073d832a539d6a885baaa30d9adc67e4b93f4c2d4a690da443e",
+        "response_schema_sha256": "fa8100b5cb327e1f11e8a55ce6f782381bbcaa0ac56ae49bfc849d597f54bd0a",
+        "response_id": null,
+        "model_name": "qwen3:8b",
+        "usage": {
+          "input_tokens": 2843,
+          "output_tokens": 281,
+          "total_tokens": 3124
+        },
+        "error_code": null,
+        "accepted": true,
+        "validation_issues": [],
+        "request_attempted": true
+      },
+      {
+        "stage": "explain",
+        "attempt": 1,
+        "kind": "initial",
+        "status": "response_completed",
+        "elapsed_ms": 10594.591167013277,
+        "prompt_version": "explain_v4",
+        "prompt_sha256": "f7034eeb079db079bff5d5f1b9502393b836ec580a75cafe92fcf140621f57e6",
+        "response_schema_sha256": "9805e103c4af0fabe2ce5c1af00a41df3641811d9f5bd77c8f2892bc8c2317b8",
+        "response_id": null,
+        "model_name": "qwen3:8b",
+        "usage": {
+          "input_tokens": 2643,
+          "output_tokens": 119,
+          "total_tokens": 2762
+        },
+        "error_code": "consistency_failed",
+        "accepted": false,
+        "validation_issues": [
+          "history_count_mismatch"
+        ],
+        "request_attempted": true
+      },
+      {
+        "stage": "explain",
+        "attempt": 2,
+        "kind": "correction",
+        "status": "response_completed",
+        "elapsed_ms": 4116.173709000577,
+        "prompt_version": "explain_v4+correction_v1",
+        "prompt_sha256": "b49dfd84ec1be75e5d09917fe79543fa9f7ae592616f741b7c60290a69a3139e",
+        "response_schema_sha256": "9805e103c4af0fabe2ce5c1af00a41df3641811d9f5bd77c8f2892bc8c2317b8",
+        "response_id": null,
+        "model_name": "qwen3:8b",
+        "usage": {
+          "input_tokens": 2692,
+          "output_tokens": 117,
+          "total_tokens": 2809
+        },
+        "error_code": null,
+        "accepted": true,
+        "validation_issues": [],
+        "request_attempted": true
+      }
+    ],
+    "usage_complete": true,
+    "input_sha256": "bd5ccff0996ea36ba59de15e7bc4c28ef48953d26637fe780416008581ab5a02",
+    "request_timeout_seconds": 120.0,
+    "total_timeout_seconds": 300.0,
+    "max_retries": 1,
+    "max_output_tokens": 4096,
+    "provider_configuration": {
+      "base_url": "http://127.0.0.1:11434",
+      "context_length": 16384,
+      "think": false,
+      "temperature": 0
+    },
+    "reliability_version": "2.0.0",
+    "max_corrections": 1,
+    "max_provider_requests": 4,
+    "reference_strategy": "application_checked_sources_v1"
+  }
+}

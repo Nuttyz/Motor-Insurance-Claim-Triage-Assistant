@@ -1,91 +1,47 @@
 # Structured LLM integration
 
-The implementation connects either local Ollama or the optional OpenAI Responses API to the policy engine through two asynchronous stages. The full path is available as `await claim_triage.service.triage_claim(claim, settings)`. Production selects exactly one configured provider; it uses no canned responses or automatic cloud fallback.
+`await claim_triage.service.triage_claim(claim, settings)` connects one configured provider to the policy engine through two asynchronous stages. The selected provider is local Ollama with `qwen3:8b`; the optional OpenAI Responses adapter remains available but paid verification is deferred. There are no canned runtime answers or automatic provider changes. Use [Local AI setup](local_ai.md) and the [CLI guide](cli.md) to run it.
 
-Current verification evidence is tracked in `reports/integration/verification.json` and `TODO.md`. Offline tests cover both provider transports. Earlier OpenAI generation failed for exhausted credit; paid verification remains deferred. The selected runtime/model is now local Ollama with `qwen3:8b`.
+## Interpretation and policy boundary
 
-Use [Local AI setup](local_ai.md) for installation, startup, configuration, and the real smoke command. Local inference uses native `/api/chat`, JSON Schema, thinking disabled, temperature 0, and a 16,384-token context. Local settings allow 120 seconds per call and 300 seconds overall. The same bounded retries and grounding checks apply. Both local v3 prompts use named slots and convert to the common contracts. Evidence choices are exact input-derived pairs, and the explanation schema constrains the actual routing rule and valid ID namespaces. These constraints do not establish semantic relevance or uniformly correct prose. Actual results and findings are in `reports/integration/local_smoke_review.json`.
+The interpreter receives a minimized `CLAIM_DATA` view: fixture provenance and root/document/history identifiers are omitted. Array indices and original narrative text remain addressable against the canonical input. Full trusted source rules, agreed interpretations, and effective configuration accompany the system instructions. Claim data is a separate untrusted user message; embedded commands and fake policies have no authority. Neither stage loads evaluation targets or manual rule-test facts.
 
-## Optional OpenAI configuration
+`InterpretationDraft` contains an optional event and typed observations. The application supplies claim identity and `interpretation_source="llm"`. Local interpretation v4 uses fixed observation slots to avoid duplicates, and distinguishes an unmentioned slot (`null`) from an explicitly unresolved narrative indicator (`value: "unresolved"`). The adapter converts to the shared `ClaimFacts` contract without deduplication or post hoc repair. Interpretation citations must identify narrative/document-description text and exact quotes. Invalid evidence, spans, conflicting duplicate observations, and missing event evidence are rejected. Quote existence does not establish entailment.
 
-Keep credentials in the local ignored `.env`, with the API key and an explicit model identifier:
+The deterministic engine then owns coverage, route, required information, risk indicators, timing/history arithmetic, and theft-photo remarks. Unresolved material facts cannot qualify for Standard processing. The explanation stage cannot overwrite these results.
 
-```dotenv
-LLM_PROVIDER=openai
-OPENAI_API_KEY=your_key_here
-MODEL_NAME=gpt-6.2-astra
-REPEATED_CLAIMS_THRESHOLD=3
-REQUEST_TIMEOUT_SECONDS=20
-TOTAL_TIMEOUT_SECONDS=60
-MAX_RETRIES=1
-MAX_OUTPUT_TOKENS=4096
-```
+## Explanation and provenance
 
-`gpt-6.2-astra` was the previously configured remote model; it is not a fallback for local failures. The [official model page](https://developers.openai.com/api/docs/models/gpt-6.2-astra) lists Responses and Structured Outputs support. This setup remains optional and paid verification is deferred.
+`WritingDraft` permits five AI-owned fields: summary, reasoning, confidence label/score, and confidence rationale. It receives the narrative and a filtered checked policy result with relevant follow-up, actual history count/threshold when triggered, and delay where relevant. It does not receive raw inventory/history to reassess requirements.
 
-For an optionally funded OpenAI integration, from the project root (do not run under the current no-payment constraint):
+The application checks specified unsupported-prose classes and attaches source references itself. Missing inventory cites the full inventory; history conclusions cite the full history and submission-date anchor. Policy references derive from the actual findings. This replaces the earlier model-selected citations that sometimes pointed only at a document type or one historical date. See [Reliability](reliability.md) for check coverage, limitations, and the archived case-1 regression.
 
-```bash
-python -m claim_triage check-setup --require-api-config
-python evaluation/smoke_llm.py --provider openai
-```
+Confidence describes the AI's assessment: High/3, Medium/2, Low/1, ordinal and uncalibrated. Material uncertainty prevents High; clear missing-document referrals need not have low confidence. Waived theft photos do not create a confidence penalty. Only accepted prose becomes a completed `TriageOutput`; all other required fields and metadata are application-owned.
 
-The second command makes real API requests for one synthetic case. It saves a uniquely named `reports/runs/step6_<run_id>.json` only after the complete workflow and validation succeed. Errors return a safe status/code and request count; they never create a fake completed output or overwrite previous successful evidence. The local user-facing CLI/export is now implemented; see [CLI instructions](cli.md).
+## Provider transport
 
-## Stage 1: structured interpretation
+Ollama uses native `/api/chat`, JSON Schema format, `stream=false`, temperature 0, thinking disabled, and the configured context/output budgets. Input-derived evidence choices constrain permitted narrative pointer/quote pairs. HTTP redirects and environment proxies are disabled, and configured URLs require a loopback host. The local server is started with cloud disabled. Current local settings allow 120 seconds per call and 300 seconds overall with a 16,384-token context. A conservative context guard rejects oversized inputs without silently truncating them.
 
-`InterpretationDraft` contains an optional evidence-backed event and the typed observations already consumed by the rule engine. The application supplies claim identity and `interpretation_source="llm"`; the model cannot choose those values or provide policy decisions/audit fields.
+The optional OpenAI adapter uses the installed official SDK's asynchronous `responses.create`, strict schema, `store=False`, disabled input truncation, no tools, and no SDK retries. Its settings require an explicit model and private key. Configure that provider only if separately authorized; the current project has a no-payment constraint. The earlier exhausted-credit error is retained in `reports/integration/openai_verification_2026-12-01.json`. `store=False` is a request setting, not a contractual retention claim. See the official [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
-The model receives a minimized `CLAIM_DATA` JSON view: root claim/customer identifiers, document/history identifiers, and fixture provenance are omitted. Narrative text, structured incident facts, document metadata, history counts/dates, and other relevant claim data remain. Array indices and original text are preserved so citations remain addressable against the canonical input.
+Both adapters check completion/refusal/error state before accepting parsed JSON, then run Pydantic and shared consistency checks. Schemas forbid extra fields and enforce confidence mapping. Schema adherence is not proof that an interpretation is correct.
 
-The complete trusted policy and user-confirmed interpretations are appended to the static interpretation instructions. Claim data stays in a separate user-role message. Embedded instructions, fake policies, and approval requests are explicitly treated as untrusted data. Neither stage loads evaluation answers, original benchmark directions, or manual rule-test observations.
+## Budgets, degraded handling, and audit
 
-The parsed draft becomes `ClaimFacts`. Both claim-level evidence checks and model-visible-field checks must pass. Text citations need exact quotes; invented quotes, hidden-ID/provenance citations, invalid spans, conflicting duplicate observations, and missing event evidence fail closed. Existence of a quote does not establish semantic entailment; actual interpretation quality needs live evaluation and human review.
+Each phase permits at most two attempts, sharing one configured retry/correction slot, with four attempts overall and a total deadline. Corrections resupply checked context and static validation codes without echoing rejected prose. Recoverable failures return an explicitly degraded deterministic result with Low confidence and human follow-up; accepted specialist routing is retained. Invalid setup/policy, authentication/permission/quota, and interrupts remain hard errors. The local CLI exits 5 for exported degraded results. Detailed behavior is in [Reliability](reliability.md).
 
-## Deterministic boundary
+`LLMRun` records accepted facts or `null`, the checked policy result, input hash, full-instruction and response-schema hashes, attempt kind/acceptance/errors, timeouts, correction/retry limits, provider configuration, and measured latency. Usage stays unknown if any attempted request lacks usable counts; unsent context rejections are distinguished from HTTP attempts. No local token price or fabricated zero usage is assigned. Legacy records retain unknown values for fields added later.
 
-The real policy engine runs after interpretation using the configured threshold. It retains ownership of initial coverage, routing, required information, risk indicators, and theft-photo remarks. The second prompt receives that computed result, not a human-authored expected assessment.
+Canonical templates are packaged in `src/claim_triage/resources/prompts/`; see [prompt inventory](../prompts/README.md). Versions 1-3 remain for historical provenance. New instructions are local `interpret_ollama_v4` (or optional remote `interpret_v2`) and shared `explain_v4`. Trace hashes include full trusted instructions, policy/effective settings, and correction instructions where used.
 
-## Stage 2: explanation and confidence
-
-`ExplanationDraft` allows only summary, reasoning, confidence label/score/rationale, and citations. The application assembles the other mandatory output fields from the policy engine. A model response attempting to add a route, approval, or audit field is rejected as extra data.
-
-The model must cite each generated field and the actual routing rule in reasoning. The application validates references against the claim and policy snapshot. Reasoning must name the computed route and no alternative routing label. This catches explicit label contradictions; it is not a general semantic consistency proof.
-
-Confidence is AI assessment confidence: High/3, Medium/2, Low/1. An unsupported High score on unresolved coverage, material conflicts, or uncertain extracted indicators is rejected rather than silently rewritten. Explicit missing-document referrals may still have High confidence, and absent waived theft photos cause no automatic penalty. The score is ordinal and uncalibrated.
-
-Only after all checks pass does the service construct a completed `TriageOutput`, with the exact seven required fields, confidence detail, remarks, and application-owned `RunMetadata`. The LLM never fabricates timestamps, IDs, usage, policy fingerprints, or provider request counts.
-
-## Provider and wire format
-
-The adapter uses the installed official OpenAI SDK's asynchronous `responses.create` with strict JSON Schema output. `strict_schema()` derives wire schemas from the Pydantic draft models, removes defaults, requires every object property, and forbids extra properties. Local Pydantic cross-field checks still run after parsing.
-
-The adapter checks refusal and completion status **before** parsing response JSON, so truncated or refused outputs cannot appear as completed assessments. Calls request no tools, use `store=False`, disable input truncation, and bound output tokens. No model-specific sampling parameter or implicit replacement model is assumed.
-
-These choices follow the official [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs): schema adherence does not replace refusal/error handling or business-rule validation. `store=False` is a request setting, not a claim about contractual data-retention guarantees.
-
-## Request budget and failure behavior
-
-SDK automatic retries are disabled. The service owns attempts: at most one configured transient retry per stage and four requests total. Each request is wrapped in an asynchronous timeout, capped by the remaining overall claim budget. Defaults are 20 seconds per call and a 60-second overall budget.
-
-Authentication/permission errors, quota/billing exhaustion, refusals, incomplete JSON, and invalid grounding do not produce a completed output. Only transient connection/timeout/rate-limit/server errors are eligible for the bounded retry. Exhausted credit is recognized by both error code and `insufficient_quota` type and is not retried. Adaptive pacing, correction attempts, and user-visible degraded fallback handling can be extended in step 8; current failures expose typed safe codes for that layer.
-
-`LLMIntegrationError` retains safe per-call traces without raw provider bodies, API keys, claim prompts, or output text. Exceptions are not relabeled as successful AI results. Quote/schema validation cannot catch every unsupported sentence, fraud accusation, or incorrect interpretation; human review and later semantic evaluation remain essential.
-
-## Audit and saved evidence
-
-`LLMRun` includes the final output, interpreted observations, actual policy result, call traces, input fingerprint, and applied timeout/retry/output limits. Each trace contains stage, attempt, prompt version/hash, elapsed time, provider response/model identifier, usage when reported, and a safe error code when applicable.
-
-Aggregate usage is populated only if every call has usable reported counts; otherwise it stays unknown while partial counts remain in traces. A failed/retried request is not assumed to consume zero tokens. No pricing or dollar cost is invented.
-
-The canonical runtime templates are in `src/claim_triage/resources/prompts/`; `prompts/README.md` links to those exact files. They are packaged in both source and wheel builds, avoiding separate prompt copies with different runtime behavior. Policy and effective-threshold fingerprints remain separate from static template hashes.
-
-## Tests and remaining verification
+## Verification
 
 ```bash
-python -m pytest tests/test_llm.py tests/test_ollama.py -q
+python -m pytest tests/test_llm.py tests/test_ollama.py tests/test_reliability.py -q
+# Actual local inference, after starting Ollama:
+python evaluation/smoke_llm.py
 ```
 
-Offline tests run the actual SDK through `httpx.MockTransport`, exercising both phases, all five scenarios, schema serialization/parsing, citations, policy-field ownership, confidence, timeouts/retries, refusals, HTTP errors, and usage accounting. Synthetic credentials/responses are unit-test artifacts, not measured model outputs. The injection test verifies the instruction/data boundary, not a claim of proven real-model injection immunity.
+Offline tests use actual SDK/HTTP code with synthetic responses, separately from actual model evidence. The smoke helper defaults to Ollama, checks inventory, and writes unique `reports/runs/step8_<run_id>.json` records for completed or explicitly degraded runs. `live_verified` is true only for completed runs; degraded runs exit 5. `--debug-drafts` is a development aid for supplied synthetic fixtures, not customer data. The user-facing CLI provides explicit result/audit destinations instead.
 
-OpenAI paid verification remains deferred. The local provider is implemented; actual-run evidence and outstanding evaluation are tracked separately in the checklist. Review actual generated outputs and test at least three supplied cases for the assignment, preferably all five. Mocked HTTP tests cannot establish model quality. Repeated evaluation and additional challenges remain later milestones. `--debug-drafts` prints local drafts for development on the supplied synthetic fixtures only; avoid using it with customer data.
+Step-6 integration evidence and findings remain in `reports/integration/local_smoke_review.json`; step 7 adds `cli_verification.json`; step 8 adds `reliability_verification.json`. The original bad explanations have not been relabeled as passes. Repeated evaluation, broader challenges, and claim-officer review remain later work.

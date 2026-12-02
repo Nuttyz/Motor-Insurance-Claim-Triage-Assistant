@@ -88,7 +88,7 @@ def main() -> int:
         print(json.dumps({"live_verified": False, "error": "invalid_input_or_configuration"}))
         return 2
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    path = args.output_dir / f"step6_{result.output.metadata.run_id}.json"
+    path = args.output_dir / f"step8_{result.output.metadata.run_id}.json"
     artifact = result.model_dump(mode="json")
     if runtime is not None:
         artifact["local_runtime"] = runtime
@@ -96,7 +96,8 @@ def main() -> int:
     print(
         json.dumps(
             {
-                "live_verified": True,
+                "live_verified": result.output.metadata.processing_status == "completed",
+                "processing_status": result.output.metadata.processing_status,
                 "claim_id": claim.claim_id,
                 "routing": result.output.recommended_routing,
                 "provider": result.output.metadata.provider,
@@ -105,7 +106,7 @@ def main() -> int:
             }
         )
     )
-    return 0
+    return 0 if result.output.metadata.processing_status == "completed" else 5
 
 
 if __name__ == "__main__":

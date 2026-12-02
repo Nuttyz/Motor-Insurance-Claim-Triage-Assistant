@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     request_timeout_seconds: float = Field(default=20, gt=0, allow_inf_nan=False)
     total_timeout_seconds: float = Field(default=60, gt=0, allow_inf_nan=False)
     max_retries: int = Field(default=1, ge=0, le=1)
+    max_corrections: int = Field(default=1, ge=0, le=1)
     max_output_tokens: int = Field(default=4096, gt=0)
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_context_length: int = Field(default=16384, ge=8192)

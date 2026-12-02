@@ -17,17 +17,17 @@ from claim_triage.local_runtime import LocalRuntime, LocalRuntimeError, inspect_
 from claim_triage.policy import PolicyRegistryError
 from claim_triage.provider import ConfigurationError
 from claim_triage.schemas import ClaimInput, Contract, render_required_fields
-from claim_triage.service import LLMIntegrationError, LLMRun, triage_claim
+from claim_triage.service import LLMIntegrationError, LLMRun, degraded_claim, triage_claim
 
 MAX_INPUT_BYTES = 1_048_576
 
 
 class CliRunArtifact(Contract):
     artifact_kind: Literal["claim_triage_cli_run"] = "claim_triage_cli_run"
-    artifact_version: Literal["1.0.0"] = "1.0.0"
+    artifact_version: Literal["1.0.0", "2.0.0"] = "1.0.0"
     application_version: str = __version__
     claim: ClaimInput
-    local_runtime: LocalRuntime
+    local_runtime: LocalRuntime | None
     run: LLMRun
 
     @model_validator(mode="after")
@@ -35,8 +35,12 @@ class CliRunArtifact(Contract):
         metadata = self.run.output.metadata
         if (
             metadata.provider != "ollama"
-            or metadata.processing_status != "completed"
-            or metadata.model_name != self.local_runtime.model_name
+            or metadata.processing_status not in {"completed", "degraded"}
+            or (self.local_runtime is None and metadata.processing_status != "degraded")
+            or (
+                self.local_runtime is not None
+                and metadata.model_name != self.local_runtime.model_name
+            )
             or metadata.claim_id != self.claim.claim_id
             or self.run.input_sha256
             != hashlib.sha256(self.claim.model_dump_json().encode()).hexdigest()
@@ -98,9 +102,16 @@ def _publish_exports(exports: list[tuple[Path, str]]) -> None:
 
 
 async def _execute(claim, settings):
-    runtime = await inspect_local_runtime(settings)
-    result = await triage_claim(claim, settings)
-    return CliRunArtifact(claim=claim, local_runtime=runtime, run=result)
+    try:
+        runtime = await inspect_local_runtime(settings)
+    except LocalRuntimeError as exc:
+        if str(exc) != "local_runtime_unavailable":
+            raise
+        runtime = None
+        result = degraded_claim(claim, settings, "local_runtime_unavailable")
+    else:
+        result = await triage_claim(claim, settings)
+    return CliRunArtifact(artifact_version="2.0.0", claim=claim, local_runtime=runtime, run=result)
 
 
 def run_triage(args) -> int:
@@ -184,14 +195,18 @@ def run_triage(args) -> int:
     except OSError:
         return _error(
             "export_failed",
-            "Model completed, but export failed; check the selected destinations.",
+            "Assessment produced, but export failed; check the selected destinations.",
             4,
-            model_completed=True,
+            model_completed=result.metadata.processing_status == "completed",
         )
 
     if args.format == "json":
         print(result.model_dump_json(indent=2))
     else:
+        if result.metadata.processing_status == "degraded":
+            print(
+                "DEGRADED RESULT: deterministic fallback, Low confidence; manual review required.\n"
+            )
         print("Preliminary claim triage. A human claim officer makes the final decision.\n")
         print(render_required_fields(result))
         print(
@@ -203,4 +218,15 @@ def run_triage(args) -> int:
         print(
             f"\nRun ID: {result.metadata.run_id}\nProvider: ollama / {result.metadata.model_name}"
         )
+    if result.metadata.processing_status == "degraded":
+        print(
+            json.dumps(
+                {
+                    "processing_status": "degraded",
+                    "fallback_reason": result.metadata.fallback_reason,
+                }
+            ),
+            file=sys.stderr,
+        )
+        return 5
     return 0

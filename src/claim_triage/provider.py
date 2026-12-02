@@ -23,9 +23,10 @@ from claim_triage.schemas import TokenUsage
 class ProviderError(Exception):
     """Safe error code; provider payloads, prompts, and credentials are never echoed."""
 
-    def __init__(self, code: str, *, retryable: bool = False):
+    def __init__(self, code: str, *, retryable: bool = False, request_attempted: bool = True):
         self.code = code
         self.retryable = retryable
+        self.request_attempted = request_attempted
         super().__init__(code)
 
 

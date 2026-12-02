@@ -22,13 +22,29 @@ class InterpretationDraft(Contract):
     observations: tuple[FactObservation, ...] = Field(max_length=9)
 
 
+class WritingDraft(Contract):
+    """AI prose/confidence only; the application owns evidence selection and decisions."""
+
+    claim_summary: ShortText
+    reasoning: Text
+    confidence_level: Confidence
+    confidence_score: Annotated[int, Field(ge=1, le=3, strict=True)]
+    confidence_rationale: ShortText
+
+    @model_validator(mode="after")
+    def matching_confidence(self) -> Self:
+        if self.confidence_score != {"High": 3, "Medium": 2, "Low": 1}[self.confidence_level]:
+            raise ValueError("Confidence label and score disagree")
+        return self
+
+
 class LocalEvidence(Contract):
     source_pointer: str
     quote: str | None
 
 
 class LocalObservation(Contract):
-    value: StrictBool | None
+    value: StrictBool | Literal["unresolved"]
     evidence: tuple[LocalEvidence, ...] = Field(min_length=1, max_length=3)
 
 
@@ -56,7 +72,11 @@ class LocalInterpretationDraft(Contract):
             event_type=self.event_type,
             event_evidence=[e.model_dump() for e in self.event_evidence],
             observations=[
-                {"name": name, **observation.model_dump()}
+                {
+                    "name": name,
+                    **observation.model_dump(),
+                    "value": None if observation.value == "unresolved" else observation.value,
+                }
                 for name in LocalObservations.model_fields
                 if (observation := getattr(self.observations, name)) is not None
             ],
