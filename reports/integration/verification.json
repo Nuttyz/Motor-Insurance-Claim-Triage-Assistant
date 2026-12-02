@@ -1,0 +1,20 @@
+{
+  "artifact_kind": "llm_integration_verification_status",
+  "verification_date": "2026-12-01",
+  "provider": "ollama",
+  "configured_model": "qwen3:8b",
+  "budget_policy": "no_payment",
+  "runtime_version": "0.40.19",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "local_only_server_verified": true,
+  "live_pipeline_verified": true,
+  "generation_mode_note": "live_llm means actual model execution; these runs use local inference.",
+  "supplied_scenarios_completed": 5,
+  "expected_routing_matches": 5,
+  "all_explanations_verified_correct": false,
+  "offline_tests_passed": 235,
+  "paid_openai_verification_status": "deferred_at_user_request",
+  "historical_openai_evidence": "reports/integration/openai_verification_2026-12-01.json",
+  "actual_local_evidence": "reports/integration/local_smoke_review.json",
+  "next_action": "Continue with step 7. Retain and address semantic/citation findings in reliability and repeated evaluation; no paid API calls are needed."
+}

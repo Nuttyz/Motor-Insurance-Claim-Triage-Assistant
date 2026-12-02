@@ -9,6 +9,7 @@ description = "Human-reviewed motor insurance claim triage assignment prototype"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+  "httpx>=0.28,<1",
   "openai>=2,<3",
   "pydantic>=2.10,<3",
   "pydantic-settings>=2,<3",
@@ -34,7 +35,7 @@ path = "src/claim_triage/__init__.py"
 packages = ["src/claim_triage"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/policy", "/docs", "/data", "/evaluation", "/reports/rules", "/TODO.md", "/README.md", "/pyproject.toml", "/requirements.lock", "/.env.example"]
+include = ["/src", "/tests", "/policy", "/prompts", "/docs", "/scripts", "/data", "/evaluation", "/reports/rules", "/reports/integration", "/reports/runs/step6_*.json", "/TODO.md", "/README.md", "/pyproject.toml", "/requirements.lock", "/.env.example"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

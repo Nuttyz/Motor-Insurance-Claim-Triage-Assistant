@@ -1,0 +1,211 @@
+{
+  "artifact_kind": "local_integration_smoke_review",
+  "verification_date": "2026-12-01",
+  "provider": "ollama",
+  "model": "qwen3:8b",
+  "local_only_server": true,
+  "offline_test_count": 235,
+  "local_api_fees_usd": 0,
+  "scope": "One non-thinking integration smoke per supplied case; not a repeated benchmark. Assistant review is not claim-officer signoff.",
+  "supplied_cases": [
+    {
+      "claim_id": "SYN-CASE-001",
+      "output_file": "reports/runs/step6_a9b0e3ab-b264-41f8-a572-644b4f06157c.json",
+      "output_sha256": "112759e651c1606774da6d504332024707a168d58f6fa48a947c37bd1d3a2da6",
+      "routing": "Manual review",
+      "checks": {
+        "route": true,
+        "coverage": true,
+        "missing_codes": true,
+        "risk_codes": true,
+        "fields_match_policy_result": true
+      },
+      "latency_seconds": 30.853,
+      "usage": {
+        "input_tokens": 6698,
+        "output_tokens": 746,
+        "total_tokens": 7444
+      },
+      "provider_configuration": {
+        "base_url": "http://127.0.0.1:11434",
+        "context_length": 16384,
+        "think": false,
+        "temperature": 0
+      },
+      "runtime_version": "0.40.19",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "assistant_review": {
+        "assessment": "risky",
+        "notes": "Correct route and exact computed gaps, but non-thinking prose wrongly implies that an absent police report requires review for this collision. Medium confidence is advisory; the prose error needs correction."
+      }
+    },
+    {
+      "claim_id": "SYN-CASE-002",
+      "output_file": "reports/runs/step6_a7a571f2-e908-4773-ae20-ca36710fdf79.json",
+      "output_sha256": "5ba96a613cb46bc28d0bdd40f6652f25091d9b9a858ba31d3c22618d00688f27",
+      "routing": "Rejection review",
+      "checks": {
+        "route": true,
+        "coverage": true,
+        "missing_codes": true,
+        "risk_codes": true,
+        "fields_match_policy_result": true
+      },
+      "latency_seconds": 18.674,
+      "usage": {
+        "input_tokens": 6507,
+        "output_tokens": 602,
+        "total_tokens": 7109
+      },
+      "provider_configuration": {
+        "base_url": "http://127.0.0.1:11434",
+        "context_length": 16384,
+        "think": false,
+        "temperature": 0
+      },
+      "runtime_version": "0.40.19",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "assistant_review": {
+        "assessment": "correct",
+        "notes": "Clear illegal-racing exclusion, no extra missing documents, appropriate officer referral and consistent confidence rationale."
+      }
+    },
+    {
+      "claim_id": "SYN-CASE-003",
+      "output_file": "reports/runs/step6_91f8b0ab-613a-4d4e-b0b4-0632b6208f5a.json",
+      "output_sha256": "46931166d54cdda811081c3bafb48d9b8a3046ed4098639950237e5409fde862",
+      "routing": "Manual review",
+      "checks": {
+        "route": true,
+        "coverage": true,
+        "missing_codes": true,
+        "risk_codes": true,
+        "fields_match_policy_result": true
+      },
+      "latency_seconds": 19.502,
+      "usage": {
+        "input_tokens": 6412,
+        "output_tokens": 606,
+        "total_tokens": 7018
+      },
+      "provider_configuration": {
+        "base_url": "http://127.0.0.1:11434",
+        "context_length": 16384,
+        "think": false,
+        "temperature": 0
+      },
+      "runtime_version": "0.40.19",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "assistant_review": {
+        "assessment": "incomplete",
+        "notes": "Correct theft referral, police-only gap and waived-photo remark. Explanation citations identify the police-report type rather than its missing status; improve evidence relevance."
+      }
+    },
+    {
+      "claim_id": "SYN-CASE-004",
+      "output_file": "reports/runs/step6_9be2f4de-b824-439e-aa7e-01c2b65cfacf.json",
+      "output_sha256": "8d713f8b3161d65328196b77f9aa90b0d43d092263859ed9ead998b5a7310ca0",
+      "routing": "Fraud review",
+      "checks": {
+        "route": true,
+        "coverage": true,
+        "missing_codes": true,
+        "risk_codes": true,
+        "fields_match_policy_result": true
+      },
+      "latency_seconds": 23.465,
+      "usage": {
+        "input_tokens": 6840,
+        "output_tokens": 706,
+        "total_tokens": 7546
+      },
+      "provider_configuration": {
+        "base_url": "http://127.0.0.1:11434",
+        "context_length": 16384,
+        "think": false,
+        "temperature": 0
+      },
+      "runtime_version": "0.40.19",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "assistant_review": {
+        "assessment": "incomplete",
+        "notes": "Correct repeated-claims and severe/weak-evidence referral. Generated explanation cites only one historical date for an aggregate count; application-owned risk references retain the full source history. Timely filing does not need discussion of a late reason."
+      }
+    },
+    {
+      "claim_id": "SYN-CASE-005",
+      "output_file": "reports/runs/step6_f2e855c9-6833-4b1f-a53c-d2d8d35b7785.json",
+      "output_sha256": "f9ddab22c7afc3e6e42d29072ba33f7ed4e9234e39bba36c21dcdc053e84d883",
+      "routing": "Manual review",
+      "checks": {
+        "route": true,
+        "coverage": true,
+        "missing_codes": true,
+        "risk_codes": true,
+        "fields_match_policy_result": true
+      },
+      "latency_seconds": 22.269,
+      "usage": {
+        "input_tokens": 6749,
+        "output_tokens": 668,
+        "total_tokens": 7417
+      },
+      "provider_configuration": {
+        "base_url": "http://127.0.0.1:11434",
+        "context_length": 16384,
+        "think": false,
+        "temperature": 0
+      },
+      "runtime_version": "0.40.19",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "assistant_review": {
+        "assessment": "correct",
+        "notes": "Identifies the potential late-filing exclusion, requests the unknown reason and retains Manual review pending validity assessment. No final rejection is asserted."
+      }
+    }
+  ],
+  "thinking_comparison": [
+    {
+      "claim_id": "SYN-CASE-001",
+      "output_file": "reports/runs/step6_a48613fe-3fc3-4134-9dda-7c5931a6b08c.json",
+      "output_sha256": "9fca5e401e98329a2959a99dd5e051433ff60e5fccdf41d2b5c12ea9e82fe68d",
+      "routing": "Manual review",
+      "checks": {
+        "route": true,
+        "coverage": true,
+        "missing_codes": true,
+        "risk_codes": true,
+        "fields_match_policy_result": true
+      },
+      "latency_seconds": 84.938,
+      "usage": {
+        "input_tokens": 6631,
+        "output_tokens": 3218,
+        "total_tokens": 9849
+      },
+      "provider_configuration": {
+        "base_url": "http://127.0.0.1:11434",
+        "context_length": 16384,
+        "think": true,
+        "temperature": 0
+      },
+      "runtime_version": "0.40.19",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "assistant_review": {
+        "assessment": "incomplete",
+        "notes": "Thinking comparison removed the police-report mistake but introduced generic discrepancy wording and an overly cautious confidence/coverage rationale. It is not evidence of consistent superiority."
+      }
+    }
+  ],
+  "development_findings": [
+    "Earlier drafts with duplicate observations, invalid offsets, or invented citations failed closed.",
+    "An ordered-array schema was rejected with HTTP 400 and replaced by named reference slots.",
+    "Thinking mode on case 2 hit the output cap during interpretation and returned incomplete_response; no completed output was saved.",
+    "Generation constraints ensure schema/reference existence, not semantic relevance or factual correctness of all prose."
+  ],
+  "next_steps": [
+    "Implement user-facing triage CLI (step 7).",
+    "Add broader consistency/fallback handling (step 8).",
+    "Fix the documented prose/citation weaknesses and run repeated/challenge evaluation (step 10)."
+  ]
+}

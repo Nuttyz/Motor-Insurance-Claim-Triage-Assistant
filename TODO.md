@@ -2,19 +2,30 @@
 
 Updated: 1 December 2026. Target package-ready date: 10 December; deadline: 11 December 2026.
 
-Status: steps 1-5 complete; step 6 (LLM integration) is next. Checkboxes indicate completed milestones, not scheduled work. This checklist is updated as each milestone finishes.
+Status: steps 1-6 implementation/integration complete. Ollama `0.40.19` and `qwen3:8b` are installed and configured for local-only inference. All five supplied cases completed with expected routing and core policy fields; 235 offline tests pass. Prose/citation quality findings remain open under steps 8 and 10. Paid OpenAI calls remain deferred.
+
+## Local provider implementation
+
+- [x] Confirm Ollama with `qwen3:8b` as the selected no-payment model path.
+- [x] Install Ollama and download the selected model; enable local-only operation.
+- [x] Add validated local configuration and a structured Ollama adapter.
+- [x] Select the provider in the shared service and record actual provider/settings.
+- [x] Test local requests, schema/error handling, configuration, and provider isolation offline: 235 tests pass.
+- [x] Run and inspect all five supplied cases locally; save actual outputs, model identity, timing, usage, core checks, and explicit semantic-quality findings.
+- [x] Compare thinking mode; retain non-thinking default because thinking increased latency and exhausted case 2's output budget.
+- [x] Update setup instructions, verification status, and the overall checklist.
 
 - [x] Planning: review the assignment and finalize policy, document, routing, fixture, confidence, and configurable history-threshold decisions.
-- [x] **1. Project setup:** Python environment, installable package, dependencies/lock, validated configuration, setup diagnostics, secret exclusions, and verification checks. Local setup verified; live API access remains the external prerequisite below.
+- [x] **1. Project setup:** Python environment, installable package, dependencies/lock, validated configuration, setup diagnostics, secret exclusions, and verification checks. Local setup verified; actual model execution is tracked separately below.
 - [x] **2. Policy registry:** preserve source rules separately from agreed prototype interpretations and configuration; validate integrity and package the registry for offline use.
 - [x] **3. Data contracts:** validated claim input and seven-field output, confidence labels/scores, remarks, audit metadata, reference checks, JSON Schema exports, and offline validation commands.
 - [x] **4. Synthetic fixtures:** complete the five scenarios, preserve intended gaps, record provenance, and define separate human-authored expectations with input/policy integrity checks.
 - [x] **5. Policy checks:** documents, report equivalence, theft-photo exception, dates, coverage, risk, configurable history trigger, routing precedence, and grounded observation interface; verified against all five prepared scenarios and boundary cases.
-- [ ] **6. LLM integration:** actual provider adapter, structured interpretation/explanation, full policy grounding, and confidence rationale.
+- [x] **6. LLM integration:** local Ollama adapter plus optional OpenAI adapter, structured interpretation/explanation, evidence/reference validation, confidence, and audit assembly. All five actual local smokes match routing/core fields; 235 offline tests pass. This verifies integration, not uniformly correct prose; documented semantic findings remain for steps 8/10.
 - [ ] **7. End-to-end CLI:** genuine model-assisted single-case result and export.
-- [ ] **8. Reliability:** consistency checks, bounded retries, failure/degraded states, injection defenses, and versioned audit records.
+- [ ] **8. Reliability:** broader consistency checks (including unsupported prose), bounded correction, failure/degraded states, injection defenses, and audit records. Address case 1's incorrect police-report implication without silently relabeling it a pass.
 - [ ] **9. Streamlit interface:** case selection, editable input, results, policy references, review boundary, and JSON export.
-- [ ] **10. Evaluation:** five scenarios, repeated runs, standard path, boundaries, configuration overrides, and failures; fix material issues.
+- [ ] **10. Evaluation:** repeat the five scenarios, standard path, boundaries, overrides, and failures; fix material issues and improve citation relevance. Initial local smoke review exists, with correct routes but nonuniform explanation quality.
 - [ ] **11. Results report:** actual inputs/outputs, assessments, limitations, latency, usage, and available cost measurements.
 - [ ] **12. Submission documentation:** verified run instructions, model/configuration details, assumptions, limitations, and improvements.
 - [ ] **13. Solution design:** eight-page document, diagrams, real evaluation findings, PDF export, and visual inspection.
@@ -83,11 +94,36 @@ Step 4 established inputs and targets only. Step 5 now adds the separate rules-o
 - [x] Match all five prepared cases on route, permitted coverage, exact missing-information/risk codes, and remarks using manual observations.
 - [x] Verify the 175-test suite, lint/format/dependency/build checks, code/report fingerprint agreement, archive contents, and isolated-wheel policy execution without evaluation answers.
 
-LLM interpretation, AI confidence/summary/explanation, provider calls, and genuine model-assisted triage remain in steps 6-7. The rules-only evidence is explicitly labeled `manual_test` and `ai_generated: false`.
+The rules-only evidence remains explicitly labeled `manual_test` and `ai_generated: false`. Step 6 adds separate actual Ollama interpretation/summary/explanation/confidence outputs, with their own verification evidence and semantic-quality findings.
 
-## External prerequisite for live integration
+## Step 6 details
 
-Configure `OPENAI_API_KEY` and `MODEL_NAME` locally in `.env` before live provider checks. Actual account/model access is **unverified**. This does not prevent policy, schema, fixture, and offline test development. Do not put API keys in this checklist, reports, or chat.
+- [x] Verify current official Responses/Structured Outputs guidance and the installed OpenAI SDK interface.
+- [x] Implement an actual asynchronous OpenAI Responses adapter, strict wire schemas, local parsing, refusal/incomplete/error checks, and no tools or automatic input truncation.
+- [x] Package versioned interpretation and explanation/confidence prompts with full trusted policy/effective configuration; keep untrusted input data separate and omit identifiers/provenance from model context.
+- [x] Implement the two-stage service: grounded draft -> validated `ClaimFacts` -> deterministic policy checks -> generated explanation/confidence -> validated seven-field output with application-owned audit metadata.
+- [x] Keep computed coverage, route, missing information, risk flags, and remarks outside model control; validate citations, exact quotes, actual routing references, confidence mapping, and unsupported High confidence.
+- [x] Add bounded asynchronous timeouts/deadline, at most one transient retry per phase, a four-request cap, safe typed errors, and usage that stays unknown when reporting is incomplete.
+- [x] Add prompt/input fingerprints, request limits, actual call/model/usage traces, and uniquely saved successful smoke outputs; never manufacture a completed result on failure.
+- [x] Verify 34 offline SDK/HTTP tests plus the prior suite: 209 total pass. Tests include both stages/all five scenarios, invalid grounding/overrides, confidence, privacy boundaries, transient errors, quota exhaustion, refusals, and deadlines.
+- [x] Configure the local ignored `.env` and verify selected-model metadata access without exposing the API key.
+- [x] Diagnose live failure as HTTP 429 `credit_balance_exhausted` / `insufficient_quota`; fix classification so quota exhaustion is not retried.
+- [x] Verify lint, formatting, dependency consistency, source/wheel builds, packaged runtime prompts, isolated-wheel service loading, and exclusion of the configured secret/local environment from distributions.
+- [x] Record the user's no-payment constraint; defer paid OpenAI verification without blocking independent CLI, reliability, UI, and documentation work.
+- [x] Check local inference feasibility, select Ollama/`qwen3:8b`, install runtime/model, and implement adapter/configuration changes; keep real inference separate from mocked HTTP tests.
+- [x] Complete and review actual workflows through the selected local model: five non-thinking cases plus one thinking comparison; keep semantic-quality findings separate from successful structural integration.
+
+Current evidence is `reports/integration/verification.json` and `reports/integration/local_smoke_review.json`, linked to unique actual outputs under `reports/runs/`. The original OpenAI failure is retained separately in `reports/integration/openai_verification_2026-12-01.json`. The smoke runner now defaults to Ollama; remote use requires an explicit matching provider selection and remains deferred. CLI (step 7), broader reliability/fallback work (step 8), and repeated evaluation remain separate milestones.
+
+### Local verification evidence
+
+All five non-thinking supplied cases completed in 18.674-30.853 seconds each, using exactly two model calls per case. Routing, allowed coverage, exact missing-information/risk codes, and policy-owned output fields match the prepared targets. The review is by the assistant, not claim-officer signoff or a production benchmark. Case 1 has an incorrect police-report implication in prose; cases 3/4 have weaker generated citation relevance. Preserve these findings rather than claiming all explanations pass. Case 2 is a clear successful exclusion example, and case 5 retains uncertainty about the late reason. A thinking case-1 comparison took 84.938 seconds; thinking case 2 hit the output cap and failed closed.
+
+Local implementation adds named nullable observation/reference slots, exact input-derived evidence choices, separate policy-ID namespaces, and a constrained actual routing rule. It converts to the unchanged shared contracts and retains all common validation. Dynamic response-schema hashes are recorded in newer call traces; earlier saved runs predate that additional audit field and were not backfilled. Lint/format, dependency consistency, archive/secret inspection, and isolated-wheel loading are verified separately; installed lock resolution currently has 59 pins.
+
+## Budget decision and actual-model verification
+
+The user selected Ollama/`qwen3:8b` and does not want to make a payment. Do not purchase credit or make paid API calls. The local runtime and model are installed, and the local provider is implemented. The assignment requires a runnable AI prototype and results for at least three supplied cases; actual outputs and semantic findings remain separate from mocked HTTP tests. The historical OpenAI billing failure is not a requirement to fund that account. Do not put API keys in this checklist, reports, or chat.
 
 ## Verification log
 
@@ -122,3 +158,7 @@ Completed 1 December 2026: 115 total tests passed (20 new scenario tests). All f
 ### Step 5 verification
 
 Completed 1 December 2026: 175 total tests passed (60 new policy/fact/CLI/report tests). All five deterministic scenario checks match routing, allowed coverage, exact finding codes, and remarks using explicitly manual observations. Cases include the standard path, every exclusion, history/timing boundaries and overrides, current-claim exclusion, leap days, unknown/conflicting data, optional theft photos, report equivalence, shared/unclear evidence, and referral precedence. Lint/format/dependency checks and source/wheel builds pass. Report fingerprints match current code and wheel; isolated execution works outside the workspace without importing evaluation targets. The source archive includes manual observations and deterministic evidence but excludes local secrets/environment. Zero provider requests; AI interpretation/explanation remains untested until integration.
+
+### Step 6 verification status
+
+235 tests pass: the previous 209 plus 26 local-provider/configuration/transport tests. Lint, formatting, dependencies, and source/wheel builds pass. Installed versions match all 59 current lock pins. Packaging excludes credentials and local runtime/model files; isolated Python loads the packaged local provider, policy, prompts, and wire contracts without importing evaluation answers or making requests. Five actual local smokes plus a thinking comparison are saved separately from mocked tests. Earlier OpenAI attempts failed for exhausted credit, with unknown usage retained as unknown; their historical report remains separate. Local routing/core fields match all five targets, while the review retains prose/citation weaknesses. No paid API calls were needed for local verification.

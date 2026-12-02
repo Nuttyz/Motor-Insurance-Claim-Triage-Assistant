@@ -1,0 +1,40 @@
+{
+  "artifact_kind": "llm_integration_verification_status",
+  "verification_date": "2026-12-01",
+  "provider": "openai",
+  "configured_model": "gpt-6.2-astra",
+  "model_metadata_access_verified": true,
+  "live_pipeline_verified": false,
+  "budget_policy": "no_payment",
+  "paid_openai_verification_status": "deferred_at_user_request",
+  "no_cost_model_path_status": "not_selected_or_implemented",
+  "live_generation_blocker": {
+    "http_status": 429,
+    "error_code": "credit_balance_exhausted",
+    "error_type": "insufficient_quota"
+  },
+  "first_smoke_attempt": {
+    "stage": "interpret",
+    "reported_error_before_quota_classification_fix": "rate_limited",
+    "provider_generation_attempts": 2
+  },
+  "diagnostic_generation_attempts": 1,
+  "completed_live_claim_outputs_saved": 0,
+  "token_usage": null,
+  "offline_sdk_tests": {
+    "integration_test_count": 34,
+    "full_suite_passed": 209,
+    "transport": "httpx.MockTransport",
+    "synthetic_credentials": true,
+    "synthetic_responses": true
+  },
+  "offline_checks": {
+    "lint_passed": true,
+    "format_passed": true,
+    "dependencies_consistent": true,
+    "source_and_wheel_built": true,
+    "archive_contents_and_secret_exclusion_verified": true,
+    "isolated_wheel_runtime_verified": true
+  },
+  "next_action": "Continue independent development without paid API calls. Check local inference feasibility and select a no-cost actual-model path; do not treat mocked responses as model-quality evidence."
+}

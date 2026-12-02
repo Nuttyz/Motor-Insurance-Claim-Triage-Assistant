@@ -2,7 +2,9 @@
 
 An assignment prototype supporting claim officers during initial triage. Final claim decisions remain with a human officer.
 
-**Completed milestones: steps 1-5, including deterministic policy checks and routing.** All five scenarios match their route/finding targets using explicitly manual narrative observations. LLM interpretation/explanation, full AI triage, UI, and live evaluation remain later milestones. Follow [TODO.md](TODO.md) for progress and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for finalized decisions.
+**Steps 1-6 implementation/integration are complete, using local Ollama with `qwen3:8b`.** All five supplied local smoke runs match expected routing and core policy fields; 235 offline tests pass. Explanation quality is not uniformly correct: case 1 has a police-report implication error, and some citations need improvement. See [actual smoke review](reports/integration/local_smoke_review.json) and [TODO.md](TODO.md). Paid OpenAI testing remains deferred. Follow [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for finalized decisions.
+
+The selected no-payment setup is documented in [Local AI setup](docs/local_ai.md). Start Ollama with `sh scripts/start_ollama.sh`, configure the local values in `.env.example`, and run `python evaluation/smoke_llm.py`. The startup script disables cloud features; the smoke runner defaults to Ollama.
 
 ## Local setup
 
@@ -23,32 +25,36 @@ The console command `claim-triage check-setup` and `python -m claim_triage.cli c
 ### Configure the provider locally
 
 ```bash
-cp .env.example .env
+cp -n .env.example .env
 ```
 
-Edit `.env` locally to set `OPENAI_API_KEY` and `MODEL_NAME`. Use a model available to your account that supports structured outputs. No model is selected implicitly. Environment variables override `.env` values; run from the project root so its `.env` is discovered. Keys are masked in settings representations and omitted from diagnostic output. Never commit the `.env` file or include it in a submission archive.
+For local inference, use `LLM_PROVIDER=ollama` and `MODEL_NAME=qwen3:8b`; no key is required. `.env.example` includes the local URL, context, and timeout settings. For optional OpenAI use, explicitly select `LLM_PROVIDER=openai`, a supported model, and `OPENAI_API_KEY`. Environment variables override `.env` values; run from the project root so its `.env` is discovered. Keys are masked and omitted from diagnostics. Never submit `.env`.
 
 ```bash
 claim-triage check-setup --require-api-config
 ```
 
-This returns status 2 for invalid configuration or missing required API settings. A successful configuration check establishes presence only; actual provider/model access will be tested when the LLM integration is implemented. No credentials or model are currently assumed to be available.
+This returns status 2 for invalid configuration or missing selected-provider settings. A successful check establishes presence only. Ollama needs a model name but no key; this command does not contact the server.
 
-The initial adapter will use the official OpenAI SDK, which supports environment-based API keys. See the [official OpenAI quickstart](https://developers.openai.com/api/docs/quickstart). Model requests are not implemented in this milestone.
+The adapter uses the official OpenAI SDK. See the [official OpenAI quickstart](https://developers.openai.com/api/docs/quickstart) and the [integration guide](docs/llm_integration.md) for current implementation and verification status.
 
 ### Configuration
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `LLM_PROVIDER` | `openai` | Planned provider adapter |
+| `LLM_PROVIDER` | `openai` in Settings; `ollama` in `.env.example` | Select local or optional remote inference |
 | `OPENAI_API_KEY` | Empty | Local API credential; never logged |
-| `MODEL_NAME` | Empty | Explicit model selection |
+| `MODEL_NAME` | Empty in Settings; `qwen3:8b` in `.env.example` | Explicit model selection |
+| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Local-only HTTP endpoint |
+| `OLLAMA_CONTEXT_LENGTH` | `16384` | Local context size |
+| `OLLAMA_THINK` | `false` | Local thinking mode |
 | `REPEATED_CLAIMS_THRESHOLD` | `3` | Positive integer; prior claims required for the history trigger |
-| `REQUEST_TIMEOUT_SECONDS` | `20` | Positive, finite per-call timeout |
-| `TOTAL_TIMEOUT_SECONDS` | `60` | Positive, finite overall deadline, at least the per-call timeout |
+| `REQUEST_TIMEOUT_SECONDS` | `20` in Settings; `120` in `.env.example` | Positive, finite per-call timeout |
+| `TOTAL_TIMEOUT_SECONDS` | `60` in Settings; `300` in `.env.example` | Overall deadline, at least the per-call timeout |
 | `MAX_RETRIES` | `1` | Allowed range 0-1, per phase |
+| `MAX_OUTPUT_TOKENS` | `4096` | Positive output-token budget per provider call |
 
-The accepted history rule uses a rolling **12-month** period anchored to the current claim's submission date, **excludes the current claim**, and defaults to **3 prior submitted claims**. This milestone validates configuration; policy computation arrives in the rule-engine milestone.
+The accepted history rule uses a rolling **12-month** period anchored to the current claim's submission date, **excludes the current claim**, and defaults to **3 prior submitted claims**. The engine applies it before the model explains the result.
 
 ## Development checks
 
@@ -94,7 +100,7 @@ claim-triage show-schema output
 claim-triage validate-claim path/to/claim.json
 ```
 
-These commands are offline. `validate-claim` checks a JSON file without triaging it. Machine-readable exports are in `docs/schemas/`. Pydantic validation and `validate_output_context()` additionally enforce cross-field and reference invariants that plain JSON Schema does not capture; provider-specific schema adaptation is deferred to LLM integration.
+These commands are offline. `validate-claim` checks a JSON file without triaging it. Machine-readable exports are in `docs/schemas/`. Pydantic validation and `validate_output_context()` additionally enforce cross-field/reference invariants; the provider's strict wire schemas are derived separately from its draft models.
 
 ## Synthetic scenarios and expectations
 
@@ -116,18 +122,29 @@ python evaluation/check_rules.py
 
 The [policy-engine guide](docs/policy_checks.md) explains document checks, filing delay, calendar-month history counting, exclusions, and route precedence. The single-case command honors `REPEATED_CLAIMS_THRESHOLD`; the reproducible scenario check uses the reviewed default policy and writes `reports/rules/results.json`.
 
-`data/rule_facts/` holds manually supplied, evidence-linked observations for offline rule tests. The engine makes no provider calls or keyword-based narrative decisions. Without reviewed observations, it requests narrative interpretation before allowing Standard processing. These results are explicitly marked `ai_generated: false`; genuine model-assisted triage remains a later milestone.
+`data/rule_facts/` holds manually supplied observations for offline rule tests. The engine makes no provider calls or keyword-based narrative decisions. Without reviewed observations, it requests narrative interpretation before allowing Standard processing. These results remain explicitly marked `ai_generated: false`; actual local AI outputs are saved separately below.
+
+## LLM integration
+
+```bash
+# Actual local inference; start Ollama first:
+python evaluation/smoke_llm.py
+```
+
+The [integration guide](docs/llm_integration.md) documents `await triage_claim(claim, settings)`, actual packaged prompts, structured drafts, application-owned policy decisions, confidence/citation checks, and bounded requests. Successful runs are saved uniquely under `reports/runs/`; failures never create a completed result. The user-facing triage CLI is step 7.
+
+The previous OpenAI generation attempt received `credit_balance_exhausted`; paid testing remains deferred. The selected local integration and its verification status are documented in `docs/local_ai.md` and `reports/integration/verification.json`. Offline tests use mocked HTTP and remain separate from measured local-model outputs.
 
 ## Directory layout
 
-- `src/claim_triage/`: Python package, configuration, and setup CLI.
+- `src/claim_triage/`: configuration, contracts, policy engine, provider adapter, LLM service, and offline CLI.
 - `tests/`: offline tests.
-- `src/claim_triage/resources/`: canonical, packaged policy JSON.
-- `policy/`: human-readable policy reference; `prompts/`: future actual LLM prompts.
+- `src/claim_triage/resources/`: canonical, packaged policy JSON and runtime prompts.
+- `policy/`: human-readable policy reference; `prompts/README.md`: links to actual packaged templates in `src/claim_triage/resources/prompts/`.
 - `data/cases/`: five validated synthetic inputs; `data/source_cases.json`: original input summaries; `data/edge_cases/`: future extra tests.
 - `data/rule_facts/`: manual observations for deterministic tests, separate from runtime claim inputs and expected assessments.
 - `evaluation/expectations.json`: human-authored targets; `evaluation/check_rules.py`: reproducible rules-only comparisons.
-- `reports/rules/results.json`: actual deterministic check evidence; the live evaluator/results in `reports/runs/` remain future work.
-- `docs/`: data-contract reference and JSON Schema exports; solution design and limitations are future artifacts.
+- `reports/rules/results.json`: deterministic evidence; `reports/integration/verification.json`: integration status; `reports/integration/local_smoke_review.json`: actual local checks and assistant review. `reports/runs/`: uniquely saved local model outputs.
+- `docs/`: contracts, schemas, scenarios, policy checks, and LLM integration; solution design and limitations are future artifacts.
 
 The full submission will include runnable code, prompts, all five scenario evaluations, a README, an eight-page design PDF, and limitations. These future deliverables are tracked separately rather than represented as completed features.

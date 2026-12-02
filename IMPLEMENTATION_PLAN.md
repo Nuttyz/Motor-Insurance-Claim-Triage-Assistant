@@ -2,9 +2,13 @@
 
 Prepared: 1 December 2026  
 Confirmed submission deadline: 11 December 2026 (Asia/Bangkok)  
-Status: Steps 1-5 are complete, including deterministic policy checks and routing. LLM integration is next; genuine model-assisted triage, design PDF, and live evaluation remain future milestones. Track completion and verification in [TODO.md](TODO.md).
+Status: Steps 1-6 implementation/integration are complete. Ollama `0.40.19` and `qwen3:8b` are installed. All five supplied local smokes match routing and core policy fields; 235 offline tests pass. Saved review records retain prose/citation weaknesses for steps 8/10. Keep paid OpenAI calls deferred. Track evidence in [TODO.md](TODO.md).
 
-Decision status: policy/document, fixture, routing, and confidence decisions are finalized for the prototype. Case 1 intentionally lacks only third-party contact information and evidence of damage to the third party's vehicle. The accepted repeated-claims trigger is **at least 3 prior submitted claims within a rolling 12-month period, excluding the current claim**, with the numerical threshold configurable. Python packaging, validated configuration, offline setup diagnostics, dependency locking, and setup tests are implemented. Live API access is unverified because the API key and model are not configured.
+**Selected local implementation:** Ollama's native `/api/chat` endpoint on loopback, model `qwen3:8b`, JSON Schema responses, thinking disabled initially, temperature 0, and 16,384-token context. Start with 120-second requests and a 300-second claim deadline; record measured latency and adjust only with evidence. Keep existing evidence validation, policy checks, confidence rules, and human review. Disable Ollama cloud features; never fall back automatically to a paid provider. Save the Ollama version and model digest with local verification evidence. Tests with mocked HTTP remain separate from actual inference.
+
+Decision status: policy/document, fixture, routing, and confidence decisions are finalized for the prototype. Case 1 intentionally lacks only third-party contact information and evidence of damage to the third party's vehicle. The accepted repeated-claims trigger is **at least 3 prior submitted claims within a rolling 12-month period, excluding the current claim**, with the numerical threshold configurable. Python packaging, validated configuration, offline setup diagnostics, dependency locking, and setup tests are implemented. OpenAI metadata access succeeded, while generation failed for exhausted credit; funding that account is not required under the current plan.
+
+**Budget update, 1 December 2026:** do not purchase credit or make further paid API requests. The assignment requires a runnable AI prototype tested on at least three supplied cases, but does not prescribe OpenAI, a paid API, or online testing. References below to live/model evaluation mean actual model execution, including local inference. The user selected Ollama and `qwen3:8b`; the runtime/model and adapter are now installed and implemented. Preserve OpenAI as optional, with paid tests deferred. Mock responses remain separate from actual outputs. See the checklist and verification report for measured results and outstanding semantic-quality evaluation.
 
 ## 1. Assignment interpretation
 
@@ -36,7 +40,7 @@ The table of contents lists an "Assessment Guidance for Reviewers" section and p
 | Solution design | Approximately 5-8 pages/slides covering all requested topics | `docs/solution_design.pdf`, eight pages, plus editable source |
 | Prototype source | Runnable notebook, UI, API, CLI, or equivalent | Python service package, CLI, and small Streamlit interface |
 | README | Setup, dependencies, run instructions, assumptions, model/API, limitations | `README.md` |
-| Prompt design | Actual template or prompt logic used by the prototype | Versioned templates in `prompts/` |
+| Prompt design | Actual template or prompt logic used by the prototype | Canonical packaged templates in `src/claim_triage/resources/prompts/`; `prompts/README.md` links to the runtime files |
 | Test results | At least three supplied cases with input, output, and candidate assessment; all five preferred | All five supplied cases, raw structured outputs, metrics, and `reports/test_results.md` |
 | Limitations and improvements | Short account of limitations, risks, and next steps | `docs/limitations.md`, summarized in the design and README |
 
@@ -114,14 +118,14 @@ Keep the following outside the prototype implementation: live insurer integratio
 | Input/output models | Pydantic | Typed inputs, enums, validation, generated JSON Schema |
 | Demonstration UI | Streamlit | Small local claim-officer workflow with little frontend work |
 | Repeatable entry point | Python CLI using the same service | Batch evaluation and reviewer-friendly reproduction |
-| LLM | One implemented provider adapter using a structured-output-capable model | Keep model identifier in configuration; avoid building several integrations |
-| Initial provider option | OpenAI Python SDK and Responses structured outputs, subject to available API access | Concrete default integration; another provider can replace the adapter if needed |
+| LLM | Selected Ollama adapter with `qwen3:8b`; existing OpenAI adapter retained as optional | Select one active provider; never fall back to a paid service |
+| Local provider | Ollama native chat API with schema-constrained drafts | Local-only server, fixed observation/reference slots, input-derived evidence choices, shared policy validation |
 | Policy and fixtures | Versioned JSON and Markdown files | Transparent and sufficient for the supplied material |
 | Tests | pytest | Deterministic rule, contract, and failure-path checks |
 | Results and audit | Local JSON/JSONL plus a Markdown report | Inspectable evidence without a database dependency |
 | Packaging | `pyproject.toml`, pinned dependency resolution, `.env.example`, `.gitignore` | Reproducible installation without shipping secrets |
 
-Implement one provider, with a small interface around it. Configurable model selection does not imply that every provider or model supports the same schema or parameters. Choose and record an accessible structured-output-capable model during the first implementation milestone; do not invent an available model name or hardcode an unverified price.
+Use the small provider interface with one active provider per run. The selected Ollama path is implemented alongside the earlier optional OpenAI adapter. Their wire formats differ and both convert to shared validated contracts; do not assume other models accept these schemas or parameters. Record actual model identity, configuration, prompt/schema hashes, and measured results rather than assuming quality or price.
 
 OpenAI's official documentation describes schema-constrained responses and Python/Pydantic integration, while requiring separate handling of refusals, incomplete responses, errors, and business rules. That supports using structured output plus application validation. Schema compliance alone does not establish factual correctness. See [Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs), checked 1 December 2026.
 
@@ -386,7 +390,7 @@ Prefer parameterized rule/contract tests to a large collection of superficial te
 
 1. **Rule tests:** document applicability, >30-day boundary, tri-state facts, repeated-history heuristic, route precedence, coverage/routing separation.
 2. **Contract and service tests:** input normalization, provider response validation, exact seven-field rendering, refusal/error handling, no stale explanation after an override.
-3. **Live model evaluation:** run all five supplied cases at least once; target three runs each to measure consistency. Repeat after material prompt/model/policy changes, keeping earlier evidence.
+3. **Actual-model evaluation:** use the selected no-cost path; local inference is acceptable. Run at least three supplied cases to meet the brief, preferably all five; target three runs each where resources permit. Repeat after material prompt/model/policy changes, keeping earlier evidence. Paid OpenAI evaluation is deferred.
 4. **Selected live challenges:** complete Standard processing, prompt injection, and an ambiguous timing/contradiction case.
 5. **Human review:** inspect every supplied-case output against a fixed checklist and mark it correct, incomplete, or risky, with a short rationale.
 6. **Clean-environment smoke test:** install from the recorded dependency set, run CLI, start UI, and reproduce a case and an evaluation report.
@@ -451,7 +455,7 @@ On **11 December**, perform the final artifact/version check and submit. The use
 
 ### Critical dependencies and scope reductions
 
-- Check provider access during initial setup on 1 December and prove live model execution by the 3 December vertical slice. If the preferred provider is unavailable, use an accessible provider with documented structured-output support and record the change; do not claim a mock run satisfies AI execution.
+- Check model access during setup and target actual-model execution by the 3 December vertical slice. Under the user's no-payment constraint, check local inference feasibility and implement a suitable no-cost path; do not require API credit or claim a mock run satisfies AI execution. Continue independent milestones if model setup takes longer.
 - Establish schemas, policy decisions, and fixture expectations before adding UI polish.
 - Produce a vertical slice before expanding the edge-case suite.
 - Generate genuine evaluation evidence before finalizing the design's results page.
@@ -460,7 +464,7 @@ On **11 December**, perform the final artifact/version check and submit. The use
 
 ## 12. Planned repository layout and run contract
 
-The layout below is the target structure. Steps 1-5 have created setup, the policy registry/contracts, five synthetic scenarios and separate targets, grounded manual test observations, deterministic policy checks/routing, offline diagnostics, documentation, tests, and reproducible rules-only evidence. See `docs/data_contracts.md`, `docs/scenarios.md`, and `docs/policy_checks.md`. LLM integration, full AI triage, prompts, UI, live evaluation, and design artifacts remain future milestones; rules-only matches do not establish AI quality.
+The layout below is the target structure. Steps 1-5 created setup, the policy registry/contracts, synthetic scenarios and separate targets, manual test observations, deterministic checks, offline diagnostics, documentation, and tests. Step 6 adds OpenAI and local Ollama adapters, the shared two-stage service, packaged prompts, grounding/confidence checks, and a smoke runner that defaults to local inference. See `docs/llm_integration.md` and `docs/local_ai.md` for implementation/setup. The selected local model is `qwen3:8b`; paid testing is deferred. CLI, UI, repeated evaluation, and design artifacts remain future milestones. Mocked tests do not establish model quality.
 
 ```text
 project/
@@ -475,20 +479,22 @@ project/
     __init__.py
     resources/
       policy_rules.json  # Canonical source rules and versioned agreed interpretations
+      prompts/           # Canonical versioned interpretation/explanation templates
     schemas.py           # Claim, interpretation, assessment, final response
     policy.py            # Load and validate policy registry
     facts.py             # Evidence-linked interpretation boundary
     rules.py             # Dates, documents, flags, coverage, routing
     provider.py          # One real LLM adapter and typed interface
-    prompting.py         # Versioned prompt construction
+    ollama_provider.py   # Selected local-only adapter and constrained wire generation
+    prompting.py         # Versioned prompt loading and minimized input context
+    llm_contracts.py      # Provider-facing interpretation/explanation drafts
     service.py           # Shared orchestration and consistency checks
     audit.py             # Sanitized run metadata
     cli.py               # Single-case and evaluation commands
   policy/
     policy_rules.md      # Faithful source wording and page references
   prompts/
-    interpret_v1.md
-    explain_v1.md
+    README.md            # Links to canonical runtime templates in package resources
   data/
     cases/               # Five standalone runtime inputs with field provenance
     source_cases.json    # Original input summaries; never passed as expected answers
@@ -497,12 +503,14 @@ project/
   evaluation/
     expectations.json
     check_rules.py       # Reproduce deterministic checks against human targets
+    smoke_llm.py         # Real one-case live integration verification, no replay/mock path
     assess.py
   tests/
     test_rules.py
     test_contracts.py
     test_service_failures.py
   reports/
+    integration/verification.json # Live access/billing status, not a completed AI result
     rules/results.json   # Actual deterministic results; not live AI outputs
     runs/                # Saved synthetic live outputs and metrics
     test_results.md
@@ -594,10 +602,10 @@ The production roadmap should proceed through a supervised offline benchmark wit
 
 ## 15. Confirmed decisions and implementation defaults
 
-The business-rule decisions from our discussion are finalized. Provider access and model selection remain implementation setup checks. The agreed decisions and implementation defaults are:
+The business-rule decisions from our discussion are finalized. The user selected local Ollama with `qwen3:8b`; the OpenAI integration is retained as optional, with paid testing deferred. The agreed decisions and implementation defaults are:
 
 1. **Deadline and effort:** submit by 11 December 2026; target the complete package for 10 December. Budget approximately 24 focused hours across the available calendar window. Cutoff time and submission channel are excluded from further concerns at the user's request.
-2. **API access and budget:** the final-page instructions do not prescribe a provider or budget. Local setup checked for configuration: neither an API key nor a model is currently configured. Configure them locally before live integration and verify actual access there. Three repetitions of five cases plus three selected challenges require about 36 LLM requests across two phases before smoke tests and retries. Step 1 makes no API requests.
+2. **Model access and budget:** use Ollama with downloaded `qwen3:8b`, on loopback with cloud features disabled. No paid API calls or credit purchases should be made. OpenAI previously returned `credit_balance_exhausted`; paid verification stays deferred. Retain common policy/contract validation, add provider-specific wire schemas where necessary, and record runtime version, model digest, prompt hashes, configuration, latency, and local reported usage. Three repetitions of five cases plus three selected challenges require about 36 model calls before smoke tests/retries. Mocked responses are not model evidence, and local hardware still uses electricity and resources.
 3. **Stack:** the user permits Python and imposes no stack restriction. Recommend Python, Pydantic, Streamlit, pytest, and one provider adapter. A CLI remains an acceptable reduced interface.
 4. **Design format:** default to an eight-page English PDF with editable source. The assignment also permits a presentation or Word document.
 5. **Accepted interpretations:** use the user-confirmed decisions in sections 4-5, including report equivalence, theft-photo exception with remark, scenario-focused synthetic background for all five tests, customer-versus-third-party vehicle evidence, and assessment-confidence mapping. Record changes alongside corresponding tests. In case 1, driving-license copy and incident report are provided, while third-party contact information and third-party vehicle damage evidence are missing.

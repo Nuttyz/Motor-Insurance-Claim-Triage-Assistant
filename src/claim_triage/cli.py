@@ -19,7 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument(
         "--require-api-config",
         action="store_true",
-        help="Exit with status 2 if the API key or model name is missing (no API request)",
+        help="Require selected-provider configuration; Ollama needs no key (no request)",
     )
     commands.add_parser("check-policy", help="Validate policy and show effective configuration")
     schema = commands.add_parser("show-schema", help="Print an application JSON Schema, offline")
@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
                     "effective_policy": effective.model_dump(mode="json"),
                     "effective_fingerprint": effective.fingerprint,
                     "policy_checks_implemented": True,
-                    "ai_triage_implemented": False,
+                    "ai_triage_implemented": True,
                 },
                 indent=2,
             )
@@ -165,7 +165,8 @@ def main(argv: list[str] | None = None) -> int:
                 "repeated_claims_threshold": settings.repeated_claims_threshold,
                 "history_window_months": HISTORY_WINDOW_MONTHS,
                 "exclude_current_claim": EXCLUDE_CURRENT_CLAIM,
-                "triage_implemented": False,
+                "llm_integration_implemented": True,
+                "triage_cli_implemented": False,
                 "policy_checks_implemented": True,
             },
             indent=2,
