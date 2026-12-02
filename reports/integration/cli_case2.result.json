@@ -1,0 +1,154 @@
+{
+  "claim_summary": "The customer reported a collision incident during an illegal street race, which is excluded under the policy's illegal racing exclusion.",
+  "initial_coverage_assessment": "Not covered",
+  "missing_information": [],
+  "risk_flags": [
+    "Reported illegal racing falls under a supplied exclusion."
+  ],
+  "recommended_routing": "Rejection review",
+  "reasoning": "The event type is collision, but the incident involved illegal racing, which is explicitly excluded under EXC-02. The recommended routing is Rejection review as the exclusion applies clearly.",
+  "confidence_level": "High",
+  "confidence_score": 3,
+  "confidence_rationale": "The exclusion applies directly to the reported event, and the evidence is clear and unambiguous. The routing is determined by the exclusion, which is a clear policy rule.",
+  "remarks": [],
+  "metadata": {
+    "contract_version": "1.0.0",
+    "claim_id": "SYN-CASE-002",
+    "run_id": "6c06f79e-a958-4319-a4d3-a6237077e94b",
+    "generated_at": "2026-12-02T02:20:19.734935Z",
+    "policy": {
+      "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+      "source_policy_version": "assignment-2026-v1",
+      "interpretation_version": "1.0.0",
+      "operational": {
+        "police_report_satisfies_incident_report": true,
+        "theft_damage_photos_required": false,
+        "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+        "third_party_evidence_subject": "third_party_vehicle",
+        "shared_evidence_subject": "both_vehicles",
+        "late_submission_limit_days": 30,
+        "unknown_late_reason_route": "Manual review",
+        "repeated_claims_default_threshold": 3,
+        "history_window_months": 12,
+        "exclude_current_claim": true,
+        "history_anchor": "claim_submitted_date",
+        "route_precedence": [
+          "Rejection review",
+          "Fraud review",
+          "Manual review",
+          "Standard processing"
+        ],
+        "confidence_scores": {
+          "High": 3,
+          "Medium": 2,
+          "Low": 1
+        },
+        "human_final_decision_required": true
+      },
+      "repeated_claims_threshold": 3
+    },
+    "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+    "processing_status": "completed",
+    "generation_mode": "live_llm",
+    "provider": "ollama",
+    "model_name": "qwen3:8b",
+    "prompt_version": "interpret_ollama_v3@738378603290b7c376e220b4407f1e8a719389ef2b1b6d750921b4d1dae55105/explain_ollama_v3@dc8743ee6b17e4acbf58e1be0af8f87859aa8f2c2d36a378c876babec2a43f2d",
+    "provider_requests": 2,
+    "latency_ms": 38209.54337500734,
+    "usage": {
+      "input_tokens": 6507,
+      "output_tokens": 602,
+      "total_tokens": 7109
+    },
+    "prior_claims_12m": 0,
+    "fallback_reason": null,
+    "replayed_from_run_id": null,
+    "human_review_required": true,
+    "references": [
+      {
+        "output_pointer": "/claim_summary",
+        "source_rule_ids": [
+          "EXC-02"
+        ],
+        "interpretation_ids": [],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer crashed while participating in an illegal street race.",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "output_pointer": "/reasoning",
+        "source_rule_ids": [
+          "ROUTE-04"
+        ],
+        "interpretation_ids": [],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer crashed while participating in an illegal street race.",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "output_pointer": "/confidence_rationale",
+        "source_rule_ids": [
+          "EXC-02",
+          "ROUTE-04"
+        ],
+        "interpretation_ids": [
+          "INT-11"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer crashed while participating in an illegal street race.",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "output_pointer": "/risk_flags/0",
+        "source_rule_ids": [
+          "EXC-02"
+        ],
+        "interpretation_ids": [],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer crashed while participating in an illegal street race.",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "output_pointer": "/recommended_routing",
+        "source_rule_ids": [
+          "ROUTE-04"
+        ],
+        "interpretation_ids": [
+          "INT-06",
+          "INT-12"
+        ],
+        "evidence": []
+      },
+      {
+        "output_pointer": "/initial_coverage_assessment",
+        "source_rule_ids": [
+          "EXC-02"
+        ],
+        "interpretation_ids": [
+          "INT-09"
+        ],
+        "evidence": []
+      }
+    ]
+  }
+}

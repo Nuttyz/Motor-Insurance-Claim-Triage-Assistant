@@ -2,9 +2,21 @@
 
 An assignment prototype supporting claim officers during initial triage. Final claim decisions remain with a human officer.
 
-**Steps 1-6 implementation/integration are complete, using local Ollama with `qwen3:8b`.** All five supplied local smoke runs match expected routing and core policy fields; 235 offline tests pass. Explanation quality is not uniformly correct: case 1 has a police-report implication error, and some citations need improvement. See [actual smoke review](reports/integration/local_smoke_review.json) and [TODO.md](TODO.md). Paid OpenAI testing remains deferred. Follow [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for finalized decisions.
+**Steps 1-7 implementation/integration are complete, using local Ollama with `qwen3:8b`.** The `triage` CLI supports readable/JSON output and result/audit exports; 266 offline tests and one genuine CLI case are verified. Earlier five-case smoke routes/core fields match expectations, but case-1 prose and some citations need improvement. See [CLI verification](reports/integration/cli_verification.json), [smoke review](reports/integration/local_smoke_review.json), and [TODO.md](TODO.md). Paid OpenAI testing remains deferred. Follow [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for finalized decisions.
 
 The selected no-payment setup is documented in [Local AI setup](docs/local_ai.md). Start Ollama with `sh scripts/start_ollama.sh`, configure the local values in `.env.example`, and run `python evaluation/smoke_llm.py`. The startup script disables cloud features; the smoke runner defaults to Ollama.
+
+## Triage one claim
+
+With Ollama running and local `.env` configured, run:
+
+```bash
+.venv/bin/python -m claim_triage triage --case data/cases/case_2.json \
+  --output reports/local/my_case2.result.json \
+  --audit-output reports/local/my_case2.run.json
+```
+
+Add `--format json` for machine-readable stdout. The default displays the seven required headings, confidence detail, remarks, and the human decision boundary. Choose new export filenames on each run; existing files are preserved. `--output` saves the result contract, while `--audit-output` also preserves the input, full run, and local model identity. See [CLI instructions](docs/cli.md) for settings, threshold override, formats, and exit codes. The command is local-only and uses the shared service; it has no mock/replay or paid fallback mode.
 
 ## Local setup
 
@@ -131,13 +143,13 @@ The [policy-engine guide](docs/policy_checks.md) explains document checks, filin
 python evaluation/smoke_llm.py
 ```
 
-The [integration guide](docs/llm_integration.md) documents `await triage_claim(claim, settings)`, actual packaged prompts, structured drafts, application-owned policy decisions, confidence/citation checks, and bounded requests. Successful runs are saved uniquely under `reports/runs/`; failures never create a completed result. The user-facing triage CLI is step 7.
+The [integration guide](docs/llm_integration.md) documents `await triage_claim(claim, settings)`, packaged prompts, structured drafts, policy decisions, confidence/citation checks, and bounded requests. The smoke helper saves successful runs uniquely under `reports/runs/`. The implemented `triage` CLI supports explicit result/audit exports; failures never create a completed AI result.
 
 The previous OpenAI generation attempt received `credit_balance_exhausted`; paid testing remains deferred. The selected local integration and its verification status are documented in `docs/local_ai.md` and `reports/integration/verification.json`. Offline tests use mocked HTTP and remain separate from measured local-model outputs.
 
 ## Directory layout
 
-- `src/claim_triage/`: configuration, contracts, policy engine, provider adapter, LLM service, and offline CLI.
+- `src/claim_triage/`: configuration, contracts, policy engine, providers, shared LLM service, triage CLI, and offline diagnostics.
 - `tests/`: offline tests.
 - `src/claim_triage/resources/`: canonical, packaged policy JSON and runtime prompts.
 - `policy/`: human-readable policy reference; `prompts/README.md`: links to actual packaged templates in `src/claim_triage/resources/prompts/`.

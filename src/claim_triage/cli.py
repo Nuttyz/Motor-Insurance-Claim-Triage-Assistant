@@ -1,4 +1,4 @@
-"""Setup diagnostics. Triage and evaluation commands arrive in later milestones."""
+"""Local model-assisted triage and offline setup/policy diagnostics."""
 
 import argparse
 import json
@@ -36,7 +36,29 @@ def main(argv: list[str] | None = None) -> int:
     rules = commands.add_parser("check-rules", help="Run deterministic policy checks; no AI call")
     rules.add_argument("path", type=Path)
     rules.add_argument("--facts", type=Path, help="Evidence-linked narrative observations JSON")
+    triage = commands.add_parser("triage", help="Triage one claim with local Ollama inference")
+    triage.add_argument(
+        "--case", type=Path, required=True, help="ClaimInput JSON file, up to 1 MiB"
+    )
+    triage.add_argument(
+        "--env-file", type=Path, default=Path(".env"), help="Settings file (default: .env in cwd)"
+    )
+    triage.add_argument("--format", choices=["text", "json"], default="text", help="Stdout format")
+    triage.add_argument("--output", type=Path, help="Save TriageOutput JSON to a new file")
+    triage.add_argument(
+        "--audit-output", type=Path, help="Save input, full run, and model identity to a new file"
+    )
+    triage.add_argument(
+        "--repeated-claims-threshold",
+        type=int,
+        help="Override the prior-claims trigger for this run",
+    )
     args = parser.parse_args(argv)
+
+    if args.command == "triage":
+        from claim_triage.triage_cli import run_triage
+
+        return run_triage(args)
 
     if args.command == "check-scenarios":
         from claim_triage.evaluation_cases import load_scenario_catalog
@@ -166,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
                 "history_window_months": HISTORY_WINDOW_MONTHS,
                 "exclude_current_claim": EXCLUDE_CURRENT_CLAIM,
                 "llm_integration_implemented": True,
-                "triage_cli_implemented": False,
+                "triage_cli_implemented": True,
                 "policy_checks_implemented": True,
             },
             indent=2,

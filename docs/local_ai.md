@@ -45,6 +45,8 @@ Provider selection is explicit in `.env.example`; the legacy `Settings` default 
 .venv/bin/python evaluation/smoke_llm.py
 ```
 
+For normal single-case use, `python -m claim_triage triage --case data/cases/case_2.json` now runs the same local service with readable or JSON output and optional result/audit exports. See [CLI instructions](cli.md). The smoke helper remains a separate integration-development tool.
+
 Despite the legacy flag name, `--require-api-config` only checks the selected provider's settings: Ollama requires a model name, not a key. It makes no requests. The smoke runner defaults to Ollama, verifies the selected model appears in the local inventory with a size/digest, and then performs real inference. It saves a successful run only after both stages and all output validation pass. Its artifact includes the Ollama version, model digest/details, configured context/thinking settings, actual model-call traces, reported token counts, and measured latency. `provider_requests` counts generation attempts, excluding version/inventory HTTP checks.
 
 The application contract calls real model execution `generation_mode="live_llm"` for both local and remote inference. This does not imply an internet connection; inspect `metadata.provider` and `provider_configuration` to distinguish them.

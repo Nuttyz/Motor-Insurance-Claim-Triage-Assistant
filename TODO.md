@@ -1,8 +1,8 @@
 # Implementation checklist
 
-Updated: 1 December 2026. Target package-ready date: 10 December; deadline: 11 December 2026.
+Updated: 2 December 2026. Target package-ready date: 10 December; deadline: 11 December 2026.
 
-Status: steps 1-6 implementation/integration complete. Ollama `0.40.19` and `qwen3:8b` are installed and configured for local-only inference. All five supplied cases completed with expected routing and core policy fields; 235 offline tests pass. Prose/citation quality findings remain open under steps 8 and 10. Paid OpenAI calls remain deferred.
+Status: steps 1-7 implementation/integration complete. The local `triage` CLI runs Ollama `qwen3:8b` and exports results/audits; 266 offline tests pass. A genuine CLI case-2 run completed with reviewed exports. The earlier five-case smoke matches routing/core fields, while prose/citation findings remain open under steps 8 and 10. Paid OpenAI calls remain deferred.
 
 ## Local provider implementation
 
@@ -22,7 +22,7 @@ Status: steps 1-6 implementation/integration complete. Ollama `0.40.19` and `qwe
 - [x] **4. Synthetic fixtures:** complete the five scenarios, preserve intended gaps, record provenance, and define separate human-authored expectations with input/policy integrity checks.
 - [x] **5. Policy checks:** documents, report equivalence, theft-photo exception, dates, coverage, risk, configurable history trigger, routing precedence, and grounded observation interface; verified against all five prepared scenarios and boundary cases.
 - [x] **6. LLM integration:** local Ollama adapter plus optional OpenAI adapter, structured interpretation/explanation, evidence/reference validation, confidence, and audit assembly. All five actual local smokes match routing/core fields; 235 offline tests pass. This verifies integration, not uniformly correct prose; documented semantic findings remain for steps 8/10.
-- [ ] **7. End-to-end CLI:** genuine model-assisted single-case result and export.
+- [x] **7. End-to-end CLI:** local-only `triage --case`, exact readable headings or JSON stdout, result/audit exports, runtime inventory, safe exits, and configurable threshold. Verified with 31 new offline tests and a genuine case-2 CLI run.
 - [ ] **8. Reliability:** broader consistency checks (including unsupported prose), bounded correction, failure/degraded states, injection defenses, and audit records. Address case 1's incorrect police-report implication without silently relabeling it a pass.
 - [ ] **9. Streamlit interface:** case selection, editable input, results, policy references, review boundary, and JSON export.
 - [ ] **10. Evaluation:** repeat the five scenarios, standard path, boundaries, overrides, and failures; fix material issues and improve citation relevance. Initial local smoke review exists, with correct routes but nonuniform explanation quality.
@@ -30,6 +30,19 @@ Status: steps 1-6 implementation/integration complete. Ollama `0.40.19` and `qwe
 - [ ] **12. Submission documentation:** verified run instructions, model/configuration details, assumptions, limitations, and improvements.
 - [ ] **13. Solution design:** eight-page document, diagrams, real evaluation findings, PDF export, and visual inspection.
 - [ ] **14. Verify and package:** clean installation, requirement review, archive/secret inspection, and submission-ready files.
+
+## Step 7 details
+
+- [x] Add local-only `triage --case` using the shared service, with readable or JSON stdout.
+- [x] Bound/validate inputs and settings, inspect the installed local model, and provide safe actionable failures.
+- [x] Export the contract-compliant result and optional input/run/runtime audit without overwriting files or publishing failed runs.
+- [x] Verify CLI success/error paths through mocked local HTTP: 31 new tests, 266 total; separate from actual model evidence.
+- [x] Complete a real `qwen3:8b` CLI run on case 2; inspect and retain matching result/audit exports and measured verification evidence.
+- [x] Update documentation and verify lint, formatting, dependencies, source/wheel contents, configured-secret exclusion, and isolated-wheel CLI execution outside the project.
+
+Step 7 verification (2 December 2026): 266 tests pass, including 31 new CLI tests through the real service and synthetic local HTTP. Tests cover all five scenarios, exact headings/theft remarks, result/audit round trips and identity, threshold overrides, bad inputs/configuration, remote-provider rejection, stopped/missing/invalid runtime, failed/incomplete generation, interruptions, export conflicts, concurrent creation/rollback, and secret redaction. Lint/format/dependency/build checks pass. The wheel runs CLI help, rejects bad input, and validates the actual audit from outside the workspace without importing evaluation answers or making requests. Distributions include the CLI modules/docs/tests and reviewed evidence, excluding local credentials/runtime files.
+
+The genuine CLI case-2 assessment used two local generation requests and took 38.210 seconds for the model workflow, including its cold start. It returned Rejection review, no missing documents, and High/3 confidence with correct exclusion reasoning. Result/audit exports match and their input hash/policy references validate. Reviewed copies and timing/usage/model identity are in `reports/integration/cli_verification.json`, `cli_case2.result.json`, and `cli_case2.run.json`. This is one actual CLI case, not a repeated CLI benchmark or claim-officer approval. The initially stopped server produced an actionable failure with no result; it was started locally with cloud disabled for verification.
 
 ## Step 1 details
 
@@ -113,7 +126,7 @@ The rules-only evidence remains explicitly labeled `manual_test` and `ai_generat
 - [x] Check local inference feasibility, select Ollama/`qwen3:8b`, install runtime/model, and implement adapter/configuration changes; keep real inference separate from mocked HTTP tests.
 - [x] Complete and review actual workflows through the selected local model: five non-thinking cases plus one thinking comparison; keep semantic-quality findings separate from successful structural integration.
 
-Current evidence is `reports/integration/verification.json` and `reports/integration/local_smoke_review.json`, linked to unique actual outputs under `reports/runs/`. The original OpenAI failure is retained separately in `reports/integration/openai_verification_2026-12-01.json`. The smoke runner now defaults to Ollama; remote use requires an explicit matching provider selection and remains deferred. CLI (step 7), broader reliability/fallback work (step 8), and repeated evaluation remain separate milestones.
+Step 6 evidence is `reports/integration/verification.json` and `reports/integration/local_smoke_review.json`, linked to unique actual outputs under `reports/runs/`. The original OpenAI failure is retained separately in `reports/integration/openai_verification_2026-12-01.json`. The smoke runner defaults to Ollama; remote use remains deferred. Step 7 now adds the user-facing CLI and its separate verification record. Broader reliability/fallback work (step 8) and repeated evaluation remain open.
 
 ### Local verification evidence
 

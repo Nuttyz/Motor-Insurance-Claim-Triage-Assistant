@@ -59,8 +59,7 @@ def generate(handler):
     return asyncio.run(run())
 
 
-@pytest.mark.parametrize("number", range(1, 6))
-def test_two_stage_local_workflow(number):
+def local_harness(number=1):
     harness = TransportHarness(number)
 
     async def handler(request):
@@ -116,6 +115,13 @@ def test_two_stage_local_workflow(number):
             200,
             json=reply(message={"role": "assistant", "content": json.dumps(content)}),
         )
+
+    return handler
+
+
+@pytest.mark.parametrize("number", range(1, 6))
+def test_two_stage_local_workflow(number):
+    handler = local_harness(number)
 
     async def run():
         async with httpx.AsyncClient(

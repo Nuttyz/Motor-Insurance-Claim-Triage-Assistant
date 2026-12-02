@@ -1,0 +1,71 @@
+{
+  "artifact_kind": "end_to_end_cli_verification",
+  "verification_date": "2026-12-02",
+  "command": "python -m claim_triage triage --case data/cases/case_2.json --output reports/local/step7_case2.result.json --audit-output reports/local/step7_case2.run.json",
+  "mode": "actual_local_inference",
+  "model": {
+    "version": "0.40.19",
+    "model_name": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "model_size_bytes": 5225388164,
+    "quantization": "Q4_K_M"
+  },
+  "run_id": "6c06f79e-a958-4319-a4d3-a6237077e94b",
+  "generated_at": "2026-12-02T02:20:19.734935+00:00",
+  "processing_status": "completed",
+  "route": "Rejection review",
+  "latency_seconds": 38.21,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 6507,
+    "output_tokens": 602,
+    "total_tokens": 7109
+  },
+  "provider_configuration": {
+    "base_url": "http://127.0.0.1:11434",
+    "context_length": 16384,
+    "think": false,
+    "temperature": 0
+  },
+  "local_api_fees_usd": 0,
+  "exit_code": 0,
+  "checks": {
+    "matching_stdout_and_exports": true,
+    "result_contract_valid": true,
+    "audit_contract_and_input_hash_valid": true,
+    "policy_references_valid": true,
+    "expected_exclusion_route": true,
+    "no_extra_missing_documents": true,
+    "human_review_required": true
+  },
+  "artifacts": [
+    {
+      "path": "reports/integration/cli_case2.result.json",
+      "sha256": "369b41f5aeac13b68788b64326f4c2f5b1fdb682cdadf9bd49eb009c05e1f186"
+    },
+    {
+      "path": "reports/integration/cli_case2.run.json",
+      "sha256": "46a081df15c396f11222a176a82db7be8259ef69d0cb7375d06e0efc1e371b45"
+    }
+  ],
+  "assistant_review": {
+    "assessment": "correct",
+    "notes": "Clear illegal-racing exclusion; Rejection review with no final rejection or invented omissions. High/3 confidence is consistent with the stated evidence. This is not officer signoff."
+  },
+  "offline_checks": {
+    "full_suite_passed": 266,
+    "new_cli_tests_passed": 31,
+    "test_transport": "synthetic httpx.MockTransport, distinct from actual run",
+    "lint_passed": true,
+    "format_passed": true,
+    "dependencies_consistent": true,
+    "source_and_wheel_built": true,
+    "archive_secret_exclusion_verified": true,
+    "isolated_wheel_cli_verified": true
+  },
+  "limitations": [
+    "One real CLI case, not a repeated CLI benchmark.",
+    "Step-6 prose/citation findings remain for steps 8/10.",
+    "Files under reports/integration were copied byte-for-byte from reviewed local exports."
+  ]
+}

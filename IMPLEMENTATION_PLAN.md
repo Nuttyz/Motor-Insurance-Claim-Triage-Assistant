@@ -2,7 +2,7 @@
 
 Prepared: 1 December 2026  
 Confirmed submission deadline: 11 December 2026 (Asia/Bangkok)  
-Status: Steps 1-6 implementation/integration are complete. Ollama `0.40.19` and `qwen3:8b` are installed. All five supplied local smokes match routing and core policy fields; 235 offline tests pass. Saved review records retain prose/citation weaknesses for steps 8/10. Keep paid OpenAI calls deferred. Track evidence in [TODO.md](TODO.md).
+Status: Steps 1-7 implementation/integration are complete. Local Ollama `qwen3:8b` powers the `triage` CLI with readable/JSON output and separate result/audit exports. A genuine case-2 CLI run and 266 offline tests are verified. Earlier five-case smoke findings remain tracked for reliability/evaluation steps 8/10. Keep paid OpenAI calls deferred. Track evidence in [TODO.md](TODO.md).
 
 **Selected local implementation:** Ollama's native `/api/chat` endpoint on loopback, model `qwen3:8b`, JSON Schema responses, thinking disabled initially, temperature 0, and 16,384-token context. Start with 120-second requests and a 300-second claim deadline; record measured latency and adjust only with evidence. Keep existing evidence validation, policy checks, confidence rules, and human review. Disable Ollama cloud features; never fall back automatically to a paid provider. Save the Ollama version and model digest with local verification evidence. Tests with mocked HTTP remain separate from actual inference.
 
@@ -464,7 +464,7 @@ On **11 December**, perform the final artifact/version check and submit. The use
 
 ## 12. Planned repository layout and run contract
 
-The layout below is the target structure. Steps 1-5 created setup, the policy registry/contracts, synthetic scenarios and separate targets, manual test observations, deterministic checks, offline diagnostics, documentation, and tests. Step 6 adds OpenAI and local Ollama adapters, the shared two-stage service, packaged prompts, grounding/confidence checks, and a smoke runner that defaults to local inference. See `docs/llm_integration.md` and `docs/local_ai.md` for implementation/setup. The selected local model is `qwen3:8b`; paid testing is deferred. CLI, UI, repeated evaluation, and design artifacts remain future milestones. Mocked tests do not establish model quality.
+The layout below is the target structure. Steps 1-6 created setup, policy/contracts, synthetic scenarios and separate targets, deterministic checks, providers, the shared service, prompts, and smoke evidence. Step 7 implements local-only `triage --case` with readable/JSON stdout and optional result/audit exports. See `docs/cli.md`, `docs/llm_integration.md`, and `docs/local_ai.md`. UI, broader reliability, repeated evaluation, and design artifacts remain future milestones. Mocked tests do not establish model quality.
 
 ```text
 project/
@@ -491,6 +491,8 @@ project/
     service.py           # Shared orchestration and consistency checks
     audit.py             # Sanitized run metadata
     cli.py               # Single-case and evaluation commands
+    triage_cli.py        # Local-only single-case rendering, exports, audit envelope
+    local_runtime.py     # Read-only local model inventory and identity
   policy/
     policy_rules.md      # Faithful source wording and page references
   prompts/
@@ -611,4 +613,4 @@ The business-rule decisions from our discussion are finalized. The user selected
 5. **Accepted interpretations:** use the user-confirmed decisions in sections 4-5, including report equivalence, theft-photo exception with remark, scenario-focused synthetic background for all five tests, customer-versus-third-party vehicle evidence, and assessment-confidence mapping. Record changes alongside corresponding tests. In case 1, driving-license copy and incident report are provided, while third-party contact information and third-party vehicle damage evidence are missing.
 6. **Finalized repeated-claims threshold:** trigger at 3 or more prior submitted claims within a rolling 12-month period, excluding the current claim. Keep the numerical threshold configurable through `REPEATED_CLAIMS_THRESHOLD`, default 3, and record the configuration used in each assessment. Apply the agreed route precedence and preserve independent fraud-review triggers.
 
-The first implementation milestone is to encode the agreed policy decisions in the policy/schema/fixture contracts and prove one genuine end-to-end LLM-assisted CLI result. Expand to all five cases before investing in presentation polish.
+The first end-to-end CLI milestone is complete, with real local case-2 output and matching exports. Continue with step 8's consistency/correction/fallback work, then the remaining UI and repeated evaluation. Retain and address the documented prose/citation findings rather than treating matched core fields as proof that all AI explanations are correct.

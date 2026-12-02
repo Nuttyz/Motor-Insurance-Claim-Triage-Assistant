@@ -30,7 +30,7 @@ python -m claim_triage check-setup --require-api-config
 python evaluation/smoke_llm.py --provider openai
 ```
 
-The second command makes real API requests for one synthetic case. It saves a uniquely named `reports/runs/step6_<run_id>.json` only after the complete workflow and validation succeed. Errors return a safe status/code and request count; they never create a fake completed output or overwrite previous successful evidence. The user-facing triage CLI/export remains step 7.
+The second command makes real API requests for one synthetic case. It saves a uniquely named `reports/runs/step6_<run_id>.json` only after the complete workflow and validation succeed. Errors return a safe status/code and request count; they never create a fake completed output or overwrite previous successful evidence. The local user-facing CLI/export is now implemented; see [CLI instructions](cli.md).
 
 ## Stage 1: structured interpretation
 
