@@ -2,13 +2,23 @@
 
 An assignment prototype supporting claim officers during initial triage. Final claim decisions remain with a human officer.
 
-**Steps 1-8 implementation/integration are complete, using local Ollama with `qwen3:8b`.** The CLI now checks specified prose inconsistencies, bounds retry/correction attempts, supplies application-owned citations, and returns explicit degraded results on recoverable failures. See [Reliability](docs/reliability.md), [verification evidence](reports/integration/reliability_verification.json), and [TODO.md](TODO.md). Original prose/citation failures remain archived; targeted checks do not prove every sentence correct. Paid OpenAI testing remains deferred. Follow [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for finalized decisions.
+**Steps 1-9 implementation/integration are complete, using local Ollama with `qwen3:8b`.** The Streamlit interface and CLI share the triage service, targeted consistency checks, application-owned citations, bounded correction/retry, and explicit degraded results. See [UI instructions](docs/streamlit.md), [UI verification](reports/integration/ui_verification.json), [Reliability](docs/reliability.md), and [TODO.md](TODO.md). Original failures remain archived; targeted checks do not prove every statement correct. Paid OpenAI testing remains deferred. Follow [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for finalized decisions.
 
-Verification: **308 offline tests pass**. The latest five actual local scenarios yielded **three completed and two degraded** assessments, all retaining expected routes and policy finding sets. Degraded cases exhausted their correction allowance; they are not successful AI explanations. Remaining extraction quality concerns and repeated evaluation are tracked explicitly.
+Verification: **340 offline tests pass**, including 32 UI tests. Two real browser assessments of case 3 completed with matching JSON exports and the theft-photo remark. The separate step-8 five-case smoke yielded three completed/two degraded assessments; it is retained unchanged. Remaining extraction quality concerns and repeated evaluation are tracked explicitly.
 
 The selected no-payment setup is documented in [Local AI setup](docs/local_ai.md). Start Ollama with `sh scripts/start_ollama.sh`, configure the local values in `.env.example`, and run `python evaluation/smoke_llm.py`. The startup script disables cloud features; the smoke runner defaults to Ollama.
 
-## Triage one claim
+## Open the Streamlit interface
+
+With Ollama running and `.env` configured, from this project folder:
+
+```bash
+.venv/bin/python -m streamlit run streamlit_app.py
+```
+
+Open [Motor Claim Triage](http://127.0.0.1:8501). Load a synthetic case or start a new claim, edit the form/document table/history, and select **Run local triage**. The panels wrap on smaller windows. Results include all seven fields, visible degraded status where applicable, policy/evidence references, and result/input JSON downloads. Edits clear stale assessments; browsing references or downloading does not call the model again. See [the UI guide](docs/streamlit.md).
+
+## Triage one claim from the CLI
 
 With Ollama running and local `.env` configured, run:
 

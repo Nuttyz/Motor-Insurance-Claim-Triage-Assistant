@@ -11,9 +11,10 @@ requires-python = ">=3.11"
 dependencies = [
   "httpx>=0.28,<1",
   "openai>=2,<3",
+  "pandas>=2.2,<4",
   "pydantic>=2.10,<3",
   "pydantic-settings>=2,<3",
-  "streamlit>=1.40,<2",
+  "streamlit>=1.67,<2",
 ]
 
 [project.optional-dependencies]
@@ -34,8 +35,11 @@ path = "src/claim_triage/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/claim_triage"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"data/cases" = "claim_triage/resources/cases"
+
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/policy", "/prompts", "/docs", "/scripts", "/data", "/evaluation", "/reports/rules", "/reports/integration", "/reports/runs/step6_*.json", "/TODO.md", "/README.md", "/pyproject.toml", "/requirements.lock", "/.env.example"]
+include = ["/src", "/tests", "/policy", "/prompts", "/docs", "/scripts", "/data", "/evaluation", "/reports/rules", "/reports/integration", "/reports/runs/step6_*.json", "/TODO.md", "/README.md", "/pyproject.toml", "/requirements.lock", "/.env.example", "/streamlit_app.py", "/.streamlit/config.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

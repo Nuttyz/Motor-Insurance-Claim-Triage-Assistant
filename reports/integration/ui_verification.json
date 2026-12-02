@@ -1,0 +1,124 @@
+{
+  "artifact_kind": "streamlit_interface_verification",
+  "verification_date": "2026-12-02",
+  "mode": "actual_browser_and_local_inference_plus_separate_synthetic_AppTest",
+  "command": "python -m streamlit run streamlit_app.py",
+  "url": "http://127.0.0.1:8501",
+  "provider": "ollama",
+  "model": "qwen3:8b",
+  "run_id": "bbe45756-363e-44f6-8d1a-a9443c640041",
+  "generated_at": "2026-12-02T03:54:38.131693+00:00",
+  "processing_status": "completed",
+  "route": "Manual review",
+  "confidence": "Medium",
+  "confidence_score": 2,
+  "generation_requests": 2,
+  "latency_seconds": 7.764,
+  "usage": {
+    "input_tokens": 5284,
+    "output_tokens": 261,
+    "total_tokens": 5545
+  },
+  "actual_browser_assessments": [
+    {
+      "run_id": "8a451ba2-c944-45dc-a2a8-60643363fb33",
+      "processing_status": "completed",
+      "latency_seconds": 26.268,
+      "generation_requests": 2,
+      "result_file": "reports/integration/ui_case3.result.json",
+      "notes": "Initial actual browser run. Its result download validated; subsequent browser inspection exposed evidence string rendering and development-reload provenance issues, fixed before the final UI inspection."
+    },
+    {
+      "run_id": "bbe45756-363e-44f6-8d1a-a9443c640041",
+      "processing_status": "completed",
+      "latency_seconds": 7.764,
+      "generation_requests": 2,
+      "result_file": "reports/integration/ui_case3_final.result.json",
+      "input_file": "reports/integration/ui_case3_final.input.json",
+      "notes": "Actual browser run after evidence/provenance fixes. Downloaded result/input validate and match the unchanged loaded fixture. Later responsive layout update retained this result without another generation."
+    }
+  ],
+  "checks": {
+    "input_only_case_loading": true,
+    "canonical_input_snapshot_matches_fixture": true,
+    "result_and_input_downloads_validate": true,
+    "policy_and_quote_references_validate": true,
+    "expected_theft_route": true,
+    "police_only_gap": true,
+    "waived_photo_remark": true,
+    "human_review_boundary_visible": true,
+    "seven_headings_visible": true,
+    "raw_evidence_text_renders_without_JSON_parse_error": true,
+    "references_and_run_details_available": true,
+    "panels_wrap_readably": true,
+    "download_rerun_retains_same_assessment": true
+  },
+  "assistant_review": "The observed preliminary theft assessment is consistent with the finalized interpretation. This UI smoke is not officer signoff or repeated model evaluation.",
+  "offline_checks": {
+    "full_suite_passed": 340,
+    "new_ui_tests": 32,
+    "transport": "Real Streamlit AppTest reruns, shared service, synthetic httpx.MockTransport; separate from actual inference.",
+    "coverage": [
+      "all five scenarios",
+      "unknown versus empty inventory and scoped history",
+      "field/table edits and stable new observation IDs",
+      "unchanged versus edited provenance",
+      "development module reload",
+      "safe invalid-input diagnostics",
+      "threshold overrides without .env edits",
+      "stale-result clearing",
+      "session isolation",
+      "exact download payloads",
+      "no inference on ordinary reruns",
+      "degraded runtime/generation paths",
+      "hard inventory/authentication/unexpected errors",
+      "local provider isolation"
+    ],
+    "lint_passed": true,
+    "format_passed": true,
+    "dependencies_consistent": true,
+    "source_and_wheel_built": true,
+    "wheel_inputs_match_canonical_fixtures": true,
+    "runtime_expected_answers_excluded": true,
+    "archive_secret_exclusion_verified": true,
+    "installed_lock_pins_match": 62,
+    "isolated_wheel_AppTest_verified": true
+  },
+  "source_sha256": {
+    "src/claim_triage/ui.py": "fac4f82156bbb11e69f8a4b315c4cb5f0064a07b2f2375c4f252cd3d5698be53",
+    "src/claim_triage/ui_support.py": "3d972ea280c2c30c7db9af315d34e11962f516d344bd7ef68cfdba9d728625da",
+    "streamlit_app.py": "53f409ceeea1c5f56c55377e21a68cb947e6f026e969b5f3e55bece2fe684b3b",
+    ".streamlit/config.toml": "881eca0a67ba41221496ba2cc31fb2c101c6874da357e936f8c69fbc8e3686a2",
+    "pyproject.toml": "b00fa2e487498ea36bcbfc541a059b23d775cd00e3af40afc982930f67d2baa4",
+    "requirements.lock": "b3488072e43967dfbe6dc751c5c9df59a0281a2ab69145c17938d8888c7e139e"
+  },
+  "artifacts": [
+    {
+      "path": "reports/integration/ui_case3_final.result.json",
+      "sha256": "6be35ca0eaf428a2fa67984af9dbec2ace3d98c5ecb8d2b3242c3a395bb83be3"
+    },
+    {
+      "path": "reports/integration/ui_case3_final.input.json",
+      "sha256": "07150c12637d152e1ffe55575a5809f526194de0267e5e391d1e77c4d7dd943d"
+    },
+    {
+      "path": "reports/integration/ui_case3.result.json",
+      "sha256": "5e0b77912c5c5aa68414fefe7a4efb5526467470fec7b6228c6a5462a6913049"
+    },
+    {
+      "path": "reports/integration/streamlit_case3.jpg",
+      "sha256": "02a6085243aa46ab69e32d8239c72d55323d5004c519a69220d76b295f562cb7"
+    }
+  ],
+  "limitations": [
+    "Two actual UI runs of case 3, not an actual five-case UI benchmark. Other scenarios/failures are AppTest with simulated HTTP.",
+    "Local latency excludes inventory/export and depends on warm-model/device state; no performance guarantee.",
+    "Core interpretation/prose limitations from step 8 remain. Exact quotes do not prove entailment.",
+    "Document descriptions/metadata only; no OCR, image inspection, attachment verification, or production insurer integration.",
+    "Session-memory prototype with no authentication; keep server bound to loopback. Downloads contain claim data.",
+    "Detailed history uses JSON; no saved-output replay or automated claim decision/payment/customer contact.",
+    "Model/runtime identity is checked by preflight; UI result/input exports differ from the CLI full-run audit format.",
+    "Browser downloads were copied byte-for-byte. The screenshot shows the final layout using the retained final assessment.",
+    "No paid API calls. Repeated evaluation and clean-environment submission verification remain future milestones."
+  ]
+}

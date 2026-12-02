@@ -2,7 +2,7 @@
 
 Updated: 2 December 2026. Target package-ready date: 10 December; deadline: 11 December 2026.
 
-Status: steps 1-8 implementation/integration complete. Local Ollama `qwen3:8b` now uses targeted consistency checks, application-owned citations, bounded correction/retry, and explicit deterministic degraded results. All 308 offline tests pass. The latest five-case local smoke produced three completed and two degraded assessments, all with expected routes and exact policy finding sets. See `reports/integration/reliability_verification.json` and `docs/reliability.md`; model interpretation/prose limitations remain for repeated evaluation in step 10. Paid OpenAI calls remain deferred.
+Status: steps 1-9 implementation/integration complete. The local Streamlit interface and CLI share Ollama `qwen3:8b`, deterministic policy checks, bounded correction/retry, and explicit degraded handling. All 340 offline tests pass, including 32 UI tests. Two actual browser case-3 assessments completed with validated JSON exports. See `docs/streamlit.md` and `reports/integration/ui_verification.json`. The separate step-8 three-completed/two-degraded smoke and remaining model-quality limits remain recorded for step 10. Paid OpenAI calls remain deferred.
 
 ## Local provider implementation
 
@@ -24,12 +24,27 @@ Status: steps 1-8 implementation/integration complete. Local Ollama `qwen3:8b` n
 - [x] **6. LLM integration:** local Ollama adapter plus optional OpenAI adapter, structured interpretation/explanation, evidence/reference validation, confidence, and audit assembly. All five actual local smokes match routing/core fields; 235 offline tests pass. This verifies integration, not uniformly correct prose; documented semantic findings remain for steps 8/10.
 - [x] **7. End-to-end CLI:** local-only `triage --case`, exact readable headings or JSON stdout, result/audit exports, runtime inventory, safe exits, and configurable threshold. Verified with 31 new offline tests and a genuine case-2 CLI run.
 - [x] **8. Reliability:** targeted unsupported-prose checks, application-owned citations, shared bounded retry/correction, context guard, explicit Low-confidence degraded states, injection defenses, and audit records. Archived case-1 police prose is rejected; original failures remain unchanged. Latest local smoke: three completed/two degraded, with model-quality limits retained for step 10.
-- [ ] **9. Streamlit interface:** case selection, editable input, results, policy references, review boundary, and JSON export.
+- [x] **9. Streamlit interface:** input-only case selection, editable form/document table/history, safe validation/provenance, stale-result clearing, completed/degraded/error display, seven fields, policy/evidence references, human review boundary, and matching result/input JSON downloads. Verified offline and in the browser with actual local inference.
 - [ ] **10. Evaluation:** repeat the five scenarios, standard path, boundaries, overrides, and failures; fix material issues and improve citation relevance. Initial local smoke review exists, with correct routes but nonuniform explanation quality.
 - [ ] **11. Results report:** actual inputs/outputs, assessments, limitations, latency, usage, and available cost measurements.
 - [ ] **12. Submission documentation:** verified run instructions, model/configuration details, assumptions, limitations, and improvements.
 - [ ] **13. Solution design:** eight-page document, diagrams, real evaluation findings, PDF export, and visual inspection.
 - [ ] **14. Verify and package:** clean installation, requirement review, archive/secret inspection, and submission-ready files.
+
+## Step 9 details
+
+- [x] Add a local Streamlit entry point, input-only case selection, and editable claim/document/history fields.
+- [x] Validate inputs with safe field diagnostics, preserve unknowns/provenance, and clear stale results after edits.
+- [x] Call the shared Ollama service on explicit submission, with progress, safe hard errors, and visible degraded status.
+- [x] Display the seven assessment fields, confidence detail, theft remarks, policy/evidence references, and human decision boundary.
+- [x] Provide matching result/input JSON downloads and collapsed run details without exposing credentials or running inference on rerenders.
+- [x] Verify UI behavior offline, inspect the running browser UI and one actual local assessment, and update documentation/package evidence.
+
+Step 9 verification (2 December 2026): 340 tests pass (32 new UI tests) using real Streamlit AppTest reruns and shared service/provider code with synthetic local HTTP. Tests cover all five scenarios, unknown versus empty inventory, table additions/edits and stable observation IDs, retained/edited provenance, scoped history parsing/size bounds, invalid inputs, threshold overrides, stale-result clearing, session isolation, safe completed/degraded/hard-error behavior, local-only provider enforcement, exact download snapshots, and no generation during validation/reference/download reruns. Browser-discovered raw-string JSON rendering and development-reload provenance issues have regression coverage. Model/policy/core-service behavior is unchanged.
+
+Two genuine case-3 browser workflows completed using local `qwen3:8b`; the final result used two generation requests and took 7.764 seconds for the model pipeline with a warm model. It returned Likely covered, Manual review, the police report as the only gap, Medium/2 confidence, and the waived-photo remark. Actual result/input downloads were validated, compared to the loaded fixture, and retained with a screenshot. Browser inspection verified the corrected evidence viewer and readable panels that wrap on smaller windows. This is a UI smoke, not repeated model evaluation or officer signoff. See `reports/integration/ui_verification.json`; prior model-quality concerns remain open for step 10.
+
+The UI uses the verified Streamlit 1.67+ API and an explicit pandas dependency for typed empty document tables. The refreshed lock retains existing runtime versions and also pins build tools. Source/wheel and isolated-wheel checks include UI modules, canonical input-only case resources, the source launcher/local config, documentation/tests/evidence, and credential exclusions. Local `.env` and the selected model/provider remain unchanged.
 
 ## Step 7 details
 
