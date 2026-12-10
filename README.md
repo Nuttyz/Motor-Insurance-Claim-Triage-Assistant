@@ -62,6 +62,7 @@ requirements.lock              Pinned dependencies for the verified environment
 
 ### Reading paths
 
+- **Understand the core functions.** Follow the data from `claim` to accepted `facts`, Python policy `result`, and the final output. [Core code reading guide](docs/core_code_guide.md)
 - **Review the five cases without installing anything.** Each assessment links to its saved input and actual output. Start with case 4 to see how a correct route can still omit a material risk flag. [V8 case assessments](reports/evaluation/v8_core_review_2026-12-09.md)
 - **Trace one claim through the code.** Start with the theft input. Follow the service into the policy rules to see why the police report is required and damage photos are waived, then follow the explanation checks. [Input](data/cases/case_3.json) · [Service](src/claim_triage/service.py) · [Rules](src/claim_triage/rules.py) · [Explanation checks](src/claim_triage/reliability.py)
 - **Understand what was tested.** The offline tests exercise software behavior with synthetic responses. The model evaluation scores saved assessments on policy fields, extraction and completion. Compare a rule test with the scoring function and the recorded outcomes. [Rule tests](tests/test_rules.py) · [Evaluation scoring](evaluation/suite.py) · [Recorded results](#recorded-results)

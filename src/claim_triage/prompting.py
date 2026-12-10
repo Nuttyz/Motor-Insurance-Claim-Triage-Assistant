@@ -22,6 +22,21 @@ def load_prompt(
     threshold: int,
     provider: str = "openai",
 ) -> Prompt:
+    """Combine trusted policy context with a versioned stage instruction file.
+
+    The returned instructions are sent separately from untrusted ``CLAIM_DATA``.
+    Evaluation targets are never included. The active local interpretation and
+    explanation files are selected by ``stage`` and ``provider``.
+
+    Args:
+        stage: Narrative interpretation or checked-result explanation.
+        registry: Loaded source rules and agreed interpretations.
+        threshold: Effective repeated-claims threshold for this run.
+        provider: Provider name used to select the interpretation template.
+
+    Returns:
+        Prompt version, template hash, and complete trusted instructions.
+    """
     version = f"{stage}_v3"
     if stage == "explain":
         version = "explain_v8"
@@ -47,7 +62,16 @@ def load_prompt(
 
 
 def narrative_context(claim: ClaimInput) -> dict:
-    """Do not expose structured defaults for the interpreter to copy as narrative facts."""
+    """Select only narrative text for the interpretation model.
+
+    Structured defaults, dates, history, document status, and provenance stay
+    in ``claim`` for Python checks. Document-description indices are preserved
+    so extracted evidence can point back to the original input.
+
+    Returns:
+        Claim description and indexed document descriptions, or ``None`` for
+        an unknown document inventory.
+    """
     return {
         "claim_description": claim.claim_description,
         "documents_submitted": [

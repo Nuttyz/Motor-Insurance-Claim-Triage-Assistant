@@ -508,6 +508,27 @@ def evaluate_claim(
     registry: PolicyRegistry | None = None,
     effective_policy: EffectivePolicy | None = None,
 ) -> PolicyCheckResult:
+    """Calculate preliminary policy findings from structured input and facts.
+
+    This function makes no model call. It checks event coverage, exclusions,
+    filing dates, documents, history, and risk indicators, then applies the
+    effective policy's route precedence. Narrative facts supplement the claim's
+    structured fields; a disagreement can require clarification.
+
+    Args:
+        claim: Original ``ClaimInput``, including dates, documents, and history.
+        facts: Validated narrative observations, if available.
+        registry: Loaded policy registry; loaded here when omitted.
+        effective_policy: Run-specific policy, including any history-threshold
+            override; derived from the registry when omitted.
+
+    Returns:
+        A ``PolicyCheckResult`` with coverage, gaps, risks, remarks, and route.
+
+    Raises:
+        ValueError: The supplied facts or effective policy do not match the
+            original claim and policy registry.
+    """
     registry = registry or load_policy()
     effective = effective_policy or registry.effective()
     if effective != registry.effective(

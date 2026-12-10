@@ -73,6 +73,15 @@ def confidence_options(facts, result):
 
 
 def explanation_context(claim, result, facts=None):
+    """Give the writer a focused view of Python-checked findings.
+
+    Includes the claim description, coverage, route, gaps, risks, remarks, and
+    applicable uncertainty, filing, geography, or history details. It avoids
+    asking the model to recalculate policy from unrelated raw input.
+
+    Returns:
+        A payload with ``CLAIM_DATA`` and ``COMPUTED_POLICY_RESULT``.
+    """
     # The rule engine has already assessed inventory/history. Do not ask the writer to
     # reassess unrelated absent documents, raw date intervals, or out-of-window history.
     computed = result.model_dump(
@@ -131,6 +140,15 @@ def explanation_context(claim, result, facts=None):
 
 
 def reference_plan(claim, facts, result):
+    """Link explanation fields to original input pointers and policy rules.
+
+    The plan supports audit and wording checks after policy evaluation. It
+    does not extract facts or determine coverage; exact source links establish
+    provenance, not the truth of every sentence in a model explanation.
+
+    Returns:
+        References for the summary, reasoning, and confidence rationale.
+    """
     data = claim.model_dump(mode="json")
 
     def normalized(refs):
@@ -308,6 +326,16 @@ def _filing_and_history_issues(all_prose, reasoning_and_rationale, claim, codes)
 
 
 def check_writing(draft: WritingDraft, claim, facts, result, references):
+    """Reject known contradictions in the model's explanation draft.
+
+    Checks route, selected document/geography/filing/history assertions,
+    references, and confidence constraints against the computed result.
+    These targeted checks are not a general semantic truth test.
+
+    Raises:
+        ConsistencyError: One or more supported checks fail. Issue codes are
+            retained for a bounded correction attempt.
+    """
     all_prose = ". ".join(
         (draft.claim_summary, draft.reasoning, draft.confidence_rationale)
     ).casefold()

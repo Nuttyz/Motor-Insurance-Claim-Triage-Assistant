@@ -97,6 +97,23 @@ def _visible_evidence(view, refs):
 def _assemble(
     claim, settings, registry, policy, facts, result, writing, traces, started, failure=None
 ):
+    """Build the officer-facing output and audit record from checked components.
+
+    Args:
+        claim: Original structured claim input.
+        settings: Runtime configuration used for this assessment.
+        registry: Loaded source policy and interpretations.
+        policy: Effective policy, including the chosen history threshold.
+        facts: Accepted narrative facts, or ``None`` if interpretation failed.
+        result: Python-computed policy findings and routing.
+        writing: Validated model prose, or ``None`` for deterministic fallback.
+        traces: Records of attempted model calls and validation outcomes.
+        started: Monotonic start time used to measure pipeline latency.
+        failure: Failure code that marks the output as degraded, if any.
+
+    Returns:
+        An ``LLMRun`` containing the final assessment, sources, and call record.
+    """
     references = list(reference_plan(claim, facts, result))
     for target, findings in [
         ("missing_information", result.missing_information),
@@ -222,7 +239,25 @@ async def triage_claim(
     provider: StructuredProvider | None = None,
     allow_degraded: bool = True,
 ) -> LLMRun:
-    """Use one selected provider. Invalid setup/policy and interrupts remain hard errors."""
+    """Assess one claim with the selected provider and close owned connections.
+
+    Args:
+        claim: Validated claim supplied by the CLI, UI, or another caller.
+        settings: Provider, policy-threshold, and reliability configuration.
+        provider: Optional provider supplied by a caller or test. When omitted,
+            this function creates and closes the configured provider.
+        allow_degraded: Whether recoverable model failures may return an
+            explicitly marked fallback result.
+
+    Returns:
+        An ``LLMRun`` with the officer-facing assessment and audit details.
+
+    Raises:
+        LLMIntegrationError: A hard model error, or a recoverable error when
+            ``allow_degraded`` is false.
+
+    Invalid setup/policy and interrupts remain hard errors.
+    """
     owned = provider is None
     if provider is not None:
         active = provider
@@ -273,6 +308,21 @@ class _StageRunner:
     traces: list[CallTrace] = field(default_factory=list)
 
     async def run(self, name, response_model, payload, validator):
+        """Run one model phase with bounded retry, correction, and validation.
+
+        Args:
+            name: ``interpret`` or ``explain``; selects a versioned prompt.
+            response_model: Expected structured response contract.
+            payload: Data sent separately from trusted prompt instructions.
+            validator: Stage-specific function that accepts or rejects a draft.
+
+        Returns:
+            The value returned by ``validator`` for an accepted response.
+
+        Raises:
+            LLMIntegrationError: No response passed within the shared deadline
+                and attempt limits, or a hard provider error occurred.
+        """
         prompt = load_prompt(name, self.registry, self.threshold, self.settings.llm_provider)
         kind, feedback = "initial", ()
         retries, corrections = 0, 0
@@ -374,6 +424,18 @@ class _StageRunner:
 
 
 def _validate_interpretation(claim, view, draft):
+    """Turn a model draft into evidence-checked narrative facts.
+
+    Checks source pointers and exact quotes, and requires denial wording for
+    negative observations. Deferred narrative-judgment labels are removed.
+    Exact quotation does not prove that an interpretation is semantically true.
+
+    Returns:
+        Accepted ``ClaimFacts`` for the original claim.
+
+    Raises:
+        ConsistencyError: Evidence or an observation fails a supported check.
+    """
     for observation in draft.observations:
         if observation.value is False and not any(
             re.search(
@@ -406,6 +468,27 @@ def _validate_interpretation(claim, view, draft):
 
 
 async def _triage(claim, settings, provider, allow_degraded):
+    """Coordinate interpretation, policy checks, explanation, and fallback.
+
+    The first model call interprets a limited narrative view. Python validates
+    those facts and runs ``evaluate_claim`` against the full structured claim.
+    The second model call explains the checked result; Python validates its
+    wording and assembles the final assessment. The calls run sequentially.
+
+    Args:
+        claim: Original structured ``ClaimInput``.
+        settings: Runtime limits and effective-policy configuration.
+        provider: Selected structured-generation provider.
+        allow_degraded: Whether recoverable model errors may produce a visible
+            deterministic fallback.
+
+    Returns:
+        An ``LLMRun`` containing the completed or degraded assessment.
+
+    Raises:
+        LLMIntegrationError: A hard error, or a model error when fallback is
+            disabled. Other invalid setup or policy errors are not swallowed.
+    """
     started = monotonic()
     deadline = started + settings.total_timeout_seconds
     registry = load_policy()
