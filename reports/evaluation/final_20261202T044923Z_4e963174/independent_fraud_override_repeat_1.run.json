@@ -1,0 +1,475 @@
+{
+  "output": {
+    "claim_summary": "The customer reported severe front-end damage but provided only one unclear photo.",
+    "initial_coverage_assessment": "Likely covered",
+    "missing_information": [
+      "Provide clearer damage photos."
+    ],
+    "risk_flags": [
+      "Severe damage has weak submitted/required damage evidence."
+    ],
+    "recommended_routing": "Fraud review",
+    "reasoning": "Fraud review. The initial coverage assessment is likely covered under accidental collision (COV-01). However, severe damage has weak submitted/required damage evidence, which triggers a risk flag. The customer is requested to provide clearer damage photos. The recommendation for Fraud review is based on the severity of the damage and the lack of sufficient evidence.",
+    "confidence_level": "Medium",
+    "confidence_score": 2,
+    "confidence_rationale": "The assessment is based on the provided unclear photo and the severity of the damage, which indicates a need for further clarification and review. The lack of clear evidence supports a Medium confidence level in the assessment.",
+    "remarks": [],
+    "metadata": {
+      "contract_version": "1.0.0",
+      "claim_id": "SYN-EDGE-INDEPENDENT-FRAUD-OVERRIDE",
+      "run_id": "d7bf2aa5-4b42-455b-9d17-b0771bfc42af",
+      "generated_at": "2026-12-02T04:55:16.581354Z",
+      "policy": {
+        "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+        "source_policy_version": "assignment-2026-v1",
+        "interpretation_version": "1.0.0",
+        "operational": {
+          "police_report_satisfies_incident_report": true,
+          "theft_damage_photos_required": false,
+          "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+          "third_party_evidence_subject": "third_party_vehicle",
+          "shared_evidence_subject": "both_vehicles",
+          "late_submission_limit_days": 30,
+          "unknown_late_reason_route": "Manual review",
+          "repeated_claims_default_threshold": 3,
+          "history_window_months": 12,
+          "exclude_current_claim": true,
+          "history_anchor": "claim_submitted_date",
+          "route_precedence": [
+            "Rejection review",
+            "Fraud review",
+            "Manual review",
+            "Standard processing"
+          ],
+          "confidence_scores": {
+            "High": 3,
+            "Medium": 2,
+            "Low": 1
+          },
+          "human_final_decision_required": true
+        },
+        "repeated_claims_threshold": 5
+      },
+      "effective_policy_fingerprint": "67c8e1babb9841768837cbebf41890f36f5846e3b39a8882532346bb7ace39ad",
+      "processing_status": "completed",
+      "generation_mode": "live_llm",
+      "provider": "ollama",
+      "model_name": "qwen3:8b",
+      "prompt_version": "interpret_ollama_v5@fd775963d85e47f41c241a815d59115e2337a62c3d3a9db74223f8b3a8f72232/explain_v5@6e7bcb6dc7da0393fe36f91d9627deed0da14ecc24fded716df6c373e9ff5188",
+      "provider_requests": 2,
+      "latency_ms": 13234.574249989237,
+      "usage": {
+        "input_tokens": 4975,
+        "output_tokens": 302,
+        "total_tokens": 5277
+      },
+      "prior_claims_12m": 4,
+      "fallback_reason": null,
+      "replayed_from_run_id": null,
+      "human_review_required": true,
+      "references": [
+        {
+          "output_pointer": "/claim_summary",
+          "source_rule_ids": [
+            "COV-01"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/reasoning",
+          "source_rule_ids": [
+            "COV-01",
+            "ROUTE-03",
+            "DOC-04"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12",
+            "INT-10",
+            "INT-07"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/event_type",
+              "quote": "collision",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/third_party_involved",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/customer_claim_history",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-11-20",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted/3",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/confidence_rationale",
+          "source_rule_ids": [
+            "COV-01",
+            "ROUTE-03",
+            "DOC-04"
+          ],
+          "interpretation_ids": [
+            "INT-11"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/event_type",
+              "quote": "collision",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/third_party_involved",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/customer_claim_history",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-11-20",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted/3",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/0",
+          "source_rule_ids": [
+            "DOC-04"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted/3",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/risk_flags/0",
+          "source_rule_ids": [
+            "ROUTE-03"
+          ],
+          "interpretation_ids": [
+            "INT-07",
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/recommended_routing",
+          "source_rule_ids": [
+            "ROUTE-03"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12"
+          ],
+          "evidence": []
+        },
+        {
+          "output_pointer": "/initial_coverage_assessment",
+          "source_rule_ids": [
+            "COV-01"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "interpreted_facts": {
+    "claim_id": "SYN-EDGE-INDEPENDENT-FRAUD-OVERRIDE",
+    "interpretation_source": "llm",
+    "event_type": null,
+    "event_evidence": [],
+    "observations": [
+      {
+        "name": "severe_damage",
+        "value": true,
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ]
+  },
+  "policy_result": {
+    "claim_id": "SYN-EDGE-INDEPENDENT-FRAUD-OVERRIDE",
+    "policy": {
+      "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+      "source_policy_version": "assignment-2026-v1",
+      "interpretation_version": "1.0.0",
+      "operational": {
+        "police_report_satisfies_incident_report": true,
+        "theft_damage_photos_required": false,
+        "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+        "third_party_evidence_subject": "third_party_vehicle",
+        "shared_evidence_subject": "both_vehicles",
+        "late_submission_limit_days": 30,
+        "unknown_late_reason_route": "Manual review",
+        "repeated_claims_default_threshold": 3,
+        "history_window_months": 12,
+        "exclude_current_claim": true,
+        "history_anchor": "claim_submitted_date",
+        "route_precedence": [
+          "Rejection review",
+          "Fraud review",
+          "Manual review",
+          "Standard processing"
+        ],
+        "confidence_scores": {
+          "High": 3,
+          "Medium": 2,
+          "Low": 1
+        },
+        "human_final_decision_required": true
+      },
+      "repeated_claims_threshold": 5
+    },
+    "effective_policy_fingerprint": "67c8e1babb9841768837cbebf41890f36f5846e3b39a8882532346bb7ace39ad",
+    "narrative_interpretation": "llm",
+    "initial_coverage_assessment": "Likely covered",
+    "recommended_routing": "Fraud review",
+    "routing_rule_id": "ROUTE-03",
+    "coverage_rule_ids": [
+      "COV-01"
+    ],
+    "missing_information": [
+      {
+        "code": "clearer_damage_evidence",
+        "message": "Provide clearer damage photos.",
+        "state": "inadequate",
+        "source_rule_ids": [
+          "DOC-04"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted/3",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ],
+    "risk_flags": [
+      {
+        "code": "severe_damage_weak_evidence",
+        "message": "Severe damage has weak submitted/required damage evidence.",
+        "state": "flag",
+        "source_rule_ids": [
+          "ROUTE-03"
+        ],
+        "interpretation_ids": [
+          "INT-07",
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/documents_submitted",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ],
+    "matched_exclusion_ids": [],
+    "remarks": [],
+    "filing_delay_days": 2,
+    "prior_claims_12m": 4,
+    "prior_claims_lower_bound": 4,
+    "reasoning_components": [
+      "Initial coverage: Likely covered; event: collision.",
+      "Severe damage has weak submitted/required damage evidence.",
+      "Provide clearer damage photos.",
+      "Recommend Fraud review; final decisions remain with a claim officer."
+    ],
+    "human_review_required": true,
+    "ai_generated": false
+  },
+  "calls": [
+    {
+      "stage": "interpret",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 6759.706041993923,
+      "prompt_version": "interpret_ollama_v5",
+      "prompt_sha256": "fd775963d85e47f41c241a815d59115e2337a62c3d3a9db74223f8b3a8f72232",
+      "response_schema_sha256": "9f71c6bc3c24062a47fbb3863de3063fd42f2c106aad64729282e2d29730617c",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2488,
+        "output_tokens": 153,
+        "total_tokens": 2641
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    },
+    {
+      "stage": "explain",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 6473.668958002236,
+      "prompt_version": "explain_v5",
+      "prompt_sha256": "6e7bcb6dc7da0393fe36f91d9627deed0da14ecc24fded716df6c373e9ff5188",
+      "response_schema_sha256": "b0e81d7d1010bd08a0731f8ef42757638836b13f62f7c8b9fd104922b31f4997",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2487,
+        "output_tokens": 149,
+        "total_tokens": 2636
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    }
+  ],
+  "usage_complete": true,
+  "input_sha256": "4e65ab6544fb2ead9726bc40f84e0a2af30360480a929c4d1c9080b259773e71",
+  "request_timeout_seconds": 120.0,
+  "total_timeout_seconds": 300.0,
+  "max_retries": 1,
+  "max_output_tokens": 4096,
+  "provider_configuration": {
+    "base_url": "http://127.0.0.1:11434",
+    "context_length": 16384,
+    "think": false,
+    "temperature": 0,
+    "reasoning_route_prefix": "application"
+  },
+  "reliability_version": "3.0.0",
+  "max_corrections": 1,
+  "max_provider_requests": 4,
+  "reference_strategy": "application_checked_sources_v2"
+}

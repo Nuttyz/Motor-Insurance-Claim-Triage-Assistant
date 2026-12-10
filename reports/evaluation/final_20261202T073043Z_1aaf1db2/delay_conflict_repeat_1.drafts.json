@@ -1,0 +1,36 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under COV-01. However, there is a reported filing delay that conflicts with the supplied dates, raising concerns about potential late-filing exclusion. The reason for the delay is missing, and its validity is unknown. This requires clarification and further assessment to determine if the delay is valid or if it triggers an exclusion. The claim is flagged for potential late-filing exclusion due to unresolved timing or reason validity.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The coverage is possibly covered, but the late-submission reason is missing and its validity is unknown. This introduces material uncertainty, which justifies a Medium confidence level. The absence of a valid reason and the unresolved timing conflict reduce confidence in the assessment without establishing fraud or exclusion definitively. Further officer review is required to resolve these uncertainties and determine the final status of the claim."
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": null
+    }
+  ]
+}

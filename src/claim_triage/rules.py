@@ -4,7 +4,7 @@ from calendar import monthrange
 from datetime import date
 from typing import Literal
 
-from claim_triage.facts import ClaimFacts, validate_facts
+from claim_triage.facts import DEFERRED_NARRATIVE_OBSERVATIONS, ClaimFacts, validate_facts
 from claim_triage.policy import EffectivePolicy, PolicyRegistry, Route, load_policy
 from claim_triage.schemas import (
     ClaimInput,
@@ -85,6 +85,37 @@ class _Findings:
         )
         if fraud:
             self.fraud_codes.add(code)
+
+    def reconcile_observation(self, observations, name, structured=None):
+        """Return the effective value and record any conflict or need for clarification."""
+        observation = observations.get(name)
+        if observation is None:
+            return structured
+        if structured is not None and observation.value != structured:
+            refs = observation.evidence + (_ref("/" + name),)
+            self.risk(
+                "conflicting_" + name,
+                f"Structured and interpreted {name.replace('_', ' ')} conflict.",
+                ("ROUTE-02",),
+                refs,
+                state="conflict",
+                interpretations=("INT-07",),
+            )
+            self.need(
+                "clarify_" + name,
+                f"Clarify {name.replace('_', ' ')}.",
+                ("ROUTE-02",),
+                refs,
+            )
+            return None
+        if observation.value is None:
+            self.need(
+                "clarify_" + name,
+                f"Clarify {name.replace('_', ' ')}.",
+                ("ROUTE-02",),
+                observation.evidence,
+            )
+        return observation.value
 
 
 def _subtract_months(anchor: date, months: int) -> date:
@@ -362,6 +393,114 @@ def _filing(claim, checks, limit):
     return delay
 
 
+def _resolve_third_party(claim, event, observations, checks):
+    third_party = checks.reconcile_observation(
+        observations, "third_party_involved", claim.third_party_involved
+    )
+    if event == "third_party_property_damage":
+        if third_party is False:
+            checks.need(
+                "clarify_third_party_involved",
+                "Clarify conflicting third-party involvement.",
+                ("DOC-07", "ROUTE-02"),
+                (_ref("/third_party_involved"), _ref("/event_type")),
+            )
+        third_party = True
+    elif third_party is None:
+        checks.need(
+            "third_party_involvement",
+            "Confirm whether third-party damage requirements apply.",
+            ("DOC-07",),
+            (_ref("/third_party_involved"),),
+            interpretations=("INT-03",),
+        )
+    return third_party
+
+
+def _record_exclusions(claim, observations, checks):
+    geo = checks.reconcile_observation(
+        observations, "outside_permitted_geography", claim.outside_permitted_geography
+    )
+    if geo is None and "outside_permitted_geography" not in observations:
+        checks.need(
+            "geographic_scope",
+            "Confirm whether the incident was within permitted geography.",
+            ("EXC-04",),
+            (_ref("/outside_permitted_geography"),),
+            state="unknown",
+            interpretations=("INT-08",),
+        )
+        checks.potential_exclusion = True
+        checks.risk(
+            "potential_geographic_exclusion",
+            "Geographic coverage remains unconfirmed.",
+            ("EXC-04",),
+            (_ref("/outside_permitted_geography"),),
+            interpretations=("INT-08",),
+        )
+    for name, rule_id, code in [
+        ("intoxicated_driving", "EXC-01", "intoxicated_driving_exclusion"),
+        ("illegal_racing", "EXC-02", "illegal_racing_exclusion"),
+        ("intentional_damage", "EXC-03", "intentional_damage_exclusion"),
+        ("outside_permitted_geography", "EXC-04", "geographic_exclusion"),
+    ]:
+        value = (
+            geo
+            if name == "outside_permitted_geography"
+            else checks.reconcile_observation(observations, name)
+        )
+        obs = observations.get(name)
+        refs = obs.evidence if obs else (_ref("/outside_permitted_geography"),)
+        if value is True:
+            checks.exclusions.add(rule_id)
+            checks.risk(
+                code,
+                f"Reported {name.replace('_', ' ')} falls under a supplied exclusion.",
+                (rule_id,),
+                refs,
+                interpretations=("INT-08",) if rule_id == "EXC-04" else (),
+            )
+        elif obs is not None and value is None:
+            checks.potential_exclusion = True
+            checks.risk(
+                "potential_" + code,
+                "A reported exclusion indicator remains unresolved.",
+                (rule_id,),
+                refs,
+            )
+
+
+def _record_fraud_indicators(checks, observations, prior, lower_bound, threshold, weak_damage):
+    if (prior if prior is not None else lower_bound) >= threshold:
+        count = str(prior) if prior is not None else f"at least {lower_bound} observed"
+        checks.risk(
+            "repeated_claims",
+            f"History has {count} prior claims in twelve months; threshold is {threshold}.",
+            ("ROUTE-03",),
+            (_ref("/customer_claim_history"),),
+            fraud=True,
+            interpretations=("INT-05",),
+        )
+    if checks.reconcile_observation(observations, "severe_damage") is True and weak_damage:
+        checks.risk(
+            "severe_damage_weak_evidence",
+            "Severe damage has weak submitted/required damage evidence.",
+            ("ROUTE-03",),
+            observations["severe_damage"].evidence + (_ref("/documents_submitted"),),
+            fraud=True,
+            interpretations=("INT-07", "INT-10"),
+        )
+    if checks.reconcile_observation(observations, "suspicious_pattern") is True:
+        checks.risk(
+            "suspicious_pattern",
+            "Grounded observation: suspicious pattern.",
+            ("ROUTE-03",),
+            observations["suspicious_pattern"].evidence,
+            fraud=True,
+            interpretations=("INT-07",),
+        )
+
+
 def evaluate_claim(
     claim: ClaimInput,
     *,
@@ -378,7 +517,11 @@ def evaluate_claim(
     if facts is not None:
         validate_facts(claim, facts)
     checks = _Findings()
-    observations = {o.name: o for o in facts.observations} if facts else {}
+    observations = (
+        {o.name: o for o in facts.observations if o.name not in DEFERRED_NARRATIVE_OBSERVATIONS}
+        if facts
+        else {}
+    )
     if facts is None:
         checks.need(
             "narrative_interpretation",
@@ -417,123 +560,22 @@ def evaluate_claim(
             interpretations=("INT-09",),
         )
 
-    def flag_value(name, structured=None):
-        observation = observations.get(name)
-        if observation is None:
-            return structured
-        if structured is not None and observation.value != structured:
-            refs = observation.evidence + (_ref("/" + name),)
-            checks.risk(
-                "conflicting_" + name,
-                f"Structured and interpreted {name.replace('_', ' ')} conflict.",
-                ("ROUTE-02",),
-                refs,
-                state="conflict",
-                interpretations=("INT-07",),
-            )
-            checks.need(
-                "clarify_" + name,
-                f"Clarify {name.replace('_', ' ')}.",
-                ("ROUTE-02",),
-                refs,
-            )
-            return None
-        if observation.value is None:
-            checks.need(
-                "clarify_" + name,
-                f"Clarify {name.replace('_', ' ')}.",
-                ("ROUTE-02",),
-                observation.evidence,
-            )
-        return observation.value
-
-    third_party = flag_value("third_party_involved", claim.third_party_involved)
-    if event == "third_party_property_damage":
-        if third_party is False:
-            checks.need(
-                "clarify_third_party_involved",
-                "Clarify conflicting third-party involvement.",
-                ("DOC-07", "ROUTE-02"),
-                (_ref("/third_party_involved"), _ref("/event_type")),
-            )
-        third_party = True
-    elif third_party is None:
-        checks.need(
-            "third_party_involvement",
-            "Confirm whether third-party damage requirements apply.",
-            ("DOC-07",),
-            (_ref("/third_party_involved"),),
-            interpretations=("INT-03",),
-        )
-    geo = flag_value("outside_permitted_geography", claim.outside_permitted_geography)
-    for name, rule_id, code in [
-        ("intoxicated_driving", "EXC-01", "intoxicated_driving_exclusion"),
-        ("illegal_racing", "EXC-02", "illegal_racing_exclusion"),
-        ("intentional_damage", "EXC-03", "intentional_damage_exclusion"),
-        ("outside_permitted_geography", "EXC-04", "geographic_exclusion"),
-    ]:
-        value = geo if name == "outside_permitted_geography" else flag_value(name)
-        obs = observations.get(name)
-        refs = obs.evidence if obs else (_ref("/outside_permitted_geography"),)
-        if value is True:
-            checks.exclusions.add(rule_id)
-            checks.risk(
-                code,
-                f"Reported {name.replace('_', ' ')} falls under a supplied exclusion.",
-                (rule_id,),
-                refs,
-                interpretations=("INT-08",) if rule_id == "EXC-04" else (),
-            )
-        elif obs is not None and value is None:
-            checks.potential_exclusion = True
-            checks.risk(
-                "potential_" + code,
-                "A reported exclusion indicator remains unresolved.",
-                (rule_id,),
-                refs,
-            )
+    third_party = _resolve_third_party(claim, event, observations, checks)
+    _record_exclusions(claim, observations, checks)
     delay = _filing(claim, checks, effective.operational.late_submission_limit_days)
     weak_damage = _documents(claim, event, third_party, effective.operational, checks)
     prior, lower_bound = _history(claim, checks, effective.operational.history_window_months)
-    if (prior if prior is not None else lower_bound) >= effective.repeated_claims_threshold:
-        count = str(prior) if prior is not None else f"at least {lower_bound} observed"
-        checks.risk(
-            "repeated_claims",
-            f"History has {count} prior claims in twelve months; "
-            f"threshold is {effective.repeated_claims_threshold}.",
-            ("ROUTE-03",),
-            (_ref("/customer_claim_history"),),
-            fraud=True,
-            interpretations=("INT-05",),
-        )
-    if flag_value("severe_damage") is True and weak_damage:
-        checks.risk(
-            "severe_damage_weak_evidence",
-            "Severe damage has weak submitted/required damage evidence.",
-            ("ROUTE-03",),
-            observations["severe_damage"].evidence + (_ref("/documents_submitted"),),
-            fraud=True,
-            interpretations=("INT-07", "INT-10"),
-        )
-    for name in ["suspicious_pattern", "material_story_inconsistency", "conflicting_information"]:
-        if flag_value(name) is True:
-            checks.risk(
-                name,
-                f"Grounded observation: {name.replace('_', ' ')}.",
-                ("ROUTE-03" if name != "conflicting_information" else "ROUTE-02",),
-                observations[name].evidence,
-                fraud=name != "conflicting_information",
-                interpretations=("INT-07",),
-            )
-    coverage = (
-        "Not covered"
-        if checks.exclusions
-        else "Cannot determine"
-        if event not in covered
-        else "Possibly covered"
-        if checks.potential_exclusion
-        else "Likely covered"
+    _record_fraud_indicators(
+        checks, observations, prior, lower_bound, effective.repeated_claims_threshold, weak_damage
     )
+    if checks.exclusions:
+        coverage = "Not covered"
+    elif event not in covered:
+        coverage = "Cannot determine"
+    elif checks.potential_exclusion:
+        coverage = "Possibly covered"
+    else:
+        coverage = "Likely covered"
     candidates = {
         "Rejection review": bool(checks.exclusions),
         "Fraud review": bool(checks.fraud_codes),

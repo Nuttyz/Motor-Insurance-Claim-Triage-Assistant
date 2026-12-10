@@ -1,0 +1,45 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "third_party_involved",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer's parked vehicle was hit by another car at a shopping mall.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under COV-01. However, third-party contact information and evidence of third-party vehicle damage are missing, necessitating further review. The recommended routing is Manual review due to incomplete documentation.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The coverage is clear, but the missing third-party information introduces uncertainty, warranting a Medium confidence level."
+      }
+    }
+  ]
+}

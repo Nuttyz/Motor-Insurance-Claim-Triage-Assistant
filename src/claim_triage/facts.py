@@ -25,6 +25,12 @@ FactName = Literal[
     "conflicting_information",
 ]
 
+# Retain legacy contract names for saved audits, but do not automate these judgments
+# until insurer-approved criteria and independently reviewed examples exist.
+DEFERRED_NARRATIVE_OBSERVATIONS = frozenset(
+    {"material_story_inconsistency", "conflicting_information"}
+)
+
 
 class FactObservation(Contract):
     name: FactName

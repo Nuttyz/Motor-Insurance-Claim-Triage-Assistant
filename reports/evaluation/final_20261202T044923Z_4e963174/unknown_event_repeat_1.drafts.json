@@ -1,0 +1,25 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": null,
+        "event_evidence": [],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The vehicle was damaged, but the cause remains undetermined.",
+        "reasoning": "Manual review. The initial coverage assessment is 'Cannot determine' due to an unknown event type. The event's nature must be clarified to assess policy applicability. A manual review is recommended to resolve uncertainties, with final decisions reserved for the claim officer.",
+        "confidence_level": "Low",
+        "confidence_score": 1,
+        "confidence_rationale": "The event type is unknown, and no evidence has been provided to establish the cause of the damage, leading to low confidence in the assessment."
+      }
+    }
+  ]
+}

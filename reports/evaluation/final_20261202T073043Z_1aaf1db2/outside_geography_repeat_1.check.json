@@ -1,0 +1,45 @@
+{
+  "case_id": "outside_geography",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "07447954c204ec2085f515414446048169bc6db132617bf5277e06a664ea63b9",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": "collision",
+    "observed_event": "collision",
+    "expected_observations": {},
+    "observed_observations": {},
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Rejection review",
+  "confidence": "Medium",
+  "run_id": "71103f41-6a57-49ed-929a-a099b7f99d50",
+  "latency_ms": 22287.593290995574,
+  "generation_requests": 3,
+  "usage": {
+    "input_tokens": 8101,
+    "output_tokens": 553,
+    "total_tokens": 8654
+  },
+  "corrections": 1,
+  "issues": [
+    [
+      "unsupported_geography_policy_gap"
+    ]
+  ],
+  "run_file": "outside_geography_repeat_1.run.json",
+  "input_file": "outside_geography_repeat_1.input.json",
+  "drafts_file": "outside_geography_repeat_1.drafts.json"
+}

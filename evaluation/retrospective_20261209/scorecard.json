@@ -1,0 +1,76 @@
+{
+  "batch": "reports/evaluation/final_20261202T073043Z_1aaf1db2/report.json",
+  "review_date": "2026-12-09",
+  "cases": {
+    "case_1": {
+      "title": "Third-party collision",
+      "scores": {
+        "Grounding": 2,
+        "Policy": 2,
+        "Completeness": 1,
+        "Consistency": 2,
+        "Confidence": 1,
+        "Clarity": 2
+      },
+      "assessment": "completed",
+      "finding": "None. Structured involvement preserved both required document requests.",
+      "deductions": "The extractor omitted third-party involvement. The explanation requested both missing items but could clarify why customer-vehicle photos do not satisfy the third-party evidence requirement. Recorded Medium gives too much weight to explicit gaps that make the referral clear."
+    },
+    "case_2": {
+      "title": "Illegal racing",
+      "scores": {
+        "Grounding": 2,
+        "Policy": 2,
+        "Completeness": 1,
+        "Consistency": 2,
+        "Confidence": 1,
+        "Clarity": 2
+      },
+      "assessment": "fallback",
+      "finding": "**Workflow failure.** Both explanation attempts failed validation in each run. The fallback retained the exclusion and referral.",
+      "deductions": "The fallback summary mentions only collision. Its reasoning identifies racing but omits why the police report satisfies the incident-report requirement. Low/1 communicates a processing failure while the evidence strongly supports Rejection review."
+    },
+    "case_3": {
+      "title": "Theft",
+      "scores": {
+        "Grounding": 2,
+        "Policy": 2,
+        "Completeness": 2,
+        "Consistency": 2,
+        "Confidence": 1,
+        "Clarity": 2
+      },
+      "assessment": "completed",
+      "finding": "None. The officer received the correct police-report request.",
+      "deductions": "Recorded Medium cites the missing police report. The theft, applicable requirement and missing item are explicit, supporting High confidence in the referral."
+    },
+    "case_4": {
+      "title": "Severe damage",
+      "scores": {
+        "Grounding": 0,
+        "Policy": 2,
+        "Completeness": 2,
+        "Consistency": 1,
+        "Confidence": 2,
+        "Clarity": 1
+      },
+      "assessment": "completed",
+      "finding": "**Grounding failure.** The extractor inferred collision from damage alone. The structured event field independently supported coverage.",
+      "deductions": "The inferred narrative cause lacks support. The explanation refers to empty remarks and lists the request for clearer photos alongside the actual referral triggers. Medium correctly reflects the limited damage evidence."
+    },
+    "case_5": {
+      "title": "Late flood claim",
+      "scores": {
+        "Grounding": 2,
+        "Policy": 2,
+        "Completeness": 2,
+        "Consistency": 1,
+        "Confidence": 1,
+        "Clarity": 2
+      },
+      "assessment": "completed",
+      "finding": "None. The output preserved the conditional exclusion and requested the reason.",
+      "deductions": "“The flood damage is covered” overstates the provisional coverage field. Recorded Low overstates the uncertainty. The event, 45-day delay and next step are established, while reason validity remains unresolved."
+    }
+  }
+}

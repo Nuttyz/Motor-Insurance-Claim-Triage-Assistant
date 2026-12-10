@@ -1,0 +1,37 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": null,
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The incident report states a collision. The witness describes fire instead. The event cause is disputed.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": null,
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The incident report states a collision. The witness describes fire instead. The event cause is disputed.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    }
+  ]
+}

@@ -10,9 +10,52 @@ from claim_triage.config import Settings
 from claim_triage.llm_contracts import (
     InterpretationDraft,
     LocalInterpretationDraft,
+    LocalWritingDraft,
+    WritingDraft,
 )
 from claim_triage.provider import ConfigurationError, ProviderError, ProviderReply, strict_schema
 from claim_triage.schemas import TokenUsage
+
+
+def _evidence_choices(claim_data):
+    descriptions = [("/claim_description", claim_data.get("claim_description"))]
+    for index, document in enumerate(claim_data.get("documents_submitted") or ()):
+        descriptions.append(
+            (f"/documents_submitted/{index}/description", document.get("description"))
+        )
+
+    return [
+        {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "source_pointer": {"type": "string", "const": pointer},
+                "quote": {"const": description},
+            },
+            "required": ["source_pointer", "quote"],
+        }
+        for pointer, description in descriptions
+        if isinstance(description, str) and description.strip()
+    ]
+
+
+def _wire_schema(response_model, payload):
+    wire_model = response_model
+    if response_model is InterpretationDraft:
+        wire_model = LocalInterpretationDraft
+    elif response_model is WritingDraft:
+        wire_model = LocalWritingDraft
+
+    schema = strict_schema(wire_model)
+    if wire_model is LocalInterpretationDraft:
+        choices = _evidence_choices(payload.get("CLAIM_DATA", {}))
+        if choices:
+            schema["$defs"]["LocalEvidence"] = {"anyOf": choices}
+    elif wire_model is LocalWritingDraft:
+        allowed = payload.get("COMPUTED_POLICY_RESULT", {}).get("confidence_options")
+        if allowed and set(allowed) <= {"High", "Medium", "Low"}:
+            schema["properties"]["confidence_level"]["enum"] = list(allowed)
+    return wire_model, schema
 
 
 class OllamaProvider:
@@ -33,40 +76,7 @@ class OllamaProvider:
             await self._client.aclose()
 
     async def generate(self, *, response_model, instructions, payload, timeout_seconds):
-        wire_model = (
-            LocalInterpretationDraft if response_model is InterpretationDraft else response_model
-        )
-        schema = strict_schema(wire_model)
-        evidence_choices = []
-
-        def collect(value, pointer=""):
-            if isinstance(value, dict):
-                for key, child in value.items():
-                    collect(child, pointer + "/" + key.replace("~", "~0").replace("/", "~1"))
-            elif isinstance(value, list):
-                for index, child in enumerate(value):
-                    collect(child, pointer + "/" + str(index))
-            elif value is not None and (not isinstance(value, str) or value.strip()):
-                evidence_choices.append(
-                    {
-                        "type": "object",
-                        "additionalProperties": False,
-                        "properties": {
-                            "source_pointer": {"type": "string", "const": pointer},
-                            "quote": {"const": value if isinstance(value, str) else None},
-                        },
-                        "required": ["source_pointer", "quote"],
-                    }
-                )
-
-        view = payload.get("CLAIM_DATA", {})
-        if isinstance(view.get("claim_description"), str):
-            collect(view["claim_description"], "/claim_description")
-        for index, document in enumerate(view.get("documents_submitted") or ()):
-            if isinstance(document.get("description"), str):
-                collect(document["description"], f"/documents_submitted/{index}/description")
-        if evidence_choices and wire_model is LocalInterpretationDraft:
-            schema["$defs"]["LocalEvidence"] = {"anyOf": evidence_choices}
+        wire_model, schema = _wire_schema(response_model, payload)
         # UTF-8 byte count is a conservative token upper bound for the selected Qwen
         # byte-BPE input, plus a chat-template reserve. Never silently truncate input.
         if (
@@ -127,6 +137,8 @@ class OllamaProvider:
             value = wire_model.model_validate_json(message["content"])
             if isinstance(value, LocalInterpretationDraft):
                 value = value.common_draft()
+            elif isinstance(value, LocalWritingDraft):
+                value = value.common_draft(payload["COMPUTED_POLICY_RESULT"]["recommended_routing"])
             counts = [data.get("prompt_eval_count"), data.get("eval_count")]
             usage = None
             if all(type(count) is int and count >= 0 for count in counts):

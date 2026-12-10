@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Rejection review. The event is classified as a collision, which is covered under the policy. However, the claim is flagged for late submission as the filing exceeds 30 days, and the validity of the reason provided is assessed as invalid. This triggers the exclusion for late submission, leading to a recommendation for Rejection review.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The late submission exclusion is explicitly established, but the reason provided is deemed invalid. This creates material uncertainty regarding the validity of the exclusion, which requires officer review. The absence of a valid reason does not automatically confirm invalidity, necessitating further assessment by a claim officer."
+      }
+    }
+  ]
+}

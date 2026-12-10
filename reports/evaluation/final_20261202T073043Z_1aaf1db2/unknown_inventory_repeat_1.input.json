@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "SYN-EDGE-UNKNOWN-INVENTORY",
+  "customer_id": "SYN-CUSTOMER-STANDARD",
+  "vehicle": "Synthetic compact passenger sedan",
+  "incident_date": "2026-11-20",
+  "claim_submitted_date": "2026-11-22",
+  "claim_description": "A tree fell onto the parked vehicle, causing a collision.",
+  "documents_submitted": null,
+  "customer_claim_history": {
+    "prior_claim_count": 0,
+    "observation_window_months": 12,
+    "as_of_date": "2026-11-22",
+    "claim_records": [],
+    "records_completeness": "complete",
+    "notes": "Synthetic complete prior-claim history."
+  },
+  "event_type": "collision",
+  "reported_submission_delay_days": null,
+  "late_submission_reason": null,
+  "late_reason_validity": "unknown",
+  "late_reason_assessment_source": null,
+  "third_party_involved": false,
+  "outside_permitted_geography": false,
+  "provenance": []
+}

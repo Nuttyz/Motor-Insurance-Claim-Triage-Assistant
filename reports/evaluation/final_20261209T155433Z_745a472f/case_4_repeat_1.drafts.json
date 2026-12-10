@@ -1,0 +1,25 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": null,
+        "event_evidence": [],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported severe front-end damage but provided only one unclear photo.",
+        "reasoning": "Fraud review. The initial coverage assessment is likely covered under accidental collision (COV-01). However, the claim involves a history of 4 prior claims within the 12-month window, which exceeds the threshold of 3, triggering a repeated claims risk flag. The damage photos provided are inadequate, requiring clearer evidence. These factors lead to a recommendation for Fraud review.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The claim is likely covered, but the inadequate damage photos and repeated claims history introduce material uncertainty, warranting a Medium confidence level in the assessment. The final decision remains with the claim officer."
+      }
+    }
+  ]
+}

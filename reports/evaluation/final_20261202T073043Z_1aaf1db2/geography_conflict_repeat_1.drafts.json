@@ -1,0 +1,45 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The collision occurred outside the permitted coverage region.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "outside_permitted_geography",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The collision occurred outside the permitted coverage region.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The collision occurred outside the permitted coverage region.",
+        "reasoning": "Manual review. The initial coverage assessment is possibly covered under collision. However, there is a conflict between the structured and narrative assessments regarding whether the event occurred outside the permitted geography. This unresolved exclusion indicator requires clarification. The recommended routing is Manual review for further assessment by the claim officer.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The structured assessment indicates the event did not occur outside the permitted geography, while the narrative assessment suggests it did. This conflict prevents a definitive coverage determination, leading to a Medium confidence level in the assessment. The officer must resolve the discrepancy to determine coverage status accurately."
+      }
+    }
+  ]
+}

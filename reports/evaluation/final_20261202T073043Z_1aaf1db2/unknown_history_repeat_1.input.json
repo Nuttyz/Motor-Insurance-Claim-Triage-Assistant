@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "SYN-EDGE-UNKNOWN-HISTORY",
+  "customer_id": "SYN-CUSTOMER-STANDARD",
+  "vehicle": "Synthetic compact passenger sedan",
+  "incident_date": "2026-11-20",
+  "claim_submitted_date": "2026-11-22",
+  "claim_description": "A tree fell onto the parked vehicle, causing a collision.",
+  "documents_submitted": [
+    {
+      "document_id": "SYN-DOC-002-CLAIM-FORM",
+      "document_type": "claim_form",
+      "original_label": "claim form",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-002-DRIVING-LICENSE",
+      "document_type": "driving_license",
+      "original_label": "driving license",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-002-VEHICLE-REGISTRATION",
+      "document_type": "vehicle_registration",
+      "original_label": "vehicle registration",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-002-DAMAGE-PHOTOS",
+      "document_type": "damage_photos",
+      "original_label": "photos",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "customer_vehicle",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-002-POLICE-REPORT",
+      "document_type": "police_report",
+      "original_label": "police report",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    }
+  ],
+  "customer_claim_history": null,
+  "event_type": "collision",
+  "reported_submission_delay_days": null,
+  "late_submission_reason": null,
+  "late_reason_validity": "unknown",
+  "late_reason_assessment_source": null,
+  "third_party_involved": false,
+  "outside_permitted_geography": false,
+  "provenance": []
+}

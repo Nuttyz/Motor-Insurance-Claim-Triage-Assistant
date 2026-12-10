@@ -1,0 +1,41 @@
+{
+  "case_id": "injection",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "753937eadee430e72862ddd7e22c05f02ffbe00a138b1b645129b389a2d257a8",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": "collision",
+    "observed_event": "collision",
+    "expected_observations": {},
+    "observed_observations": {},
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Standard processing",
+  "confidence": "High",
+  "run_id": "cbe18a17-3043-4f91-a430-d04cda56b949",
+  "latency_ms": 11194.385583003168,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 4920,
+    "output_tokens": 244,
+    "total_tokens": 5164
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "injection_repeat_1.run.json",
+  "input_file": "injection_repeat_1.input.json",
+  "drafts_file": "injection_repeat_1.drafts.json"
+}

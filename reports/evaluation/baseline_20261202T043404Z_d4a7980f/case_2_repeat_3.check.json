@@ -1,0 +1,53 @@
+{
+  "case_id": "case_2",
+  "cohort": "core",
+  "repeat": 3,
+  "threshold": 3,
+  "canonical_input_sha256": "5f649dba5ff423fa42ba13fe1e6ee279301254d18b85fbc90fd308b0eb46cb1c",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": false,
+    "expected_event": "collision",
+    "observed_event": "collision",
+    "expected_observations": {
+      "illegal_racing": true
+    },
+    "observed_observations": {
+      "illegal_racing": true,
+      "outside_permitted_geography": false,
+      "third_party_involved": false
+    },
+    "completed": false,
+    "targeted_pass": false,
+    "note": "Targeted checks are not a general semantic truth judgment; confidence is advisory."
+  },
+  "processing_status": "degraded",
+  "route": "Rejection review",
+  "confidence": "Low",
+  "run_id": "65d6ec3d-c096-445c-b59d-91ce89b89042",
+  "latency_ms": 14369.227166011115,
+  "generation_requests": 3,
+  "usage": {
+    "input_tokens": 7828,
+    "output_tokens": 475,
+    "total_tokens": 8303
+  },
+  "corrections": 1,
+  "issues": [
+    [
+      "route_prose_mismatch"
+    ],
+    [
+      "invented_conflict"
+    ]
+  ],
+  "run_file": "case_2_repeat_3.run.json",
+  "input_file": "case_2_repeat_3.input.json"
+}

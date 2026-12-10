@@ -1,0 +1,44 @@
+{
+  "case_id": "case_4",
+  "cohort": "core",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "bd5ccff0996ea36ba59de15e7bc4c28ef48953d26637fe780416008581ab5a02",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": null,
+    "observed_event": null,
+    "expected_observations": {
+      "severe_damage": true
+    },
+    "observed_observations": {
+      "severe_damage": true
+    },
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Fraud review",
+  "confidence": "Low",
+  "run_id": "7139c8a2-364c-40b4-9b28-dfd6e845a800",
+  "latency_ms": 9203.932750009699,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 4829,
+    "output_tokens": 306,
+    "total_tokens": 5135
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "case_4_repeat_1.run.json",
+  "input_file": "case_4_repeat_1.input.json"
+}

@@ -1,0 +1,12 @@
+{
+  "installed_wheel_imported": true,
+  "isolated_python": true,
+  "package_from_wheel_target": true,
+  "source_rules": 21,
+  "interpretations": 12,
+  "canonical_input_resources": 5,
+  "current_local_v7_prompts_loaded": true,
+  "zero_request_fallback_validated": true,
+  "generation_requests": 0,
+  "dependencies_from_fresh_venv": true
+}

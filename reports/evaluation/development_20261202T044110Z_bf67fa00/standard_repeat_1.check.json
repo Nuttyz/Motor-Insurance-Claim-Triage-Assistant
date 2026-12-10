@@ -1,0 +1,51 @@
+{
+  "case_id": "standard",
+  "cohort": "core",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "9602295368e95ecdd1e530a121dfe8ce0c30b1b98a9efecfc93828f954473754",
+  "score": {
+    "core_checks": {
+      "route": false,
+      "coverage": true,
+      "missing": true,
+      "risk": false,
+      "remarks": true
+    },
+    "core_pass": false,
+    "extraction_exact_match": false,
+    "expected_event": "collision",
+    "observed_event": null,
+    "expected_observations": {},
+    "observed_observations": {
+      "severe_damage": true
+    },
+    "completed": false,
+    "targeted_pass": false,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "degraded",
+  "route": "Manual review",
+  "confidence": "Low",
+  "run_id": "72159655-fb00-4880-b043-ac95d536aecf",
+  "latency_ms": 11704.888332998962,
+  "generation_requests": 3,
+  "usage": {
+    "input_tokens": 7058,
+    "output_tokens": 405,
+    "total_tokens": 7463
+  },
+  "corrections": 1,
+  "issues": [
+    [
+      "unrelated_police_report",
+      "unrelated_document_requirement"
+    ],
+    [
+      "unrelated_police_report",
+      "unrelated_document_requirement"
+    ]
+  ],
+  "run_file": "standard_repeat_1.run.json",
+  "input_file": "standard_repeat_1.input.json"
+}

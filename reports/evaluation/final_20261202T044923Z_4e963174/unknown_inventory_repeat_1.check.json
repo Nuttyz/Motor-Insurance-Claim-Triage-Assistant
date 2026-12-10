@@ -1,0 +1,41 @@
+{
+  "case_id": "unknown_inventory",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "aaa2b966ff721b5be304112f0117f48cb70f13df4866735a4c84378aeec0dc49",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": "collision",
+    "observed_event": "collision",
+    "expected_observations": {},
+    "observed_observations": {},
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Manual review",
+  "confidence": "Medium",
+  "run_id": "cbb53fab-efe7-4218-bf31-5f439a9011ee",
+  "latency_ms": 11660.224291990744,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 5016,
+    "output_tokens": 250,
+    "total_tokens": 5266
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "unknown_inventory_repeat_1.run.json",
+  "input_file": "unknown_inventory_repeat_1.input.json",
+  "drafts_file": "unknown_inventory_repeat_1.drafts.json"
+}

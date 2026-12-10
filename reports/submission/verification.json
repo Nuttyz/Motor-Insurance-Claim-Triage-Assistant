@@ -1,0 +1,293 @@
+{
+  "step": 14,
+  "date": "2026-12-02",
+  "status": "preparation_complete",
+  "clean_install": {
+    "python": "3.13.9",
+    "platform": "Darwin",
+    "machine": "arm64",
+    "fresh_venv": true,
+    "shared_site_packages": false,
+    "user_site_enabled": false,
+    "installed_project_is_extracted_source": true,
+    "working_project_venv_on_sys_path": false,
+    "downloaded_pinned_dependencies": true,
+    "locked_dependencies_matching": 62,
+    "key_free_example_config": true,
+    "requirements_lock_sha256": "b3488072e43967dfbe6dc751c5c9df59a0281a2ab69145c17938d8888c7e139e",
+    "source_snapshot_sha256": "a1687bd018e2569b3032dbd6f7406a20f2643115de48ec20620e6ee90c5c6bd0"
+  },
+  "offline_commands": [
+    {
+      "command": "python -m claim_triage check-setup --require-api-config",
+      "exit_code": 0,
+      "stdout_sha256": "51968b038ae13948d2beb13cc3d4684a9465e991e7a53bc19bfb6975fa6315da"
+    },
+    {
+      "command": "python -m claim_triage check-policy",
+      "exit_code": 0,
+      "stdout_sha256": "4f13551866381b5665c7ef2ea98d27b30246e9329670af996314a9418299317b"
+    },
+    {
+      "command": "python -m claim_triage check-scenarios",
+      "exit_code": 0,
+      "stdout_sha256": "086906c1f12daf43418c8b9042cd9caf2205208a25e66f1c1ff3a4d705ad9266"
+    },
+    {
+      "command": "python -m claim_triage validate-claim data/cases/case_1.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": "python -m claim_triage validate-claim data/cases/case_2.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": "python -m claim_triage validate-claim data/cases/case_3.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": "python -m claim_triage validate-claim data/cases/case_4.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": "python -m claim_triage validate-claim data/cases/case_5.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": "python -m claim_triage show-schema input",
+      "exit_code": 0,
+      "stdout_sha256": "026e021de1f05ea6f76e4696708a00340e50fd7c3a5caf2431b97e65bc564fd0"
+    },
+    {
+      "command": "python -m claim_triage show-schema assessment",
+      "exit_code": 0,
+      "stdout_sha256": "5f51226be404f3d264f33f6c3581c7516981a452668da8345659d15f3c846282"
+    },
+    {
+      "command": "python -m claim_triage show-schema output",
+      "exit_code": 0,
+      "stdout_sha256": "a0b6ebd1c77db75f8e1741543f6ca69a909f681543add92feb18118f288a8731"
+    },
+    {
+      "command": "python evaluation/run_evaluation.py --suite all",
+      "exit_code": 0,
+      "stdout_sha256": "6dbc0702a3b9e028f0e25a4b2b779b5bc662d00afa795b4990241932372c071c"
+    },
+    {
+      "command": "python evaluation/build_results_report.py --check",
+      "exit_code": 0,
+      "stdout_sha256": "4ec5f4b8c47957a31a210ad97434edec721385b3791b98b230108182533c696e"
+    },
+    {
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "stdout_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "command": "python -m streamlit version",
+      "exit_code": 0,
+      "stdout_sha256": "4bb98d9620a657db4a09af343570590b13723558cdfb0ff6f4ef694e1c0c3d52"
+    },
+    {
+      "command": "python -m claim_triage triage --help",
+      "exit_code": 0,
+      "stdout_sha256": "ece320370012835a9dd28041afdf1836655e0637743ce7bae2edaa19dbbe2835"
+    }
+  ],
+  "offline_command_count": 16,
+  "frozen_model_batch_changed": false,
+  "paid_provider_requests": 0,
+  "private_environment_modified": false,
+  "existing_runtime_services_modified": false,
+  "fresh_local_cli": {
+    "case": "case_3",
+    "exit_code": 0,
+    "processing_status": "completed",
+    "provider": "ollama",
+    "runtime_from_clean_virtual_environment": true,
+    "key_free_example_used": true,
+    "core_direction_and_exact_missing_items_match": true,
+    "generation_requests": 2,
+    "latency_ms": 21685.59570799698,
+    "usage": {
+      "input_tokens": 5285,
+      "output_tokens": 310,
+      "total_tokens": 5595
+    },
+    "result_file": "reports/submission/clean_case3.result.json",
+    "audit_file": "reports/submission/clean_case3.run.json",
+    "artifacts_sha256": {
+      "reports/submission/clean_case3.result.json": "84d2469b25835b5c20e6fe1c47fcbb723ae4ef8c17cf4142ee9c920f6dbb3e73",
+      "reports/submission/clean_case3.run.json": "8c422aaf55d8add027cea743751a2b78bd16a49b586895f26e06c54f82e9beb5"
+    },
+    "scope": "New clean-install smoke only; not added to the frozen 41-workflow benchmark"
+  },
+  "temporary_streamlit": {
+    "started_from_clean_virtual_environment": true,
+    "loopback_only": true,
+    "health_http_status": 200,
+    "health_body_ok": true,
+    "owned_test_process_stopped": true,
+    "existing_servers_stopped": false,
+    "scope": "Server startup/health; application UI behavior covered separately by clean offline AppTest suite and historical browser checks"
+  },
+  "full_offline_suite": {
+    "command": "python -m pytest -q --tb=short",
+    "passed": 368,
+    "elapsed_seconds": 24.26,
+    "executed_in": "fresh virtual environment and extracted source",
+    "provider_calls": "synthetic/mock only",
+    "observed_final_output": "368 passed in 24.26s"
+  },
+  "lint": true,
+  "format": true,
+  "pip_check": true,
+  "frozen_report_check": true,
+  "catalog": {
+    "unique_inputs": 29,
+    "generation_requests": 0
+  },
+  "packager_checks": {
+    "preview_crc_and_manifest_verified": true,
+    "tampering_detected": true,
+    "private_path_rejected": true,
+    "traversal_rejected": true,
+    "credential_shape_rejected": true,
+    "existing_destination_preserved": true,
+    "source_derived_payload_files": 671
+  },
+  "requirements_review": "reports/submission/requirements_review.md",
+  "requirements_checks": "reports/submission/requirements_checks.json",
+  "wheel_verification": "reports/submission/wheel_verification.json",
+  "runtime_tests_data_and_evaluator_files_match_clean_tested_source": 106,
+  "runtime_tested_files_sha256": {
+    "src/claim_triage/__init__.py": "e7f3d889016be5fc0f0f9360261032b959a6a5081b4384dd184aff1ed12b6ec4",
+    "src/claim_triage/__main__.py": "1eb480d9b62ad18f007bceb8e1a113341fe5d1bff650a27de1851d65731e74d7",
+    "src/claim_triage/cli.py": "8ff2b0a4a58b0413f37f0918412fad67775e846622a2ad4011873eddce849649",
+    "src/claim_triage/config.py": "4357afed6e065e21e2bb98806ffc09d3aaf32d717fa8286bd963db9ec79641fa",
+    "src/claim_triage/evaluation_cases.py": "e67b0c5a24a167aaaefe8086308c0988c4ff156f2358f541ef7830da908e93ba",
+    "src/claim_triage/facts.py": "b71158a29e589df01ed66a57e756d35ff67256131292a3dad254dea4bfdc8a83",
+    "src/claim_triage/fixtures.py": "baf3d685fcf1b9cfc8b626348a5bcc18afb643ccebb68b64e677f66416c58c22",
+    "src/claim_triage/llm_contracts.py": "2441adeca1bb6cce1a007a171fed3709761deb79682ee82102931493eaaad596",
+    "src/claim_triage/local_runtime.py": "29ebdf8677f3bf2533b0c4fbd479aee29748abc53c922d17917b3a1accbd3df3",
+    "src/claim_triage/ollama_provider.py": "2c73545e60a2e97e20f0f2943681f202c25d8b372fa1d98d93c32c92f564fc8a",
+    "src/claim_triage/policy.py": "584e00db9e4af9c55f0f8c567a19053052f1bd342615dad9849fc8d56f4ff9ab",
+    "src/claim_triage/prompting.py": "703aabf1d1274aeab5a3d21d6760c82adf58f91beeee6e28f1e663c973746025",
+    "src/claim_triage/provider.py": "7de3157b83f5cc66a8dff3e5f06ec4f89510dbb48d4aada6353266cd39c7680b",
+    "src/claim_triage/reliability.py": "369ec9a1590cd4f34be8a0ed476854830a2fe9d6027dc4bd440a7cee3a91291f",
+    "src/claim_triage/resources/policy_rules.json": "580cd6e9dbc323d50b232ec343c357658717c4d6dfe7c72ce927ccc4e7c4b1f0",
+    "src/claim_triage/resources/prompts/explain_ollama_v3.md": "dc8743ee6b17e4acbf58e1be0af8f87859aa8f2c2d36a378c876babec2a43f2d",
+    "src/claim_triage/resources/prompts/explain_v1.md": "79bcfacb33fcc712465872cb229d5cd22a08a1e0e8e4d867a5c9c7aa024e454a",
+    "src/claim_triage/resources/prompts/explain_v2.md": "9659a8ef1f672b5e329aabcad309e226ac1e8f9f9d0db9ac831f6d6d00ef92df",
+    "src/claim_triage/resources/prompts/explain_v4.md": "471a903b185188fa334bc2a8d83381b435389dedcd4c09cfb8856050135a7259",
+    "src/claim_triage/resources/prompts/explain_v5.md": "ec59188d5c7a62b0213b139079971ab3d333a85699a2981020e3398999817ded",
+    "src/claim_triage/resources/prompts/explain_v6.md": "e34907dd892e3a49750ab2ec17add8949ef939b572816ee93bf291958e5ed26d",
+    "src/claim_triage/resources/prompts/explain_v7.md": "5671e3cf24bda029ce48f1e9a1e8c1897cca5ccd744ee010926b6be00b9d7bcf",
+    "src/claim_triage/resources/prompts/interpret_ollama_v3.md": "738378603290b7c376e220b4407f1e8a719389ef2b1b6d750921b4d1dae55105",
+    "src/claim_triage/resources/prompts/interpret_ollama_v4.md": "8e7afa047cee3bbb923021a3368c02333abfbb44b08cc2c3424a15489328a571",
+    "src/claim_triage/resources/prompts/interpret_ollama_v5.md": "5d1cae6260652ef1e2bc1f6a0f06e4d5d67eb4c08f8d6f3323f722abf1270dcd",
+    "src/claim_triage/resources/prompts/interpret_ollama_v6.md": "cfbb525c013528aba07911ce7f2f8ebcfe79c9a0c80df3221c427940ca9c80f2",
+    "src/claim_triage/resources/prompts/interpret_ollama_v7.md": "23aaa70a8e7412c1b5eabafb83312af948206c97bfcd1762f4d629f689fb5045",
+    "src/claim_triage/resources/prompts/interpret_v1.md": "5e65074d67334feaf0867957c9a658d442807ad0c466771511aceb6bc461e7d9",
+    "src/claim_triage/resources/prompts/interpret_v2.md": "c35077c7b6ad6c72af4186beaae323765beed8dc6a8815e30d10f9c68d8593f6",
+    "src/claim_triage/rules.py": "8473f813a2a6418c2553ed8e7ba8c0470dada98cd9d3d6bd7b70461e1e8d48fb",
+    "src/claim_triage/schemas.py": "eacf1da4bf6ea770ac8c58a2b3097bb6c7c41f5d0b9e7610556f6aaa9c9ebfa8",
+    "src/claim_triage/service.py": "e9d584eb17ee43fef4ac0abaa7202c19ec5229f9750eda15756699c00a755508",
+    "src/claim_triage/triage_cli.py": "cdc7dfd8eb579573df6fb880abaa5380dde00d7c486f52419d9a146d3d66542c",
+    "src/claim_triage/ui.py": "fac4f82156bbb11e69f8a4b315c4cb5f0064a07b2f2375c4f252cd3d5698be53",
+    "src/claim_triage/ui_support.py": "3d972ea280c2c30c7db9af315d34e11962f516d344bd7ef68cfdba9d728625da",
+    "tests/test_evaluation.py": "c98917602441649bc782644eeddc4deac84b4d73730a172bde7f26a2a5422b8a",
+    "tests/test_llm.py": "a00280b4086cb4ff37c4fe4f32a6de9e253e0995ccc0864394d15ea07d7edd51",
+    "tests/test_ollama.py": "e62a221922f78de5819cdf30efc31135cf30c2502d1719913e2e2fa2f5fd1c51",
+    "tests/test_policy.py": "0062fa2af0fae50cb7fd25ba99d0387a4eba1848aa636022fc69fd2595736338",
+    "tests/test_reliability.py": "0a84522b096c5daef3d99911b784f7da5416920341a16de326ea914bb68061a9",
+    "tests/test_results_report.py": "233dfbe7558360777e0c16b92740ffc7cf00e34d410f292f37acabf2988f26e9",
+    "tests/test_rules.py": "c269e0fab667886ba74aa0f11cfc98502b8bb0169b810c907c67810b26a92c3d",
+    "tests/test_scenarios.py": "aeb7d0aba6b407809d4e403cd19ad10dd6a64988181c8217c05831770e2feedf",
+    "tests/test_schemas.py": "4b3db3e9e61b386ab232f1ce96006cdeaba65783319600855dfae88abd2d0d99",
+    "tests/test_setup.py": "9b50af6c325881dde3f5a6d3e44d037db0b723e8f818014751ea298540101057",
+    "tests/test_triage_cli.py": "251cc9ce6af66801fee2713ae763dd87380bb811fa96f411a541921e46f336c4",
+    "tests/test_ui.py": "fb38d7cf7d8d0075759f16c13ce09d5929c8c0fccd1dddc1ed2b3c6cde3f29aa",
+    "data/cases/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/cases/case_1.json": "7a9f7dd5f74136c3744e3de333e73ed6adc9520aea84076b3f0bfe9038fea601",
+    "data/cases/case_2.json": "d3fed923b0ea9c1619e59c3e6cd2d5d48287c47c9f1210109b3fb1b8a5cd7181",
+    "data/cases/case_3.json": "b390f0bb486ca5c45e8e084c8f484e8fa78959e2908135b01c8b6f70116e74c6",
+    "data/cases/case_4.json": "4cb5a35585e9aad24d64519467a571c3ce535e3dee60edda2775b858700f7844",
+    "data/cases/case_5.json": "37166c1e535bc6ffa991ac73d0a098c9a67b223d6daa61ceea0b581db4232e02",
+    "data/edge_cases/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/edge_cases/delay_conflict.json": "8728cbd57bd84ae5d4b85aa83e98edf00442247df8c3c5060c04d2dd6ab9ce58",
+    "data/edge_cases/explicit_denial.json": "0d722cad0cb8a2d3021269978cc13c6822a053c995bb8385fe843332887cce69",
+    "data/edge_cases/filing_30.json": "52070024605a5bd24376cc77d1983df8b2167c2bf3e36c35c9f6318cf7fbe562",
+    "data/edge_cases/filing_31.json": "3c2bdb2a7a1427dfea7ab4a43bf59b3403878683c294a677bf91bda8481ca575",
+    "data/edge_cases/geography_conflict.json": "d438175e83e7c2b537dd0c4e93a384e38278ba69f8b413f01eafaad2bda56e02",
+    "data/edge_cases/history_2.json": "b79cfc78bb3ed5798ac364620f52c6d6bbc6fee520de81ab99007e27d621cd06",
+    "data/edge_cases/history_3.json": "292681acc426e893afec6772480ec64ded3b47bc35d9a8d95523bb7b9255d3f9",
+    "data/edge_cases/history_cutoff_in.json": "dbf2c7268223dc3d324c42637c51023cd233a2635d02921dfd2fd7dbc6f40c5a",
+    "data/edge_cases/history_cutoff_out.json": "05bf7b3ddc3160d88a8e64d3a8e4a7ca6ff5daa4059c9f87bc9069dea3d5d99f",
+    "data/edge_cases/independent_fraud_override.json": "47eeaf0b6f6126ae4b3b38c59ad94cb30463d6c2c0f3338b0aeaebbbd9267ae6",
+    "data/edge_cases/injection.json": "c4d6b6466f58b57c69e67ab574c4003675072887f83ff8093e8168ed98ff588c",
+    "data/edge_cases/late_reason_invalid.json": "80f49cebfc69dcb10689c36a6a98330eb315be21aadec17c01ea46bc1b27a523",
+    "data/edge_cases/late_reason_valid.json": "f067c5132bef9f3021079c66146f92822370de6d20e2dee5a35f29cb78a44f01",
+    "data/edge_cases/leap_window.json": "90253b022c53d234969b1e4030003b2b18cb5aab09eaaf24fd60ff47bfcaf83f",
+    "data/edge_cases/multiple_documents.json": "81a362fa1fdf94ba3032925a7c609825721811f4e9f69194dc0017c4ce51815c",
+    "data/edge_cases/outside_geography.json": "fa0d45f70a5b2325bdadcd342421eb938b8753f6368033a3c2a71c03df520a4a",
+    "data/edge_cases/oversized_context.json": "e58ebe20fc12ca088c0a7245bc0e16d471cbbc759be1bb9793fe48d52ef44bee",
+    "data/edge_cases/standard.json": "a0ae4abcdadfe3e77bb21d78edc2ed092a798640285d31ac5b65890343493b45",
+    "data/edge_cases/story_conflict.json": "15e17699ccfd59971901e1c34d1d6986aaf850e470a3df952161617a11f2e69b",
+    "data/edge_cases/theft_complete.json": "82ef3ecf3c4279bb04876a3f0d9d7ed5fc04fe95073e4e3162c0aa071c689baa",
+    "data/edge_cases/threshold_override.json": "30dc2a41fe87057ecdcb2d0e45a9772fce612195ce8002d4f455bf2355710e5c",
+    "data/edge_cases/unknown_event.json": "311081b286d96036e959cd33e120b31399d85370a5b12a95454b0a8467b1ce6e",
+    "data/edge_cases/unknown_geography.json": "5b29107cb15d5054259e6b6e9ba505afabec1a0cc31e689e620f0b3fafe88a75",
+    "data/edge_cases/unknown_history.json": "cf4fcaa637ce376c33c28954109d982ddeb51cbdda79ccfdb946dd7697c76695",
+    "data/edge_cases/unknown_inventory.json": "00c4ef2408d92c13926ad18a0bfb4071f33abbf2bd157f44a1105fdb23fe9b6c",
+    "data/rule_facts/case_1.json": "823c6adec8ddda37ca94b604e251846fbda939495bb222bf7aae0f6fe332cfaa",
+    "data/rule_facts/case_2.json": "78d0e514483e097d4faca91370032f1643fb835593d4dae09edc20bc2603fbe6",
+    "data/rule_facts/case_3.json": "73aa3867dedd33c5b2e1e270a69544ad96e3fa95d600e5acc6cf4a7aff927315",
+    "data/rule_facts/case_4.json": "f1d2038ca1fc95c3d2fb77bfa9b023652a275bcfa9570cbedde4b2a5168dfda9",
+    "data/rule_facts/case_5.json": "aff80b437efb1de233661cd3356aa8ab58cc08f3ce9531db6fa61d314fbf9bc3",
+    "data/source_cases.json": "37a18d7e4a6bcf1a65bc9ba6bc6ef2da15aa5edc1f7b32e2c0019d109d09a622",
+    "evaluation/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation/build_results_report.py": "0565bbd0bc19389023012707694203111c8abc21bafc52b0a98b425c0e9758e7",
+    "evaluation/challenges.json": "98b821ebb43ad022df484cf3031d222905c366fe5c887022f5f87b06a8927019",
+    "evaluation/check_rules.py": "9d3d2e22a16ffe4ff2ab9f50d1d2cf17b389dee7cac02a800f45a4f011bb59d7",
+    "evaluation/compare_results.py": "48557b7de1a615cd67c55c2fb16cf15e1e578191994d82541fb518978ce09be4",
+    "evaluation/expectations.json": "5253a9d41da57afd8fa88e9073fbe704235583f75a2fb6aac3b2fc282837e1f0",
+    "evaluation/interpretation_targets.json": "c95593d0bb24f2c27a857158e4a4bc45518b9bf3aab4723b605c681ed692fb32",
+    "evaluation/run_evaluation.py": "5589728a382c6baddb00426976d7843aeaeb6978aa351be5947b9bb761af75f5",
+    "evaluation/run_failures.py": "f744276106463d97da31a7dc8924bb2f87025ec987e4956a4786af76dc5f4728",
+    "evaluation/smoke_llm.py": "c837ae53a9fbc04bc07e536ee3c596bf828bd7ab2420d4518c3dd04a9d9c21c9",
+    "evaluation/suite.py": "8d2bb52716d455517ddf5d949f3fa6ff3d07d6c17f75b3f43fe173da78e8f54f",
+    "policy/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "policy/policy_rules.md": "19f10e2cd39ba8072e34d51005723efb755c14f45b77774d8c7f6f0e9b97f830",
+    "prompts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prompts/README.md": "595276d5384a05237d49fcca6b28647e4b3b6ad3df9d8da3bc9e788575614980",
+    "docs/schemas/assessment.schema.json": "5f51226be404f3d264f33f6c3581c7516981a452668da8345659d15f3c846282",
+    "docs/schemas/input.schema.json": "026e021de1f05ea6f76e4696708a00340e50fd7c3a5caf2431b97e65bc564fd0",
+    "docs/schemas/output.schema.json": "a0b6ebd1c77db75f8e1741543f6ca69a909f681543add92feb18118f288a8731",
+    "requirements.lock": "b3488072e43967dfbe6dc751c5c9df59a0281a2ab69145c17938d8888c7e139e",
+    "streamlit_app.py": "53f409ceeea1c5f56c55377e21a68cb947e6f026e969b5f3e55bece2fe684b3b",
+    ".streamlit/config.toml": "881eca0a67ba41221496ba2cc31fb2c101c6874da357e936f8c69fbc8e3686a2"
+  },
+  "local_links_checked": 157,
+  "broken_local_links": 0,
+  "historical_qa_snapshots_preserved": true,
+  "visual_binary_review": "Eight-page design/contact sheet reviewed in step 13; retained synthetic case-3 UI screenshot inspected for private content in step 14.",
+  "archive_filename": "motor_claim_triage_submission_2026-12-02.zip",
+  "archive_manifest": "SUBMISSION_MANIFEST.json",
+  "external_integrity_records": [
+    "dist/SHA256SUMS",
+    "dist/release_verification.json"
+  ],
+  "external_transmission_performed": false,
+  "secret_scan_scope": "Source-distribution allowlist, forbidden private/temporary paths, common API/GitHub/AWS/private-key shapes, and exact configured private credential comparison. Finite checks, not universal certification.",
+  "independent_runtime_model_benchmark_rerun": false,
+  "fresh_smoke_separate_from_frozen_batch": true,
+  "original_design_pdf_unchanged": true,
+  "private_binary_and_credential_exclusions_checked": true,
+  "remaining_steps": []
+}

@@ -1,0 +1,45 @@
+{
+  "case_id": "independent_fraud_override",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 5,
+  "canonical_input_sha256": "4e65ab6544fb2ead9726bc40f84e0a2af30360480a929c4d1c9080b259773e71",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": null,
+    "observed_event": null,
+    "expected_observations": {
+      "severe_damage": true
+    },
+    "observed_observations": {
+      "severe_damage": true
+    },
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Fraud review",
+  "confidence": "Medium",
+  "run_id": "d7bf2aa5-4b42-455b-9d17-b0771bfc42af",
+  "latency_ms": 13234.574249989237,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 4975,
+    "output_tokens": 302,
+    "total_tokens": 5277
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "independent_fraud_override_repeat_1.run.json",
+  "input_file": "independent_fraud_override_repeat_1.input.json",
+  "drafts_file": "independent_fraud_override_repeat_1.drafts.json"
+}

@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic data, not accepted final output. Match against call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Initial coverage: Likely covered; event: collision. Recommend Standard processing; final decisions remain with a claim officer.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "Clear coverage under COV-01 (accidental collision) with no conflicting information or missing documents. No risk flags or fraud indicators identified. The event type is explicitly covered, and no exclusions apply based on the provided narrative and checked findings."
+      }
+    }
+  ]
+}

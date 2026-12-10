@@ -1,0 +1,45 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic data, not accepted final output. Match against call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer crashed while participating in an illegal street race.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "illegal_racing",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer crashed while participating in an illegal street race.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported a collision incident during participation in an illegal street race.",
+        "reasoning": "Rejection review. The event is classified as a collision, which is covered under the policy. However, the incident is explicitly excluded due to the involvement in illegal racing, which is a defined exclusion in the policy. The exclusion applies directly to the reported event, leading to the determination that the claim is not covered.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The exclusion for illegal racing is explicitly stated in the policy, and the reported event clearly falls under this exclusion. There is no ambiguity in the policy application, allowing for a high confidence assessment in the coverage determination."
+      }
+    }
+  ]
+}

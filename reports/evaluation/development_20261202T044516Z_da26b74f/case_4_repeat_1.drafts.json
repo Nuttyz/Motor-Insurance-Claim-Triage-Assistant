@@ -1,0 +1,38 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic data, not accepted final output. Match against call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": null,
+        "event_evidence": [],
+        "observations": [
+          {
+            "name": "severe_damage",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported severe front-end damage but provided only one unclear photo.",
+        "reasoning": "Initial coverage: Likely covered; event: collision. History has 4 prior claims in twelve months; threshold is 3. Severe damage has weak submitted/required damage evidence. Provide clearer damage photos. Recommend Fraud review; final decisions remain with a claim officer.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "Material uncertainty due to severe damage with weak evidence and repeated claims history, but clear missing-document referrals may have Medium confidence as per the policy and interpretation rules."
+      }
+    }
+  ]
+}

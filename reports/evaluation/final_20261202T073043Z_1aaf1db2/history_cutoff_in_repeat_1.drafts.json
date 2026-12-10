@@ -1,0 +1,42 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Fraud review. The event is classified as an accidental collision, which is covered under the policy. However, the claim is routed for Fraud review due to the presence of 3 prior claims within the 12-month window, meeting the threshold for repeated claims. The final decision remains with the claim officer.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The initial coverage assessment is clear, but the repeated claims flag introduces material uncertainty, warranting a Medium confidence level in the routing decision. The absence of conflicting information or fraud indicators supports this confidence level without elevating it to High."
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Fraud review. The event is classified as an accidental collision, which is covered under COV-01. However, the claim is routed for Fraud review due to the presence of 3 prior claims within the 12-month window, meeting the threshold for repeated claims. The officer must assess whether this constitutes a risk flag or if further investigation is required.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The initial coverage assessment is clear, but the repeated claims flag introduces uncertainty, warranting a Medium confidence level in the routing decision. The absence of conflicting information or fraud indicators supports this confidence level without invoking a Low rating for missing documents alone."
+      }
+    }
+  ]
+}

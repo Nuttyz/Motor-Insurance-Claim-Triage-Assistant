@@ -1,0 +1,55 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer crashed while participating in an illegal street race.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "illegal_racing",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer crashed while participating in an illegal street race.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported a collision incident during participation in an illegal street race.",
+        "reasoning": "Rejection review. The event is classified as a collision, which is covered under the policy. However, the incident is explicitly excluded due to the involvement in illegal racing, which is a defined exclusion in the policy. The exclusion applies directly to the reported scenario, leading to the initial coverage assessment of 'Not covered'.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The exclusion for illegal racing is explicitly stated in the policy, and the reported event clearly falls under this exclusion. The absence of conflicting information or missing documents allows for a high confidence assessment in the coverage determination and routing decision."
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported a collision resulting from participation in an illegal street race.",
+        "reasoning": "Rejection review. The event is classified as a collision, which is covered. However, the cause of the collision is linked to illegal racing, which is explicitly excluded under the policy. The exclusion applies, leading to a 'Not covered' initial coverage assessment. The recommended routing is 'Rejection review' as the exclusion is clear and directly applicable.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The exclusion for illegal racing is explicitly stated in the policy, and the reported event directly matches the excluded activity. The absence of conflicting information or missing documents allows for a high confidence assessment in the exclusion applicability."
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "SYN-EDGE-INDEPENDENT-FRAUD-OVERRIDE",
+  "customer_id": "SYN-CUSTOMER-004",
+  "vehicle": "Synthetic compact passenger sedan",
+  "incident_date": "2026-11-20",
+  "claim_submitted_date": "2026-11-22",
+  "claim_description": "The customer reported severe front-end damage but provided only one unclear photo.",
+  "documents_submitted": [
+    {
+      "document_id": "SYN-DOC-004-CLAIM-FORM",
+      "document_type": "claim_form",
+      "original_label": "claim form",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-004-DRIVING-LICENSE",
+      "document_type": "driving_license",
+      "original_label": "driving license",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-004-VEHICLE-REGISTRATION",
+      "document_type": "vehicle_registration",
+      "original_label": "vehicle registration",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-004-DAMAGE-PHOTOS",
+      "document_type": "damage_photos",
+      "original_label": "one unclear photo",
+      "status": "submitted",
+      "quality": "unclear",
+      "subject": "customer_vehicle",
+      "description": "Exactly one unclear photo of severe front-end damage."
+    },
+    {
+      "document_id": "SYN-DOC-004-INCIDENT-REPORT",
+      "document_type": "incident_report",
+      "original_label": "incident report",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    }
+  ],
+  "customer_claim_history": {
+    "prior_claim_count": 4,
+    "observation_window_months": 12,
+    "as_of_date": "2026-11-22",
+    "claim_records": [
+      {
+        "claim_id": "SYN-HISTORY-004-01",
+        "submitted_date": "2026-01-15"
+      },
+      {
+        "claim_id": "SYN-HISTORY-004-02",
+        "submitted_date": "2026-03-20"
+      },
+      {
+        "claim_id": "SYN-HISTORY-004-03",
+        "submitted_date": "2026-07-01"
+      },
+      {
+        "claim_id": "SYN-HISTORY-004-04",
+        "submitted_date": "2026-10-15"
+      }
+    ],
+    "records_completeness": "complete",
+    "notes": "Synthetic record dates complete the stated observation window; the current claim is not in this history."
+  },
+  "event_type": "collision",
+  "reported_submission_delay_days": null,
+  "late_submission_reason": null,
+  "late_reason_validity": "unknown",
+  "late_reason_assessment_source": null,
+  "third_party_involved": false,
+  "outside_permitted_geography": false,
+  "provenance": []
+}

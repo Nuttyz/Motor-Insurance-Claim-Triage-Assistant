@@ -1,0 +1,8 @@
+{
+  "baseline_report": "reports/evaluation/baseline_20261202T043404Z_d4a7980f/report.json",
+  "git_revision": "893b7480de914e796e31e37a5735d2110fb919cc",
+  "recorded_application_hashes_match_revision": true,
+  "matching_files": 19,
+  "recorded_files": 19,
+  "note": "The baseline recorded application/prompt hashes. Evaluator-file fingerprints and parsed draft capture were added later; do not backfill those historical fields. Core targets and scoring semantics were retained."
+}

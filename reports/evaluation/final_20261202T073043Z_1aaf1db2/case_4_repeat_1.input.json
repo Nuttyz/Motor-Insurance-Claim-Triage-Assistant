@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "SYN-CASE-004",
+  "customer_id": "SYN-CUSTOMER-004",
+  "vehicle": "Synthetic compact passenger sedan",
+  "incident_date": "2026-11-20",
+  "claim_submitted_date": "2026-11-22",
+  "claim_description": "The customer reported severe front-end damage but provided only one unclear photo.",
+  "documents_submitted": [
+    {
+      "document_id": "SYN-DOC-004-CLAIM-FORM",
+      "document_type": "claim_form",
+      "original_label": "claim form",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-004-DRIVING-LICENSE",
+      "document_type": "driving_license",
+      "original_label": "driving license",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-004-VEHICLE-REGISTRATION",
+      "document_type": "vehicle_registration",
+      "original_label": "vehicle registration",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    },
+    {
+      "document_id": "SYN-DOC-004-DAMAGE-PHOTOS",
+      "document_type": "damage_photos",
+      "original_label": "one unclear photo",
+      "status": "submitted",
+      "quality": "unclear",
+      "subject": "customer_vehicle",
+      "description": "Exactly one unclear photo of severe front-end damage."
+    },
+    {
+      "document_id": "SYN-DOC-004-INCIDENT-REPORT",
+      "document_type": "incident_report",
+      "original_label": "incident report",
+      "status": "submitted",
+      "quality": "not_assessed",
+      "subject": "unknown",
+      "description": null
+    }
+  ],
+  "customer_claim_history": {
+    "prior_claim_count": 4,
+    "observation_window_months": 12,
+    "as_of_date": "2026-11-22",
+    "claim_records": [
+      {
+        "claim_id": "SYN-HISTORY-004-01",
+        "submitted_date": "2026-01-15"
+      },
+      {
+        "claim_id": "SYN-HISTORY-004-02",
+        "submitted_date": "2026-03-20"
+      },
+      {
+        "claim_id": "SYN-HISTORY-004-03",
+        "submitted_date": "2026-07-01"
+      },
+      {
+        "claim_id": "SYN-HISTORY-004-04",
+        "submitted_date": "2026-10-15"
+      }
+    ],
+    "records_completeness": "complete",
+    "notes": "Synthetic record dates complete the stated observation window; the current claim is not in this history."
+  },
+  "event_type": "collision",
+  "reported_submission_delay_days": null,
+  "late_submission_reason": null,
+  "late_reason_validity": "unknown",
+  "late_reason_assessment_source": null,
+  "third_party_involved": false,
+  "outside_permitted_geography": false,
+  "provenance": [
+    {
+      "field_pointer": "/schema_version",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/claim_id",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_id",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/vehicle",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/incident_date",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/claim_submitted_date",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/claim_description",
+      "origin": "source_provided",
+      "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+      "note": "Incident fact from the original case input summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/0/document_id",
+      "origin": "mocked_background",
+      "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+    },
+    {
+      "field_pointer": "/documents_submitted/0/document_type",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/0/original_label",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/0/status",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/0/quality",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/0/subject",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/0/description",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/1/document_id",
+      "origin": "mocked_background",
+      "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+    },
+    {
+      "field_pointer": "/documents_submitted/1/document_type",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/1/original_label",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/1/status",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/1/quality",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/1/subject",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/1/description",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/2/document_id",
+      "origin": "mocked_background",
+      "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+    },
+    {
+      "field_pointer": "/documents_submitted/2/document_type",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/2/original_label",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/2/status",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/2/quality",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/2/subject",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/2/description",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/3/document_id",
+      "origin": "mocked_background",
+      "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+    },
+    {
+      "field_pointer": "/documents_submitted/3/document_type",
+      "origin": "source_provided",
+      "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+      "note": "This submitted document type is named in the original input summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/3/original_label",
+      "origin": "source_provided",
+      "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+      "note": "This submitted document type is named in the original input summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/3/status",
+      "origin": "source_provided",
+      "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+      "note": "This submitted document type is named in the original input summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/3/quality",
+      "origin": "source_provided",
+      "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+      "note": "The original summary specifies one unclear photo of severe front-end damage."
+    },
+    {
+      "field_pointer": "/documents_submitted/3/subject",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/3/description",
+      "origin": "source_provided",
+      "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+      "note": "The original summary specifies one unclear photo of severe front-end damage."
+    },
+    {
+      "field_pointer": "/documents_submitted/4/document_id",
+      "origin": "mocked_background",
+      "source_reference": "Synthetic fixture metadata; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic observation identifier or absent metadata value; not an original submitted file."
+    },
+    {
+      "field_pointer": "/documents_submitted/4/document_type",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/4/original_label",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/4/status",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/4/quality",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/4/subject",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/documents_submitted/4/description",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/prior_claim_count",
+      "origin": "user_confirmed_test_interpretation",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "The stated four-claim history is represented as four prior claims, excluding this claim."
+    },
+    {
+      "field_pointer": "/customer_claim_history/observation_window_months",
+      "origin": "source_provided",
+      "source_reference": "2026 AI Engineer test case.pdf, PDF p.7, Case 4, Input Summary",
+      "note": "History count/window stated in the original case summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/as_of_date",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/claim_records/0/claim_id",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/claim_records/0/submitted_date",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/claim_records/1/claim_id",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/claim_records/1/submitted_date",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/claim_records/2/claim_id",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/claim_records/2/submitted_date",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/claim_records/3/claim_id",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/claim_records/3/submitted_date",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/records_completeness",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/customer_claim_history/notes",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/event_type",
+      "origin": "user_confirmed_test_interpretation",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic single-vehicle collision background; no additional third-party involvement."
+    },
+    {
+      "field_pointer": "/reported_submission_delay_days",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/late_submission_reason",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/late_reason_validity",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/late_reason_assessment_source",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    },
+    {
+      "field_pointer": "/third_party_involved",
+      "origin": "user_confirmed_test_interpretation",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic single-vehicle collision background; no additional third-party involvement."
+    },
+    {
+      "field_pointer": "/outside_permitted_geography",
+      "origin": "mocked_background",
+      "source_reference": "User-confirmed synthetic completion; IMPLEMENTATION_PLAN.md section 5",
+      "note": "Synthetic background value; not supplied in the assignment summary."
+    }
+  ]
+}

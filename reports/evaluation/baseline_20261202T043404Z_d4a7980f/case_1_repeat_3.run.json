@@ -1,0 +1,417 @@
+{
+  "output": {
+    "claim_summary": "Deterministic fallback for a reported collision event. Officer review is required.",
+    "initial_coverage_assessment": "Likely covered",
+    "missing_information": [
+      "Provide third-party contact information.",
+      "Provide third-party vehicle damage evidence."
+    ],
+    "risk_flags": [],
+    "recommended_routing": "Manual review",
+    "reasoning": "Automated assessment unavailable; these are deterministic policy checks. Initial coverage: Likely covered. Provide third-party contact information. Provide third-party vehicle damage evidence. Recommend Manual review; final decisions remain with a claim officer.",
+    "confidence_level": "Low",
+    "confidence_score": 1,
+    "confidence_rationale": "Low confidence: automated assessment was unavailable or failed consistency checks. Review the original claim and policy manually.",
+    "remarks": [],
+    "metadata": {
+      "contract_version": "1.0.0",
+      "claim_id": "SYN-CASE-001",
+      "run_id": "f456460a-5834-4abc-b0db-9f3abcc80bf9",
+      "generated_at": "2026-12-02T04:37:09.240421Z",
+      "policy": {
+        "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+        "source_policy_version": "assignment-2026-v1",
+        "interpretation_version": "1.0.0",
+        "operational": {
+          "police_report_satisfies_incident_report": true,
+          "theft_damage_photos_required": false,
+          "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+          "third_party_evidence_subject": "third_party_vehicle",
+          "shared_evidence_subject": "both_vehicles",
+          "late_submission_limit_days": 30,
+          "unknown_late_reason_route": "Manual review",
+          "repeated_claims_default_threshold": 3,
+          "history_window_months": 12,
+          "exclude_current_claim": true,
+          "history_anchor": "claim_submitted_date",
+          "route_precedence": [
+            "Rejection review",
+            "Fraud review",
+            "Manual review",
+            "Standard processing"
+          ],
+          "confidence_scores": {
+            "High": 3,
+            "Medium": 2,
+            "Low": 1
+          },
+          "human_final_decision_required": true
+        },
+        "repeated_claims_threshold": 3
+      },
+      "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+      "processing_status": "degraded",
+      "generation_mode": "deterministic_fallback",
+      "provider": "ollama",
+      "model_name": "qwen3:8b",
+      "prompt_version": "interpret_ollama_v4@679e85966cef2073d832a539d6a885baaa30d9adc67e4b93f4c2d4a690da443e/explain_v4@f7034eeb079db079bff5d5f1b9502393b836ec580a75cafe92fcf140621f57e6/explain_v4+correction_v1@b49dfd84ec1be75e5d09917fe79543fa9f7ae592616f741b7c60290a69a3139e",
+      "provider_requests": 3,
+      "latency_ms": 14658.932249993086,
+      "usage": {
+        "input_tokens": 7989,
+        "output_tokens": 469,
+        "total_tokens": 8458
+      },
+      "prior_claims_12m": 0,
+      "fallback_reason": "explain:consistency_failed",
+      "replayed_from_run_id": null,
+      "human_review_required": true,
+      "references": [
+        {
+          "output_pointer": "/claim_summary",
+          "source_rule_ids": [
+            "COV-01"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/reasoning",
+          "source_rule_ids": [
+            "COV-01",
+            "ROUTE-02",
+            "DOC-07"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12",
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/confidence_rationale",
+          "source_rule_ids": [
+            "COV-01",
+            "ROUTE-02",
+            "DOC-07"
+          ],
+          "interpretation_ids": [
+            "INT-11"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/0",
+          "source_rule_ids": [
+            "DOC-07"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/1",
+          "source_rule_ids": [
+            "DOC-07"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/recommended_routing",
+          "source_rule_ids": [
+            "ROUTE-02"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12"
+          ],
+          "evidence": []
+        },
+        {
+          "output_pointer": "/initial_coverage_assessment",
+          "source_rule_ids": [
+            "COV-01"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "interpreted_facts": {
+    "claim_id": "SYN-CASE-001",
+    "interpretation_source": "llm",
+    "event_type": "collision",
+    "event_evidence": [
+      {
+        "source_pointer": "/claim_description",
+        "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+        "start": null,
+        "end": null
+      }
+    ],
+    "observations": [
+      {
+        "name": "outside_permitted_geography",
+        "value": false,
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "name": "third_party_involved",
+        "value": true,
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ]
+  },
+  "policy_result": {
+    "claim_id": "SYN-CASE-001",
+    "policy": {
+      "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+      "source_policy_version": "assignment-2026-v1",
+      "interpretation_version": "1.0.0",
+      "operational": {
+        "police_report_satisfies_incident_report": true,
+        "theft_damage_photos_required": false,
+        "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+        "third_party_evidence_subject": "third_party_vehicle",
+        "shared_evidence_subject": "both_vehicles",
+        "late_submission_limit_days": 30,
+        "unknown_late_reason_route": "Manual review",
+        "repeated_claims_default_threshold": 3,
+        "history_window_months": 12,
+        "exclude_current_claim": true,
+        "history_anchor": "claim_submitted_date",
+        "route_precedence": [
+          "Rejection review",
+          "Fraud review",
+          "Manual review",
+          "Standard processing"
+        ],
+        "confidence_scores": {
+          "High": 3,
+          "Medium": 2,
+          "Low": 1
+        },
+        "human_final_decision_required": true
+      },
+      "repeated_claims_threshold": 3
+    },
+    "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+    "narrative_interpretation": "llm",
+    "initial_coverage_assessment": "Likely covered",
+    "recommended_routing": "Manual review",
+    "routing_rule_id": "ROUTE-02",
+    "coverage_rule_ids": [
+      "COV-01"
+    ],
+    "missing_information": [
+      {
+        "code": "third_party_contact",
+        "message": "Provide third-party contact information.",
+        "state": "missing",
+        "source_rule_ids": [
+          "DOC-07"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "code": "third_party_damage_evidence",
+        "message": "Provide third-party vehicle damage evidence.",
+        "state": "missing",
+        "source_rule_ids": [
+          "DOC-07"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ],
+    "risk_flags": [],
+    "matched_exclusion_ids": [],
+    "remarks": [],
+    "filing_delay_days": 2,
+    "prior_claims_12m": 0,
+    "prior_claims_lower_bound": 0,
+    "reasoning_components": [
+      "Initial coverage: Likely covered.",
+      "Provide third-party contact information.",
+      "Provide third-party vehicle damage evidence.",
+      "Recommend Manual review; final decisions remain with a claim officer."
+    ],
+    "human_review_required": true,
+    "ai_generated": false
+  },
+  "calls": [
+    {
+      "stage": "interpret",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 7400.104332991759,
+      "prompt_version": "interpret_ollama_v4",
+      "prompt_sha256": "679e85966cef2073d832a539d6a885baaa30d9adc67e4b93f4c2d4a690da443e",
+      "response_schema_sha256": "a8a8955f4843ee7bc34c69e45f1d59e9f72dfcc227a7953527dd9d4889e1ba6d",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2871,
+        "output_tokens": 237,
+        "total_tokens": 3108
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    },
+    {
+      "stage": "explain",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 3363.9601249888074,
+      "prompt_version": "explain_v4",
+      "prompt_sha256": "f7034eeb079db079bff5d5f1b9502393b836ec580a75cafe92fcf140621f57e6",
+      "response_schema_sha256": "9805e103c4af0fabe2ce5c1af00a41df3641811d9f5bd77c8f2892bc8c2317b8",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2534,
+        "output_tokens": 109,
+        "total_tokens": 2643
+      },
+      "error_code": "consistency_failed",
+      "accepted": false,
+      "validation_issues": [
+        "unsupported_document_confidence_penalty"
+      ],
+      "request_attempted": true
+    },
+    {
+      "stage": "explain",
+      "attempt": 2,
+      "kind": "correction",
+      "status": "response_completed",
+      "elapsed_ms": 3893.5869999986608,
+      "prompt_version": "explain_v4+correction_v1",
+      "prompt_sha256": "b49dfd84ec1be75e5d09917fe79543fa9f7ae592616f741b7c60290a69a3139e",
+      "response_schema_sha256": "9805e103c4af0fabe2ce5c1af00a41df3641811d9f5bd77c8f2892bc8c2317b8",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2584,
+        "output_tokens": 123,
+        "total_tokens": 2707
+      },
+      "error_code": "consistency_failed",
+      "accepted": false,
+      "validation_issues": [
+        "unsupported_document_confidence_penalty"
+      ],
+      "request_attempted": true
+    }
+  ],
+  "usage_complete": true,
+  "input_sha256": "6b4d9a3af6915d179e26fcf580dcb1cbf6707b2161a05754efecaf194d432c89",
+  "request_timeout_seconds": 120.0,
+  "total_timeout_seconds": 300.0,
+  "max_retries": 1,
+  "max_output_tokens": 4096,
+  "provider_configuration": {
+    "base_url": "http://127.0.0.1:11434",
+    "context_length": 16384,
+    "think": false,
+    "temperature": 0
+  },
+  "reliability_version": "2.0.0",
+  "max_corrections": 1,
+  "max_provider_requests": 4,
+  "reference_strategy": "application_checked_sources_v1"
+}

@@ -396,6 +396,10 @@ def main():
             "Confidence: High = 3 · Medium = 2 · Low = 1. It describes assessment "
             "confidence, not document completeness or an approval probability."
         )
+        st.caption(
+            "An officer must assess narrative conflicts and inconsistent stories. "
+            "Automated detection is deferred; concrete input consistency checks remain active."
+        )
 
     if "base_claim" not in st.session_state:
         _seed(load_demo(0))

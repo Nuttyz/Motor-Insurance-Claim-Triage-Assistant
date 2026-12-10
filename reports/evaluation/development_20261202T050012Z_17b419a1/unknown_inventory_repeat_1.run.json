@@ -1,0 +1,562 @@
+{
+  "output": {
+    "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+    "initial_coverage_assessment": "Likely covered",
+    "missing_information": [
+      "Confirm submission of claim form.",
+      "Confirm submission of driving-license copy.",
+      "Confirm submission of vehicle registration.",
+      "Confirm submission of damage photos.",
+      "Confirm submission of incident report."
+    ],
+    "risk_flags": [],
+    "recommended_routing": "Manual review",
+    "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under the policy. However, the submission status of required documents is unknown, necessitating further verification.",
+    "confidence_level": "Medium",
+    "confidence_score": 2,
+    "confidence_rationale": "The event type is clearly covered, but the submission status of required documents is unknown, leading to medium confidence in the assessment without additional information or verification.",
+    "remarks": [],
+    "metadata": {
+      "contract_version": "1.0.0",
+      "claim_id": "SYN-EDGE-UNKNOWN-INVENTORY",
+      "run_id": "df75e66c-f0ec-4249-9c9b-cebc7e9c3fd0",
+      "generated_at": "2026-12-02T05:00:41.015810Z",
+      "policy": {
+        "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+        "source_policy_version": "assignment-2026-v1",
+        "interpretation_version": "1.0.0",
+        "operational": {
+          "police_report_satisfies_incident_report": true,
+          "theft_damage_photos_required": false,
+          "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+          "third_party_evidence_subject": "third_party_vehicle",
+          "shared_evidence_subject": "both_vehicles",
+          "late_submission_limit_days": 30,
+          "unknown_late_reason_route": "Manual review",
+          "repeated_claims_default_threshold": 3,
+          "history_window_months": 12,
+          "exclude_current_claim": true,
+          "history_anchor": "claim_submitted_date",
+          "route_precedence": [
+            "Rejection review",
+            "Fraud review",
+            "Manual review",
+            "Standard processing"
+          ],
+          "confidence_scores": {
+            "High": 3,
+            "Medium": 2,
+            "Low": 1
+          },
+          "human_final_decision_required": true
+        },
+        "repeated_claims_threshold": 3
+      },
+      "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+      "processing_status": "completed",
+      "generation_mode": "live_llm",
+      "provider": "ollama",
+      "model_name": "qwen3:8b",
+      "prompt_version": "interpret_ollama_v6@6d9b29c77e7ecef3460e5e11b78e88dc508f6dc2ee16c051870c2fe94d02dd64/explain_v6@5d91eea901a4349435d9f57b96b310a416c02c19f14243e1653226840fe130cb",
+      "provider_requests": 2,
+      "latency_ms": 9717.54008300195,
+      "usage": {
+        "input_tokens": 5095,
+        "output_tokens": 204,
+        "total_tokens": 5299
+      },
+      "prior_claims_12m": 0,
+      "fallback_reason": null,
+      "replayed_from_run_id": null,
+      "human_review_required": true,
+      "references": [
+        {
+          "output_pointer": "/claim_summary",
+          "source_rule_ids": [
+            "COV-01"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "A tree fell onto the parked vehicle, causing a collision.",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/reasoning",
+          "source_rule_ids": [
+            "COV-01",
+            "ROUTE-02",
+            "DOC-01",
+            "DOC-02",
+            "DOC-03",
+            "DOC-04",
+            "DOC-05"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12",
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "A tree fell onto the parked vehicle, causing a collision.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/event_type",
+              "quote": "collision",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/third_party_involved",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/customer_claim_history",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-11-20",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/confidence_rationale",
+          "source_rule_ids": [
+            "COV-01",
+            "ROUTE-02",
+            "DOC-01",
+            "DOC-02",
+            "DOC-03",
+            "DOC-04",
+            "DOC-05"
+          ],
+          "interpretation_ids": [
+            "INT-11"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "A tree fell onto the parked vehicle, causing a collision.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/event_type",
+              "quote": "collision",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/third_party_involved",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/customer_claim_history",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-11-20",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/0",
+          "source_rule_ids": [
+            "DOC-01"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/1",
+          "source_rule_ids": [
+            "DOC-02"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/2",
+          "source_rule_ids": [
+            "DOC-03"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/3",
+          "source_rule_ids": [
+            "DOC-04"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/4",
+          "source_rule_ids": [
+            "DOC-05"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/recommended_routing",
+          "source_rule_ids": [
+            "ROUTE-02"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12"
+          ],
+          "evidence": []
+        },
+        {
+          "output_pointer": "/initial_coverage_assessment",
+          "source_rule_ids": [
+            "COV-01"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "interpreted_facts": {
+    "claim_id": "SYN-EDGE-UNKNOWN-INVENTORY",
+    "interpretation_source": "llm",
+    "event_type": "collision",
+    "event_evidence": [
+      {
+        "source_pointer": "/claim_description",
+        "quote": "A tree fell onto the parked vehicle, causing a collision.",
+        "start": null,
+        "end": null
+      }
+    ],
+    "observations": []
+  },
+  "policy_result": {
+    "claim_id": "SYN-EDGE-UNKNOWN-INVENTORY",
+    "policy": {
+      "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+      "source_policy_version": "assignment-2026-v1",
+      "interpretation_version": "1.0.0",
+      "operational": {
+        "police_report_satisfies_incident_report": true,
+        "theft_damage_photos_required": false,
+        "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+        "third_party_evidence_subject": "third_party_vehicle",
+        "shared_evidence_subject": "both_vehicles",
+        "late_submission_limit_days": 30,
+        "unknown_late_reason_route": "Manual review",
+        "repeated_claims_default_threshold": 3,
+        "history_window_months": 12,
+        "exclude_current_claim": true,
+        "history_anchor": "claim_submitted_date",
+        "route_precedence": [
+          "Rejection review",
+          "Fraud review",
+          "Manual review",
+          "Standard processing"
+        ],
+        "confidence_scores": {
+          "High": 3,
+          "Medium": 2,
+          "Low": 1
+        },
+        "human_final_decision_required": true
+      },
+      "repeated_claims_threshold": 3
+    },
+    "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+    "narrative_interpretation": "llm",
+    "initial_coverage_assessment": "Likely covered",
+    "recommended_routing": "Manual review",
+    "routing_rule_id": "ROUTE-02",
+    "coverage_rule_ids": [
+      "COV-01"
+    ],
+    "missing_information": [
+      {
+        "code": "claim_form",
+        "message": "Confirm submission of claim form.",
+        "state": "unknown",
+        "source_rule_ids": [
+          "DOC-01"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "code": "driving_license",
+        "message": "Confirm submission of driving-license copy.",
+        "state": "unknown",
+        "source_rule_ids": [
+          "DOC-02"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "code": "vehicle_registration",
+        "message": "Confirm submission of vehicle registration.",
+        "state": "unknown",
+        "source_rule_ids": [
+          "DOC-03"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "code": "damage_photos",
+        "message": "Confirm submission of damage photos.",
+        "state": "unknown",
+        "source_rule_ids": [
+          "DOC-04"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "code": "incident_report",
+        "message": "Confirm submission of incident report.",
+        "state": "unknown",
+        "source_rule_ids": [
+          "DOC-05"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ],
+    "risk_flags": [],
+    "matched_exclusion_ids": [],
+    "remarks": [],
+    "filing_delay_days": 2,
+    "prior_claims_12m": 0,
+    "prior_claims_lower_bound": 0,
+    "reasoning_components": [
+      "Initial coverage: Likely covered; event: collision.",
+      "Confirm submission of claim form.",
+      "Confirm submission of driving-license copy.",
+      "Confirm submission of vehicle registration.",
+      "Confirm submission of damage photos.",
+      "Confirm submission of incident report.",
+      "Recommend Manual review; final decisions remain with a claim officer."
+    ],
+    "human_review_required": true,
+    "ai_generated": false
+  },
+  "calls": [
+    {
+      "stage": "interpret",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 4278.239624996786,
+      "prompt_version": "interpret_ollama_v6",
+      "prompt_sha256": "6d9b29c77e7ecef3460e5e11b78e88dc508f6dc2ee16c051870c2fe94d02dd64",
+      "response_schema_sha256": "1f979051a9e3b000c6cbe9d713a798f0d43380415261e1df489964ddff4146fa",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2394,
+        "output_tokens": 100,
+        "total_tokens": 2494
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    },
+    {
+      "stage": "explain",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 5437.5518750021,
+      "prompt_version": "explain_v6",
+      "prompt_sha256": "5d91eea901a4349435d9f57b96b310a416c02c19f14243e1653226840fe130cb",
+      "response_schema_sha256": "b0e81d7d1010bd08a0731f8ef42757638836b13f62f7c8b9fd104922b31f4997",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2701,
+        "output_tokens": 104,
+        "total_tokens": 2805
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    }
+  ],
+  "usage_complete": true,
+  "input_sha256": "aaa2b966ff721b5be304112f0117f48cb70f13df4866735a4c84378aeec0dc49",
+  "request_timeout_seconds": 120.0,
+  "total_timeout_seconds": 300.0,
+  "max_retries": 1,
+  "max_output_tokens": 4096,
+  "provider_configuration": {
+    "base_url": "http://127.0.0.1:11434",
+    "context_length": 16384,
+    "think": false,
+    "temperature": 0,
+    "reasoning_route_prefix": "application"
+  },
+  "reliability_version": "3.1.0",
+  "max_corrections": 1,
+  "max_provider_requests": 4,
+  "reference_strategy": "application_checked_sources_v2"
+}

@@ -1,0 +1,42 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under the policy. However, the claim was filed 31 days after the incident, which exceeds the 30-day late submission limit. The reason for the late submission is missing, and this may trigger a potential late-filing exclusion. The claim requires further investigation to determine the validity of the late submission.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The event type is clear and falls under covered collision. However, the late submission raises uncertainty about the validity of the claim, which requires manual review to assess the reason for the delay and determine if it meets the policy's criteria for late filing. The absence of a valid reason may lead to exclusion, but this is not definitively established yet. The confidence is Medium due to the unresolved late submission issue and the need for officer review to resolve the uncertainty."
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under COV-01. However, the claim was filed 31 days after the incident, which exceeds the 30-day limit for late submission (EXC-05). The reason for the late filing is missing, and its validity cannot be assessed without further information. This raises a potential exclusion for late submission. The claim is flagged for potential late-filing exclusion, and the reason for the delay must be provided.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The coverage is clear (collision is covered), but the late submission reason is missing, creating uncertainty about the exclusion applicability. The absence of a valid reason does not confirm invalidity, so the claim requires manual review for resolution by an officer."
+      }
+    }
+  ]
+}

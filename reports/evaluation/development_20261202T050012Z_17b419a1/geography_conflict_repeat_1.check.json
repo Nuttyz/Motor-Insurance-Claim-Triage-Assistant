@@ -1,0 +1,45 @@
+{
+  "case_id": "geography_conflict",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "7eced3fca473fa77672bb811af46f374f37224c07ab954110520d79ddb02c426",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": "collision",
+    "observed_event": "collision",
+    "expected_observations": {
+      "outside_permitted_geography": true
+    },
+    "observed_observations": {
+      "outside_permitted_geography": true
+    },
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Manual review",
+  "confidence": "Medium",
+  "run_id": "55084929-a4f6-4025-8d9b-a02ad45d1530",
+  "latency_ms": 12985.53604198969,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 5130,
+    "output_tokens": 318,
+    "total_tokens": 5448
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "geography_conflict_repeat_1.run.json",
+  "input_file": "geography_conflict_repeat_1.input.json",
+  "drafts_file": "geography_conflict_repeat_1.drafts.json"
+}

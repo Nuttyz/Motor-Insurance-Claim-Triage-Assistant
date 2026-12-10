@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under the policy. However, the claim requires additional documentation to proceed. The claim form, driving-license copy, and vehicle registration are missing and must be submitted. The initial coverage assessment is likely covered, but the routing is Manual review due to incomplete documentation.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The event type is clear and falls under covered collision. However, the missing documents prevent a definitive assessment, necessitating manual review for completeness and verification of coverage details. The absence of required documents does not establish fraud, but it does introduce uncertainty in the claim processing."
+      }
+    }
+  ]
+}

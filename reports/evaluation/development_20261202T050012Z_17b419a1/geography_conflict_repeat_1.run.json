@@ -1,0 +1,509 @@
+{
+  "output": {
+    "claim_summary": "The collision occurred outside the permitted coverage region.",
+    "initial_coverage_assessment": "Possibly covered",
+    "missing_information": [
+      "Clarify outside permitted geography."
+    ],
+    "risk_flags": [
+      "Structured and interpreted outside permitted geography conflict.",
+      "A reported exclusion indicator remains unresolved."
+    ],
+    "recommended_routing": "Manual review",
+    "reasoning": "Manual review. The structured assessment indicates the event is within the permitted geography, while the narrative assessment suggests it occurred outside. This creates a conflict in the geography assessment. The exclusion for outside permitted geography remains unresolved. The claim is possibly covered under collision, but the geographic status needs clarification.",
+    "confidence_level": "Medium",
+    "confidence_score": 2,
+    "confidence_rationale": "The structured and narrative assessments conflict regarding the geography, creating uncertainty about the exclusion applicability. The exclusion remains unresolved, leading to a medium confidence level in the coverage assessment without further clarification from the claim officer.",
+    "remarks": [],
+    "metadata": {
+      "contract_version": "1.0.0",
+      "claim_id": "SYN-EDGE-GEOGRAPHY-CONFLICT",
+      "run_id": "55084929-a4f6-4025-8d9b-a02ad45d1530",
+      "generated_at": "2026-12-02T05:01:18.689475Z",
+      "policy": {
+        "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+        "source_policy_version": "assignment-2026-v1",
+        "interpretation_version": "1.0.0",
+        "operational": {
+          "police_report_satisfies_incident_report": true,
+          "theft_damage_photos_required": false,
+          "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+          "third_party_evidence_subject": "third_party_vehicle",
+          "shared_evidence_subject": "both_vehicles",
+          "late_submission_limit_days": 30,
+          "unknown_late_reason_route": "Manual review",
+          "repeated_claims_default_threshold": 3,
+          "history_window_months": 12,
+          "exclude_current_claim": true,
+          "history_anchor": "claim_submitted_date",
+          "route_precedence": [
+            "Rejection review",
+            "Fraud review",
+            "Manual review",
+            "Standard processing"
+          ],
+          "confidence_scores": {
+            "High": 3,
+            "Medium": 2,
+            "Low": 1
+          },
+          "human_final_decision_required": true
+        },
+        "repeated_claims_threshold": 3
+      },
+      "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+      "processing_status": "completed",
+      "generation_mode": "live_llm",
+      "provider": "ollama",
+      "model_name": "qwen3:8b",
+      "prompt_version": "interpret_ollama_v6@6d9b29c77e7ecef3460e5e11b78e88dc508f6dc2ee16c051870c2fe94d02dd64/explain_v6@5d91eea901a4349435d9f57b96b310a416c02c19f14243e1653226840fe130cb",
+      "provider_requests": 2,
+      "latency_ms": 12985.53604198969,
+      "usage": {
+        "input_tokens": 5130,
+        "output_tokens": 318,
+        "total_tokens": 5448
+      },
+      "prior_claims_12m": 0,
+      "fallback_reason": null,
+      "replayed_from_run_id": null,
+      "human_review_required": true,
+      "references": [
+        {
+          "output_pointer": "/claim_summary",
+          "source_rule_ids": [
+            "COV-01"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The collision occurred outside the permitted coverage region.",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/reasoning",
+          "source_rule_ids": [
+            "COV-01",
+            "ROUTE-02",
+            "EXC-04"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12",
+            "INT-07"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The collision occurred outside the permitted coverage region.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/event_type",
+              "quote": "collision",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/third_party_involved",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/customer_claim_history",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-11-20",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/confidence_rationale",
+          "source_rule_ids": [
+            "COV-01",
+            "ROUTE-02",
+            "EXC-04"
+          ],
+          "interpretation_ids": [
+            "INT-11"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The collision occurred outside the permitted coverage region.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/event_type",
+              "quote": "collision",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/third_party_involved",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/customer_claim_history",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-11-20",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/0",
+          "source_rule_ids": [
+            "ROUTE-02"
+          ],
+          "interpretation_ids": [],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The collision occurred outside the permitted coverage region.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/risk_flags/0",
+          "source_rule_ids": [
+            "ROUTE-02"
+          ],
+          "interpretation_ids": [
+            "INT-07"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The collision occurred outside the permitted coverage region.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/risk_flags/1",
+          "source_rule_ids": [
+            "EXC-04"
+          ],
+          "interpretation_ids": [],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The collision occurred outside the permitted coverage region.",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/recommended_routing",
+          "source_rule_ids": [
+            "ROUTE-02"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12"
+          ],
+          "evidence": []
+        },
+        {
+          "output_pointer": "/initial_coverage_assessment",
+          "source_rule_ids": [
+            "COV-01"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "interpreted_facts": {
+    "claim_id": "SYN-EDGE-GEOGRAPHY-CONFLICT",
+    "interpretation_source": "llm",
+    "event_type": "collision",
+    "event_evidence": [
+      {
+        "source_pointer": "/claim_description",
+        "quote": "The collision occurred outside the permitted coverage region.",
+        "start": null,
+        "end": null
+      }
+    ],
+    "observations": [
+      {
+        "name": "outside_permitted_geography",
+        "value": true,
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The collision occurred outside the permitted coverage region.",
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ]
+  },
+  "policy_result": {
+    "claim_id": "SYN-EDGE-GEOGRAPHY-CONFLICT",
+    "policy": {
+      "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+      "source_policy_version": "assignment-2026-v1",
+      "interpretation_version": "1.0.0",
+      "operational": {
+        "police_report_satisfies_incident_report": true,
+        "theft_damage_photos_required": false,
+        "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+        "third_party_evidence_subject": "third_party_vehicle",
+        "shared_evidence_subject": "both_vehicles",
+        "late_submission_limit_days": 30,
+        "unknown_late_reason_route": "Manual review",
+        "repeated_claims_default_threshold": 3,
+        "history_window_months": 12,
+        "exclude_current_claim": true,
+        "history_anchor": "claim_submitted_date",
+        "route_precedence": [
+          "Rejection review",
+          "Fraud review",
+          "Manual review",
+          "Standard processing"
+        ],
+        "confidence_scores": {
+          "High": 3,
+          "Medium": 2,
+          "Low": 1
+        },
+        "human_final_decision_required": true
+      },
+      "repeated_claims_threshold": 3
+    },
+    "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+    "narrative_interpretation": "llm",
+    "initial_coverage_assessment": "Possibly covered",
+    "recommended_routing": "Manual review",
+    "routing_rule_id": "ROUTE-02",
+    "coverage_rule_ids": [
+      "COV-01"
+    ],
+    "missing_information": [
+      {
+        "code": "clarify_outside_permitted_geography",
+        "message": "Clarify outside permitted geography.",
+        "state": "unknown",
+        "source_rule_ids": [
+          "ROUTE-02"
+        ],
+        "interpretation_ids": [],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The collision occurred outside the permitted coverage region.",
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/outside_permitted_geography",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ],
+    "risk_flags": [
+      {
+        "code": "conflicting_outside_permitted_geography",
+        "message": "Structured and interpreted outside permitted geography conflict.",
+        "state": "conflict",
+        "source_rule_ids": [
+          "ROUTE-02"
+        ],
+        "interpretation_ids": [
+          "INT-07"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The collision occurred outside the permitted coverage region.",
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/outside_permitted_geography",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "code": "potential_geographic_exclusion",
+        "message": "A reported exclusion indicator remains unresolved.",
+        "state": "flag",
+        "source_rule_ids": [
+          "EXC-04"
+        ],
+        "interpretation_ids": [],
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The collision occurred outside the permitted coverage region.",
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ],
+    "matched_exclusion_ids": [],
+    "remarks": [],
+    "filing_delay_days": 2,
+    "prior_claims_12m": 0,
+    "prior_claims_lower_bound": 0,
+    "reasoning_components": [
+      "Initial coverage: Possibly covered; event: collision.",
+      "Structured and interpreted outside permitted geography conflict.",
+      "A reported exclusion indicator remains unresolved.",
+      "Clarify outside permitted geography.",
+      "Recommend Manual review; final decisions remain with a claim officer."
+    ],
+    "human_review_required": true,
+    "ai_generated": false
+  },
+  "calls": [
+    {
+      "stage": "interpret",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 6497.317833011039,
+      "prompt_version": "interpret_ollama_v6",
+      "prompt_sha256": "6d9b29c77e7ecef3460e5e11b78e88dc508f6dc2ee16c051870c2fe94d02dd64",
+      "response_schema_sha256": "64e60cd292652c1e247c7603675c1b083f2be6646d5f96781c47a51f8cb094ba",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2415,
+        "output_tokens": 184,
+        "total_tokens": 2599
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    },
+    {
+      "stage": "explain",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 6487.203458993463,
+      "prompt_version": "explain_v6",
+      "prompt_sha256": "5d91eea901a4349435d9f57b96b310a416c02c19f14243e1653226840fe130cb",
+      "response_schema_sha256": "b0e81d7d1010bd08a0731f8ef42757638836b13f62f7c8b9fd104922b31f4997",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2715,
+        "output_tokens": 134,
+        "total_tokens": 2849
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    }
+  ],
+  "usage_complete": true,
+  "input_sha256": "7eced3fca473fa77672bb811af46f374f37224c07ab954110520d79ddb02c426",
+  "request_timeout_seconds": 120.0,
+  "total_timeout_seconds": 300.0,
+  "max_retries": 1,
+  "max_output_tokens": 4096,
+  "provider_configuration": {
+    "base_url": "http://127.0.0.1:11434",
+    "context_length": 16384,
+    "think": false,
+    "temperature": 0,
+    "reasoning_route_prefix": "application"
+  },
+  "reliability_version": "3.1.0",
+  "max_corrections": 1,
+  "max_provider_requests": 4,
+  "reference_strategy": "application_checked_sources_v2"
+}

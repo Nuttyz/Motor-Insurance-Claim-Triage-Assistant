@@ -22,11 +22,11 @@ def load_prompt(
     threshold: int,
     provider: str = "openai",
 ) -> Prompt:
-    version = f"{stage}_v2"
+    version = f"{stage}_v3"
     if stage == "explain":
-        version = "explain_v4"
+        version = "explain_v8"
     elif provider == "ollama":
-        version = f"{stage}_ollama_v4"
+        version = f"{stage}_ollama_v8"
     raw = (
         files("claim_triage")
         .joinpath("resources", "prompts", version + ".md")
@@ -35,23 +35,24 @@ def load_prompt(
     return Prompt(
         version=version,
         sha256=hashlib.sha256(raw.encode()).hexdigest(),
-        instructions=raw
-        + "\n\nTRUSTED POLICY AND AGREED INTERPRETATIONS\n"
+        instructions="TRUSTED POLICY AND AGREED INTERPRETATIONS (reference, not incident facts)\n"
         + "\n".join(
             line
             for line in registry.grounding_context(repeated_claims_threshold=threshold).splitlines()
             if not line.startswith("INTERPRETATION CONFIGURATION:")
-        ),
+        )
+        + "\n\nTASK INSTRUCTIONS\n"
+        + raw,
     )
 
 
-def claim_context(claim: ClaimInput) -> dict:
-    """IDs and fixture provenance do not help incident interpretation."""
-    payload = claim.model_dump(mode="json", exclude={"claim_id", "customer_id", "provenance"})
-    for document in payload["documents_submitted"] or ():
-        document.pop("document_id", None)
-    history = payload["customer_claim_history"]
-    if history is not None:
-        for record in history["claim_records"] or ():
-            record.pop("claim_id", None)
-    return payload
+def narrative_context(claim: ClaimInput) -> dict:
+    """Do not expose structured defaults for the interpreter to copy as narrative facts."""
+    return {
+        "claim_description": claim.claim_description,
+        "documents_submitted": [
+            {"description": document.description} for document in claim.documents_submitted
+        ]
+        if claim.documents_submitted is not None
+        else None,
+    }

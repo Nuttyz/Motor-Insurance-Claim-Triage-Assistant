@@ -474,14 +474,16 @@ def test_optional_theft_photo_absence_has_no_independent_fraud_penalty():
     "flag,route",
     [
         ("suspicious_pattern", "Fraud review"),
-        ("material_story_inconsistency", "Fraud review"),
-        ("conflicting_information", "Manual review"),
+        ("material_story_inconsistency", "Standard processing"),
+        ("conflicting_information", "Standard processing"),
     ],
 )
-def test_material_suspicion_and_ordinary_conflicts_have_different_routes(flag, route):
+def test_deferred_narrative_labels_cannot_change_routing(flag, route):
     quote = "The incident account contains conflicting descriptions."
     result = checked(base_claim(claim_description=quote), [observation(flag, quote)])
     assert result.recommended_routing == route
+    if flag != "suspicious_pattern":
+        assert flag not in risks(result)
 
 
 def test_severe_weak_evidence_triggers_independently_of_history():

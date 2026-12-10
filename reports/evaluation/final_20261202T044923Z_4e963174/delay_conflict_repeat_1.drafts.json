@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under the policy. However, there is a reported filing delay that conflicts with the supplied dates, raising concerns about potential late submission. The reason for the delay is missing, and the validity of the delay needs to be assessed. This requires further clarification and review.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The coverage is clear for the collision event, but the late submission issue introduces uncertainty. The absence of a valid reason for the delay and the conflicting dates reduce confidence in the assessment, necessitating manual review by an officer."
+      }
+    }
+  ]
+}

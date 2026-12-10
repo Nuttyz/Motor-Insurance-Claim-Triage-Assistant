@@ -6,8 +6,8 @@ from pathlib import Path
 
 import httpx
 import pytest
+from provider_harness import TransportHarness, api_response, run_harness, settings
 from pydantic import ValidationError
-from test_llm import TransportHarness, api_response, run_harness, settings
 
 from claim_triage.facts import ClaimFacts
 from claim_triage.fixtures import load_claim_case
@@ -49,9 +49,7 @@ def test_local_unmentioned_slots_differ_from_explicitly_unresolved_observations(
         LocalObservation(value=None, evidence=evidence)
     slots = dict.fromkeys(LocalObservations.model_fields)
     slots["illegal_racing"] = {"value": "unresolved", "evidence": evidence}
-    draft = LocalInterpretationDraft(
-        event_type=None, event_evidence=[], observations=slots
-    ).common_draft()
+    draft = LocalInterpretationDraft(event=None, observations=slots).common_draft()
     assert len(draft.observations) == 1
     assert draft.observations[0].name == "illegal_racing"
     assert draft.observations[0].value is None
@@ -143,6 +141,108 @@ def test_explicit_absence_of_conflict_is_not_an_invented_positive_finding():
 
     run = production(TransportHarness(2, modify=modify))
     assert run.output.metadata.processing_status == "completed" and len(run.calls) == 2
+
+
+def conflict_draft(result, rationale):
+    return WritingDraft(
+        claim_summary="Reported incident.",
+        reasoning=f"{result.recommended_routing}. {result.initial_coverage_assessment}.",
+        confidence_level="Medium",
+        confidence_score=2,
+        confidence_rationale=rationale,
+    )
+
+
+@pytest.mark.parametrize(
+    "rationale",
+    [
+        "The absence of conflicting information supports this assessment.",
+        "There is an absence of material inconsistencies.",
+        "No conflicting facts are identified.",
+        "The supplied facts are not inconsistent.",
+    ],
+)
+def test_supported_conflict_denials_do_not_trigger_fallback(rationale):
+    claim, facts, result = prepared(2)
+    check_writing(
+        conflict_draft(result, rationale),
+        claim, facts, result, reference_plan(claim, facts, result),
+    )
+
+
+@pytest.mark.parametrize(
+    "rationale",
+    [
+        "The accounts conflict.",
+        "The incident dates contradict each other.",
+        "No conflicting information exists. However, the dates contradict each other.",
+        "The absence of conflicting information is false.",
+        "There is not an absence of conflicting information.",
+        "No conflicting facts exist, but conflicting dates remain.",
+        "No conflicting facts exist and the incident dates are inconsistent.",
+    ],
+)
+def test_negative_wording_cannot_hide_unsupported_conflict_assertions(rationale):
+    claim, facts, result = prepared(2)
+    with pytest.raises(ConsistencyError) as error:
+        check_writing(
+            conflict_draft(result, rationale),
+            claim, facts, result, reference_plan(claim, facts, result),
+        )
+    assert "invented_conflict" in error.value.issues
+
+
+def test_checked_conflict_cannot_be_denied_but_can_be_explained():
+    claim, facts, _ = prepared(2)
+    claim = claim.model_copy(update={"reported_submission_delay_days": 9})
+    result = evaluate_claim(claim, facts=facts)
+    assert any(f.code == "conflicting_submission_delay" for f in result.risk_flags)
+    refs = reference_plan(claim, facts, result)
+    for rationale in (
+        "No conflicting information exists.",
+        "The absence of conflicting information supports this assessment.",
+    ):
+        with pytest.raises(ConsistencyError) as error:
+            check_writing(conflict_draft(result, rationale), claim, facts, result, refs)
+        assert "denied_checked_conflict" in error.value.issues
+    check_writing(
+        conflict_draft(result, "Reported filing delay conflicts with the supplied dates."),
+        claim, facts, result, refs,
+    )
+
+
+def test_actual_rejected_case2_drafts_pass_the_repaired_wording_guard():
+    path = ROOT / "reports/evaluation/final_20261202T073043Z_1aaf1db2"
+    saved = json.loads((path / "case_2_repeat_1.drafts.json").read_text())
+    claim, facts, result = prepared(2)
+    for item in saved["drafts"]:
+        if item["type"] == "WritingDraft":
+            draft = WritingDraft.model_validate(item["parsed_value"])
+            check_writing(draft, claim, facts, result, reference_plan(claim, facts, result))
+
+
+def test_pipeline_discards_deferred_labels_without_losing_active_observations():
+    async def modify(stage, attempt, value, response):
+        if stage == "interpret":
+            value["observations"].extend(
+                {
+                    "name": name,
+                    "value": True,
+                    "evidence": [{
+                        "source_pointer": "/claim_description",
+                        "quote": (
+                            "The customer crashed while participating in an illegal street race."
+                        ),
+                    }],
+                }
+                for name in ("conflicting_information", "material_story_inconsistency")
+            )
+        return api_response(value)
+
+    run = production(TransportHarness(2, modify=modify))
+    assert {o.name for o in run.interpreted_facts.observations} == {"illegal_racing"}
+    assert run.output.recommended_routing == "Rejection review"
+    assert run.output.metadata.processing_status == "completed"
 
 
 def test_interpretation_correction_discards_unvalidated_facts():

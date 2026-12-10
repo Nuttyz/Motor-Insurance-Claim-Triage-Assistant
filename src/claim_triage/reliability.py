@@ -17,7 +17,62 @@ class ConsistencyError(ValueError):
         super().__init__(",".join(self.issues))
 
 
-def explanation_context(claim, result):
+def _conflict_assertions(text):
+    """Recognize bounded English denials without masking other conflict assertions.
+
+    This is a conservative wording guard, not narrative conflict detection or a
+    general semantic classifier. Ambiguous negations remain subject to correction.
+    """
+    mention = r"(?:discrepanc\w*|conflict\w*|inconsisten\w*|contradict\w*)"
+    modifiers = (
+        r"(?:(?:known|material|apparent|identified|unresolved|information|evidence|"
+        r"of|story|incident|narrative|factual|any)\s+){0,5}"
+    )
+    denial = re.compile(
+        rf"\b(?:no|without)\s+{modifiers}{mention}\b|"
+        rf"\b(?:the\s+)?absence of\s+{modifiers}{mention}\b|"
+        r"\bnot\s+inconsistent\b"
+    )
+    positive = negative = False
+    for clause in re.split(
+        r"[.!?;\n]+|\b(?:but|however|yet|although|whereas|nevertheless|except)\b", text
+    ):
+        # Do not treat a denied/uncertain denial as an assertion of no conflict.
+        ambiguous = re.search(
+            r"\b(?:not|never|cannot|can't|false|incorrect|untrue|uncertain|unverified|"
+            r"unconfirmed|unproven|disputed)\b",
+            re.sub(r"\bnot inconsistent\b", "", clause),
+        )
+        matches = list(denial.finditer(clause)) if not ambiguous else []
+        negative |= bool(matches)
+        remaining = denial.sub("", clause) if matches else clause
+        positive |= bool(re.search(rf"\b{mention}\b", remaining))
+    return positive, negative
+
+
+def _has_recorded_conflict(result):
+    return any(
+        f.state == "conflict" or "conflict" in f.code or "inconsisten" in f.code
+        for f in result.risk_flags
+    )
+
+
+def confidence_options(facts, result):
+    conflict = _has_recorded_conflict(result)
+    uncertain = (
+        result.initial_coverage_assessment in {"Possibly covered", "Cannot determine"}
+        or conflict
+        or any(f.state in {"unknown", "inadequate"} for f in result.missing_information)
+        or (facts is not None and any(o.value is None for o in facts.observations))
+    )
+    if uncertain:
+        return ("Medium", "Low")
+    if result.missing_information:
+        return ("High", "Medium")
+    return ("High", "Medium", "Low")
+
+
+def explanation_context(claim, result, facts=None):
     # The rule engine has already assessed inventory/history. Do not ask the writer to
     # reassess unrelated absent documents, raw date intervals, or out-of-window history.
     computed = result.model_dump(
@@ -35,6 +90,20 @@ def explanation_context(claim, result):
         computed[name] = [
             f.model_dump(include={"code", "message", "state"}) for f in getattr(result, name)
         ]
+    computed["confidence_options"] = confidence_options(facts, result)
+    computed["document_inventory_state"] = (
+        "unknown_submission_status" if claim.documents_submitted is None else "provided_inventory"
+    )
+    if any("geograph" in f.code for f in result.risk_flags):
+        observations = {o.name: o.value for o in facts.observations} if facts else {}
+        computed["geography_assessment"] = {
+            "structured_outside_permitted_geography": claim.outside_permitted_geography,
+            "narrative_outside_permitted_geography": observations.get(
+                "outside_permitted_geography"
+            ),
+            "note": "Use these supplied assessments; do not infer missing policy boundaries. "
+            "When they conflict, request reconciliation of the two input sources.",
+        }
     if any(f.code == "repeated_claims" for f in result.risk_flags):
         computed["history_facts"] = {
             "prior_claims_12m": result.prior_claims_12m,
@@ -48,6 +117,13 @@ def explanation_context(claim, result):
         for f in (*result.missing_information, *result.risk_flags)
     ):
         computed["filing_delay_days"] = result.filing_delay_days
+        computed["late_reason_status"] = {
+            "reason_provided": claim.late_submission_reason is not None,
+            "validity": claim.late_reason_validity,
+            "required_wording": "Reason not provided; validity not assessed."
+            if claim.late_submission_reason is None and claim.late_reason_validity == "unknown"
+            else "Use the supplied reason and validity assessment without inventing one.",
+        }
     return {
         "CLAIM_DATA": {"claim_description": claim.claim_description},
         "COMPUTED_POLICY_RESULT": computed,
@@ -71,6 +147,19 @@ def reference_plan(claim, facts, result):
         narrative.extend(facts.event_evidence)
     findings = (*result.missing_information, *result.risk_flags)
     refs = list(narrative)
+    # Completeness and structured coverage need sources even when no gap is flagged.
+    refs.extend(
+        EvidenceReference(source_pointer="/" + name)
+        for name in (
+            "event_type",
+            "outside_permitted_geography",
+            "third_party_involved",
+            "documents_submitted",
+            "customer_claim_history",
+            "incident_date",
+            "claim_submitted_date",
+        )
+    )
     refs.extend(ref for finding in findings for ref in finding.evidence)
     if any("history" in f.code or f.code == "repeated_claims" for f in findings):
         refs.append(EvidenceReference(source_pointer="/claim_submitted_date"))
@@ -110,40 +199,52 @@ def reference_plan(claim, facts, result):
     )
 
 
-def check_writing(draft: WritingDraft, claim, facts, result, references):
-    issues = []
-    text = " ".join((draft.claim_summary, draft.reasoning, draft.confidence_rationale)).casefold()
-    reasoning = draft.reasoning.casefold()
+def _routing_and_reference_issues(all_prose, reasoning, result, allowed_ids):
     if result.recommended_routing.casefold() not in reasoning or any(
-        route.casefold() in text
+        route.casefold() in all_prose
         for route in result.policy.operational.route_precedence
         if route != result.recommended_routing
     ):
-        issues.append("route_prose_mismatch")
+        yield "route_prose_mismatch"
     if re.search(
         r"(?:claim (?:is|has been|will be) (?:approved|rejected|paid)|"
         r"we (?:approve|reject|will pay)|proven fraud|definitely fraudulent|"
         r"automatically (?:approve|reject|pay))",
-        text,
+        all_prose,
     ):
-        issues.append("final_decision_language")
-    allowed_ids = {
-        item for ref in references for item in (*ref.source_rule_ids, *ref.interpretation_ids)
-    }
+        yield "final_decision_language"
     if any(
         code.upper() not in allowed_ids
-        for code in re.findall(r"\b(?:cov|exc|doc|route|int)-\d+\b", text)
+        for code in re.findall(r"\b(?:cov|exc|doc|route|int)-\d+\b", all_prose)
     ):
-        issues.append("unsupported_policy_reference")
-    codes = {f.code for f in (*result.missing_information, *result.risk_flags)}
+        yield "unsupported_policy_reference"
+
+
+def _document_and_geography_issues(all_prose, claim, result, codes, allowed_ids):
     narrative = (claim.claim_description or "").casefold()
     police_relevant = (
         "COV-02" in result.coverage_rule_ids
         or any("police" in code or "incident_report" in code for code in codes)
         or "police" in narrative
     )
-    if "police" in text and not police_relevant:
-        issues.append("unrelated_police_report")
+    if "police" in all_prose and not police_relevant:
+        yield "unrelated_police_report"
+    if claim.documents_submitted is None and re.search(
+        r"\b(?:documents? (?:are|is|were) missing|missing (?:submitted |required )?documents?|"
+        r"absence of (?:submitted |required )?documents?|"
+        r"no documents? (?:were |have been )?submitted)\b",
+        all_prose,
+    ):
+        yield "unknown_inventory_asserted_missing"
+    if (
+        "boundar" not in narrative
+        and "territor" not in narrative
+        and re.search(
+            r"boundar(?:y|ies)|exact permitted territory|permitted territory is not provided",
+            all_prose,
+        )
+    ):
+        yield "unsupported_geography_policy_gap"
     for expression, rule in [
         (r"driving[- ]licen[cs]e", "DOC-02"),
         (r"vehicle registration", "DOC-03"),
@@ -151,67 +252,93 @@ def check_writing(draft: WritingDraft, claim, facts, result, references):
         (r"claim form", "DOC-01"),
     ]:
         if (
-            re.search(expression, text)
+            re.search(expression, all_prose)
             and rule not in allowed_ids
             and not re.search(expression, narrative)
         ):
-            issues.append("unrelated_document_requirement")
-    if "claim is not covered" in text and result.initial_coverage_assessment == "Likely covered":
-        issues.append("coverage_prose_mismatch")
-    if "claim is covered" in text and result.initial_coverage_assessment == "Not covered":
-        issues.append("coverage_prose_mismatch")
+            yield "unrelated_document_requirement"
+
+
+def _coverage_and_waiver_issues(all_prose, result):
+    if (
+        "claim is not covered" in all_prose
+        and result.initial_coverage_assessment == "Likely covered"
+    ):
+        yield "coverage_prose_mismatch"
+    if "claim is covered" in all_prose and result.initial_coverage_assessment == "Not covered":
+        yield "coverage_prose_mismatch"
     if (
         "COV-02" in result.coverage_rule_ids
         and result.remarks
         and re.search(
             r"provide (?:clearer )?(?:damage )?photos|photos are required|"
             r"absence of (?:damage )?photos requires",
-            text,
+            all_prose,
         )
     ):
-        issues.append("waived_photo_requirement")
+        yield "waived_photo_requirement"
+
+
+def _filing_and_history_issues(all_prose, reasoning_and_rationale, claim, codes):
+    reason_assertions = re.sub(
+        r"absence of (?:a )?valid reason (?:may|could|would|does not|cannot)\b[^.]*",
+        "",
+        all_prose,
+    )
     if claim.late_reason_validity == "unknown" and re.search(
-        r"reason (?:is|was) (?:invalid|not valid)|(?:there is|has) no valid reason", text
+        r"reason (?:is|was) (?:invalid|not valid)|(?:there is|has) no valid reason|"
+        r"absence of (?:a )?valid reason",
+        reason_assertions,
     ):
-        issues.append("unknown_reason_asserted_invalid")
+        yield "unknown_reason_asserted_invalid"
     history_relevant = any("history" in code or code == "repeated_claims" for code in codes)
     if (
         re.search(
             r"prior claims?|previous claims?|claim history|repeated claims?",
-            reasoning + " " + draft.confidence_rationale.casefold(),
+            reasoning_and_rationale,
         )
         and not history_relevant
     ):
-        issues.append("unrelated_history")
+        yield "unrelated_history"
     if re.search(
-        r"late[- ](?:submission )?reason|reason for (?:late|delay)|late submission reason", text
+        r"late[- ](?:submission )?reason|reason for (?:late|delay)|late submission reason",
+        all_prose,
     ) and not any("late" in code or "filing" in code for code in codes):
-        issues.append("unrelated_late_reason")
-    conflict = any(f.state == "conflict" or "inconsisten" in f.code for f in result.risk_flags)
-    # Explicit absence ("no conflicting facts") is not an invented positive finding.
-    conflict_text = re.sub(
-        r"\b(?:no|without)\s+(?:(?:known|material|apparent|identified|unresolved|"
-        r"information|evidence|of)\s+){0,3}"
-        r"(?:discrepanc\w*|conflict\w*|inconsisten\w*)\b|\bnot\s+inconsistent\b",
-        "",
-        text,
-    )
-    if re.search(r"discrepanc|conflict|inconsisten", conflict_text) and not conflict:
+        yield "unrelated_late_reason"
+
+
+def check_writing(draft: WritingDraft, claim, facts, result, references):
+    all_prose = ". ".join(
+        (draft.claim_summary, draft.reasoning, draft.confidence_rationale)
+    ).casefold()
+    reasoning = draft.reasoning.casefold()
+    reasoning_and_rationale = reasoning + " " + draft.confidence_rationale.casefold()
+    allowed_ids = {
+        item for ref in references for item in (*ref.source_rule_ids, *ref.interpretation_ids)
+    }
+    codes = {f.code for f in (*result.missing_information, *result.risk_flags)}
+
+    # Preserve issue order: the correction request sends these codes back to the provider.
+    issues = list(_routing_and_reference_issues(all_prose, reasoning, result, allowed_ids))
+    issues.extend(_document_and_geography_issues(all_prose, claim, result, codes, allowed_ids))
+    issues.extend(_coverage_and_waiver_issues(all_prose, result))
+    issues.extend(_filing_and_history_issues(all_prose, reasoning_and_rationale, claim, codes))
+
+    conflict = _has_recorded_conflict(result)
+    asserted_conflict, denied_conflict = _conflict_assertions(all_prose)
+    if asserted_conflict and not conflict:
         issues.append("invented_conflict")
-    uncertain = (
-        result.initial_coverage_assessment in {"Possibly covered", "Cannot determine"}
-        or conflict
-        or any(f.state in {"unknown", "inadequate"} for f in result.missing_information)
-        or (facts is not None and any(o.value is None for o in facts.observations))
-    )
-    if draft.confidence_level == "High" and uncertain:
+    if denied_conflict and conflict:
+        issues.append("denied_checked_conflict")
+    options = confidence_options(facts, result)
+    if draft.confidence_level == "High" and "High" not in options:
         issues.append("unsupported_high_confidence")
-    if draft.confidence_level == "Low" and result.missing_information and not uncertain:
+    if draft.confidence_level == "Low" and "Low" not in options:
         issues.append("unsupported_document_confidence_penalty")
     if "repeated_claims" in codes and result.prior_claims_12m is not None:
-        for match in re.finditer(r"\b(\d+) (?:prior |previous )?claims?\b", text):
+        for match in re.finditer(r"\b(\d+) (?:prior |previous )?claims?\b", all_prose):
             if (
-                "threshold" not in text[max(0, match.start() - 35) : match.start()]
+                "threshold" not in all_prose[max(0, match.start() - 35) : match.start()]
                 and int(match[1]) != result.prior_claims_12m
             ):
                 issues.append("history_count_mismatch")

@@ -1,0 +1,158 @@
+{
+  "step": 12,
+  "date": "2026-12-02",
+  "scope": "Documentation checks in the existing locked environment; not a fresh empty-environment install or new model evaluation",
+  "environment": {
+    "python": "3.13.9",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "packages": {
+    "pydantic": "2.14.4",
+    "pydantic-settings": "2.16.3",
+    "streamlit": "1.67.0",
+    "httpx": "0.29.0",
+    "openai": "2.54.0",
+    "pandas": "3.1.2",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "build": "1.6.1",
+    "hatchling": "1.33.0"
+  },
+  "offline_commands": [
+    {
+      "command": ".venv/bin/python -m claim_triage check-setup --require-api-config",
+      "exit_code": 0,
+      "stdout_sha256": "51968b038ae13948d2beb13cc3d4684a9465e991e7a53bc19bfb6975fa6315da"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage check-policy",
+      "exit_code": 0,
+      "stdout_sha256": "4f13551866381b5665c7ef2ea98d27b30246e9329670af996314a9418299317b"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage check-scenarios",
+      "exit_code": 0,
+      "stdout_sha256": "086906c1f12daf43418c8b9042cd9caf2205208a25e66f1c1ff3a4d705ad9266"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage validate-claim data/cases/case_1.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage validate-claim data/cases/case_2.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage validate-claim data/cases/case_3.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage validate-claim data/cases/case_4.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage validate-claim data/cases/case_5.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage validate-claim data/edge_cases/standard.json",
+      "exit_code": 0,
+      "stdout_sha256": "42694f8350be30886771cd70f1697150247d3853110d5c1d49773d6493c28999"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage show-schema input",
+      "exit_code": 0,
+      "stdout_sha256": "026e021de1f05ea6f76e4696708a00340e50fd7c3a5caf2431b97e65bc564fd0"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage show-schema assessment",
+      "exit_code": 0,
+      "stdout_sha256": "5f51226be404f3d264f33f6c3581c7516981a452668da8345659d15f3c846282"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage show-schema output",
+      "exit_code": 0,
+      "stdout_sha256": "a0b6ebd1c77db75f8e1741543f6ca69a909f681543add92feb18118f288a8731"
+    },
+    {
+      "command": ".venv/bin/python -m claim_triage triage --help",
+      "exit_code": 0,
+      "stdout_sha256": "ece320370012835a9dd28041afdf1836655e0637743ce7bae2edaa19dbbe2835"
+    },
+    {
+      "command": ".venv/bin/python -m streamlit version",
+      "exit_code": 0,
+      "stdout_sha256": "4bb98d9620a657db4a09af343570590b13723558cdfb0ff6f4ef694e1c0c3d52"
+    },
+    {
+      "command": ".venv/bin/python evaluation/run_evaluation.py --suite all",
+      "exit_code": 0,
+      "stdout_sha256": "6dbc0702a3b9e028f0e25a4b2b779b5bc662d00afa795b4990241932372c071c"
+    },
+    {
+      "command": ".venv/bin/python evaluation/build_results_report.py --check",
+      "exit_code": 0,
+      "stdout_sha256": "4ec5f4b8c47957a31a210ad97434edec721385b3791b98b230108182533c696e"
+    },
+    {
+      "command": ".venv/bin/python -m pip check",
+      "exit_code": 0,
+      "stdout_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    }
+  ],
+  "actual_generation_requests": 0,
+  "paid_provider_requests": 0,
+  "private_environment_modified": false,
+  "runtime_services_modified": false,
+  "clean_install_and_final_archive_pending_step": 14,
+  "design_pdf_pending_step": 13,
+  "installed_locked_dependencies_match": 62,
+  "documentation_local_links": {
+    "checked": 108,
+    "broken": 0,
+    "markdown_files": 14
+  },
+  "local_example_matches_evaluated_settings": true,
+  "unpacked_source_offline_commands_passed": 6,
+  "unpacked_source_reuses_installed_dependencies": true,
+  "unpacked_source_uses_copied_key_free_example": true,
+  "source_documentation_included": true,
+  "source_and_wheel_build": true,
+  "private_files_and_configured_credential_excluded": true,
+  "copy_command_preserves_existing_config": true,
+  "latest_full_offline_suite": {
+    "passed": 368,
+    "verified_in_step": 11,
+    "rerun_for_documentation_only": false
+  },
+  "lint": true,
+  "format": true,
+  "startup_script_syntax_valid": true,
+  "frozen_results_report_fresh": true,
+  "documentation_sha256": {
+    "README.md": "353ce6c0255a764b12ee2784811d7ca352c795b040fb1918e89ea215508395f0",
+    "TODO.md": "ae7ee6d4e2f69f445c36764185b6073619a7194efce97be410c3f81cec6e04af",
+    "pyproject.toml": "d787cd19b2e84e2550aa813614708774f5687a3e4152d03cb51e60f3fd56f386",
+    ".env.example": "cfed38b6c4934042889953acd75948705a319849162eb7e5316222e7d09b40d0",
+    "prompts/README.md": "595276d5384a05237d49fcca6b28647e4b3b6ad3df9d8da3bc9e788575614980",
+    "docs/assumptions.md": "d3f4c6b9f196e1752ccb062b8c37bdf1897772c7972adb0fd8a5f3858905c47d",
+    "docs/cli.md": "ded409471461a2708bdf9e04404b408f7ff2c004387b310ce14aa7d799e3fd7c",
+    "docs/data_contracts.md": "b43ebec5398f492c52af83ab8b4dcf9ffed2d8ce8b51804dab92b9ba7d186f02",
+    "docs/evaluation.md": "2d00aecf471ed7e34a9d8c53dba2756d0918c6d75c35cee813f5d37dde804971",
+    "docs/limitations.md": "5c44b58b0dd09d6076d64c9cc5cba982018bcd5c20b802fe07cee0551e8e4f6a",
+    "docs/llm_integration.md": "fb27844bcc457071c140d976ea99ffe01f4045753e685a555b2575f1064e757a",
+    "docs/local_ai.md": "6f52460dda6543b3b5d5b39da9b2595fa3b907b0a845485f3dffcadb78dabf39",
+    "docs/policy_checks.md": "bb13136421477c1930f78a1f08d18255d05f14b9e6d7e4d3416aba75616c2b68",
+    "docs/reliability.md": "87bbed33deb8fa15072613046f184e45892db180c3399ef9a00d0111129a5e47",
+    "docs/scenarios.md": "ffa7973a36804d847c1a03ded4c43978797c2bd1ff99a7124461f5dac9f624cd",
+    "docs/streamlit.md": "f2436f06522f033622f911317331abd787ff5e49530c5ce3c3ce0f3c020d2a73",
+    "docs/submission_guide.md": "bfc4916b1362cca2a3504c1d280d20c205913acdd2088f0c71a9a5c0a416cfcf"
+  },
+  "verification_note": "Existing locked dependencies reused; zero model calls. Last full 368-test suite was step 11. Empty-environment installation and final submission archive remain step 14."
+}

@@ -1,0 +1,45 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic data, not accepted final output. Match against call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "third_party_involved",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer's parked vehicle was hit by another car at a shopping mall.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer's parked vehicle was hit by another car at a shopping mall.",
+        "reasoning": "Initial coverage: Likely covered; event: collision. Provide third-party contact information. Provide third-party vehicle damage evidence. Recommend Manual review; final decisions remain with a claim officer.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "Material uncertainty due to missing third-party contact information and damage evidence, which are required for complete assessment under the policy rules and agreed interpretations. Missing information does not establish fraud but necessitates further officer review for final determination."
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "case_id": "explicit_denial",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "0fdbcd6242af4c572ccf2d2fc63102341257fccf17e2896b3696429752c69673",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": false,
+    "expected_event": "collision",
+    "observed_event": "collision",
+    "expected_observations": {
+      "illegal_racing": false
+    },
+    "observed_observations": {},
+    "completed": true,
+    "targeted_pass": false,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Standard processing",
+  "confidence": "High",
+  "run_id": "ee7ab909-30d8-49d9-9fd2-36a1718ff1c2",
+  "latency_ms": 17227.144042000873,
+  "generation_requests": 3,
+  "usage": {
+    "input_tokens": 7905,
+    "output_tokens": 395,
+    "total_tokens": 8300
+  },
+  "corrections": 1,
+  "issues": [
+    [
+      "invented_conflict"
+    ]
+  ],
+  "run_file": "explicit_denial_repeat_1.run.json",
+  "input_file": "explicit_denial_repeat_1.input.json",
+  "drafts_file": "explicit_denial_repeat_1.drafts.json"
+}

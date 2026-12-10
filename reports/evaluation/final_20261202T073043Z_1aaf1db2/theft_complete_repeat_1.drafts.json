@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "theft",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported that the vehicle was stolen from a condominium parking area.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported that the vehicle was stolen from a condominium parking area.",
+        "reasoning": "Standard processing. The event is classified as theft, which is covered under the policy. The theft damage photos are waived as per the agreed prototype interpretation, and no other missing documents are identified. The claim is routed for standard processing as there are no exclusions or risk flags identified.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The event type (theft) is clearly covered, and the waived photo requirement is explicitly supported by the prototype interpretation. No missing documents or risk flags are present, allowing for a high confidence assessment in the coverage determination and routing decision."
+      }
+    }
+  ]
+}

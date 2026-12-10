@@ -1,0 +1,406 @@
+{
+  "output": {
+    "claim_summary": "The customer reported that the vehicle was stolen from a condominium parking area.",
+    "initial_coverage_assessment": "Likely covered",
+    "missing_information": [
+      "Provide police report."
+    ],
+    "risk_flags": [],
+    "recommended_routing": "Manual review",
+    "reasoning": "Manual review. The event is classified as theft, which is covered under the policy. However, a police report is required, and damage photos are waived for this theft scenario. The claim requires manual review due to incomplete documentation.",
+    "confidence_level": "Medium",
+    "confidence_score": 2,
+    "confidence_rationale": "The theft event is clearly covered, but the absence of a police report introduces uncertainty. The waiver of damage photos does not affect the need for a police report. The claim is routed for manual review due to incomplete documentation, and the confidence is medium due to the missing police report.",
+    "remarks": [
+      "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation."
+    ],
+    "metadata": {
+      "contract_version": "1.0.0",
+      "claim_id": "SYN-CASE-003",
+      "run_id": "e59b3220-e782-4896-a8a4-35a756797624",
+      "generated_at": "2026-12-02T04:56:07.743974Z",
+      "policy": {
+        "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+        "source_policy_version": "assignment-2026-v1",
+        "interpretation_version": "1.0.0",
+        "operational": {
+          "police_report_satisfies_incident_report": true,
+          "theft_damage_photos_required": false,
+          "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+          "third_party_evidence_subject": "third_party_vehicle",
+          "shared_evidence_subject": "both_vehicles",
+          "late_submission_limit_days": 30,
+          "unknown_late_reason_route": "Manual review",
+          "repeated_claims_default_threshold": 3,
+          "history_window_months": 12,
+          "exclude_current_claim": true,
+          "history_anchor": "claim_submitted_date",
+          "route_precedence": [
+            "Rejection review",
+            "Fraud review",
+            "Manual review",
+            "Standard processing"
+          ],
+          "confidence_scores": {
+            "High": 3,
+            "Medium": 2,
+            "Low": 1
+          },
+          "human_final_decision_required": true
+        },
+        "repeated_claims_threshold": 3
+      },
+      "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+      "processing_status": "completed",
+      "generation_mode": "live_llm",
+      "provider": "ollama",
+      "model_name": "qwen3:8b",
+      "prompt_version": "interpret_ollama_v5@0369bcb2f64a21f168edf61346af039a4a45e2b935336c416d3d71c214319be8/explain_v5@3fc6c7a7b0e790ab6432a3b060d85af350fdde98af35d504a1c074fb1c4b5cd5",
+      "provider_requests": 2,
+      "latency_ms": 12297.991458995966,
+      "usage": {
+        "input_tokens": 4940,
+        "output_tokens": 283,
+        "total_tokens": 5223
+      },
+      "prior_claims_12m": 0,
+      "fallback_reason": null,
+      "replayed_from_run_id": null,
+      "human_review_required": true,
+      "references": [
+        {
+          "output_pointer": "/claim_summary",
+          "source_rule_ids": [
+            "COV-02"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported that the vehicle was stolen from a condominium parking area.",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/reasoning",
+          "source_rule_ids": [
+            "COV-02",
+            "ROUTE-02",
+            "DOC-06"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12",
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported that the vehicle was stolen from a condominium parking area.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/event_type",
+              "quote": "theft",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/third_party_involved",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/customer_claim_history",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-11-20",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/confidence_rationale",
+          "source_rule_ids": [
+            "COV-02",
+            "ROUTE-02",
+            "DOC-06"
+          ],
+          "interpretation_ids": [
+            "INT-11"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported that the vehicle was stolen from a condominium parking area.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/event_type",
+              "quote": "theft",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/outside_permitted_geography",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/third_party_involved",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/customer_claim_history",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-11-20",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/0",
+          "source_rule_ids": [
+            "DOC-06"
+          ],
+          "interpretation_ids": [
+            "INT-10"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/documents_submitted",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/recommended_routing",
+          "source_rule_ids": [
+            "ROUTE-02"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12"
+          ],
+          "evidence": []
+        },
+        {
+          "output_pointer": "/initial_coverage_assessment",
+          "source_rule_ids": [
+            "COV-02"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "interpreted_facts": {
+    "claim_id": "SYN-CASE-003",
+    "interpretation_source": "llm",
+    "event_type": "theft",
+    "event_evidence": [
+      {
+        "source_pointer": "/claim_description",
+        "quote": "The customer reported that the vehicle was stolen from a condominium parking area.",
+        "start": null,
+        "end": null
+      }
+    ],
+    "observations": []
+  },
+  "policy_result": {
+    "claim_id": "SYN-CASE-003",
+    "policy": {
+      "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+      "source_policy_version": "assignment-2026-v1",
+      "interpretation_version": "1.0.0",
+      "operational": {
+        "police_report_satisfies_incident_report": true,
+        "theft_damage_photos_required": false,
+        "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+        "third_party_evidence_subject": "third_party_vehicle",
+        "shared_evidence_subject": "both_vehicles",
+        "late_submission_limit_days": 30,
+        "unknown_late_reason_route": "Manual review",
+        "repeated_claims_default_threshold": 3,
+        "history_window_months": 12,
+        "exclude_current_claim": true,
+        "history_anchor": "claim_submitted_date",
+        "route_precedence": [
+          "Rejection review",
+          "Fraud review",
+          "Manual review",
+          "Standard processing"
+        ],
+        "confidence_scores": {
+          "High": 3,
+          "Medium": 2,
+          "Low": 1
+        },
+        "human_final_decision_required": true
+      },
+      "repeated_claims_threshold": 3
+    },
+    "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+    "narrative_interpretation": "llm",
+    "initial_coverage_assessment": "Likely covered",
+    "recommended_routing": "Manual review",
+    "routing_rule_id": "ROUTE-02",
+    "coverage_rule_ids": [
+      "COV-02"
+    ],
+    "missing_information": [
+      {
+        "code": "police_report",
+        "message": "Provide police report.",
+        "state": "missing",
+        "source_rule_ids": [
+          "DOC-06"
+        ],
+        "interpretation_ids": [
+          "INT-10"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/documents_submitted",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ],
+    "risk_flags": [],
+    "matched_exclusion_ids": [],
+    "remarks": [
+      "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation."
+    ],
+    "filing_delay_days": 2,
+    "prior_claims_12m": 0,
+    "prior_claims_lower_bound": 0,
+    "reasoning_components": [
+      "Initial coverage: Likely covered; event: theft.",
+      "Provide police report.",
+      "Recommend Manual review; final decisions remain with a claim officer."
+    ],
+    "human_review_required": true,
+    "ai_generated": false
+  },
+  "calls": [
+    {
+      "stage": "interpret",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 6176.430375009659,
+      "prompt_version": "interpret_ollama_v5",
+      "prompt_sha256": "0369bcb2f64a21f168edf61346af039a4a45e2b935336c416d3d71c214319be8",
+      "response_schema_sha256": "00e735987eb19ead9bf79b2f15a46138c14de59307f7fa444ab379cdc63e2617",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2480,
+        "output_tokens": 141,
+        "total_tokens": 2621
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    },
+    {
+      "stage": "explain",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 6120.572874991922,
+      "prompt_version": "explain_v5",
+      "prompt_sha256": "3fc6c7a7b0e790ab6432a3b060d85af350fdde98af35d504a1c074fb1c4b5cd5",
+      "response_schema_sha256": "fd8bd7aed7197989972a227dcd8164ad2b281a42bb6fee31e7dcd73152786deb",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2460,
+        "output_tokens": 142,
+        "total_tokens": 2602
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    }
+  ],
+  "usage_complete": true,
+  "input_sha256": "04a95566e53f74a1df7930d8c4c98390c8bb0d5877bd2892a9aeb62b27b58806",
+  "request_timeout_seconds": 120.0,
+  "total_timeout_seconds": 300.0,
+  "max_retries": 1,
+  "max_output_tokens": 4096,
+  "provider_configuration": {
+    "base_url": "http://127.0.0.1:11434",
+    "context_length": 16384,
+    "think": false,
+    "temperature": 0,
+    "reasoning_route_prefix": "application"
+  },
+  "reliability_version": "3.0.0",
+  "max_corrections": 1,
+  "max_provider_requests": 4,
+  "reference_strategy": "application_checked_sources_v2"
+}

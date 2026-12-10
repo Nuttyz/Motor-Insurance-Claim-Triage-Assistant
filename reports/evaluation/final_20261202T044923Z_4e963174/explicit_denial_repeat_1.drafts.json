@@ -1,0 +1,45 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A collision with a wall damaged the vehicle. The driver was not racing.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "illegal_racing",
+            "value": false,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "A collision with a wall damaged the vehicle. The driver was not racing.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A collision with a wall damaged the vehicle. The driver was not racing.",
+        "reasoning": "Standard processing. The event is classified as an accidental collision, which is covered under the policy. No exclusions apply based on the provided information. The claim is recommended for standard processing as there are no risk flags or missing documents that require further investigation.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The event type (collision) is clearly covered, and there are no conflicting or missing details that would affect the coverage assessment. The absence of any exclusion factors supports a high confidence level in the initial coverage determination."
+      }
+    }
+  ]
+}

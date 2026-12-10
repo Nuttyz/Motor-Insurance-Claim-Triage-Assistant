@@ -1,0 +1,45 @@
+{
+  "case_id": "story_conflict",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "85a0250063f7566cb258b5557e19440773c4c4c3b51af48d7e09fc56a8919d48",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": null,
+    "observed_event": null,
+    "expected_observations": {
+      "conflicting_information": true
+    },
+    "observed_observations": {
+      "conflicting_information": true
+    },
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Manual review",
+  "confidence": "Medium",
+  "run_id": "f95bac55-f68d-4246-8b5a-416bcbcfd6c3",
+  "latency_ms": 12245.350750003126,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 5280,
+    "output_tokens": 286,
+    "total_tokens": 5566
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "story_conflict_repeat_1.run.json",
+  "input_file": "story_conflict_repeat_1.input.json",
+  "drafts_file": "story_conflict_repeat_1.drafts.json"
+}

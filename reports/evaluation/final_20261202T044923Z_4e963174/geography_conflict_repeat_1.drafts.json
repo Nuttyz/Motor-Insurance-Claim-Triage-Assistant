@@ -1,0 +1,45 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The collision occurred outside the permitted coverage region.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "outside_permitted_geography",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The collision occurred outside the permitted coverage region.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A collision occurred outside the permitted coverage region.",
+        "reasoning": "Manual review. The event is classified as a collision, which is covered under COV-01. However, the incident occurred outside the permitted geographic coverage, which is an exclusion under EXC-04. The policy does not provide explicit boundaries for the permitted territory, so the exclusion status remains unresolved. A conflict exists between the reported event location and the permitted coverage, triggering a risk flag. Further clarification is required to determine if the exclusion applies.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The exclusion status for geographic coverage is unresolved due to lack of explicit boundaries in the policy. The event type is clear, but the geographic exclusion remains uncertain without additional information. This leads to a medium confidence level in the coverage assessment due to the unresolved conflict and need for clarification."
+      }
+    }
+  ]
+}

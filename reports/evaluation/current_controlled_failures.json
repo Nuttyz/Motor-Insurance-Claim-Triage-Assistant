@@ -1,0 +1,62 @@
+{
+  "actual_generation": false,
+  "passed": 4,
+  "total": 4,
+  "checks": [
+    {
+      "file": "reports/evaluation/current_unavailable_1.run.json",
+      "sha256": "a418e8f62b1a64fcd9cd285e9061ae9b5838f4b9595eceefe2caed08a0bd2b8b",
+      "exit_code": 5,
+      "generation_requests": 0,
+      "reason": "local_runtime_unavailable"
+    },
+    {
+      "file": "reports/evaluation/current_unavailable_2.run.json",
+      "sha256": "90c80d4465785b1e578eed82c1e6cbb7f1f474cdabe7409bd1f0c2684d4e8c2e",
+      "exit_code": 5,
+      "generation_requests": 0,
+      "reason": "local_runtime_unavailable"
+    },
+    {
+      "file": "reports/evaluation/current_unavailable_3.run.json",
+      "sha256": "2d3220c03433ae4a04c2b5ec8e6b06772734461e9de41a4d05da536da5b4f97d",
+      "exit_code": 5,
+      "generation_requests": 0,
+      "reason": "local_runtime_unavailable"
+    },
+    {
+      "file": "reports/evaluation/current_context.run.json",
+      "sha256": "d63b8f8f275f6f9bb4cec122314c09c096dbc26998f9e31d0f8e235229412084",
+      "exit_code": 5,
+      "generation_requests": 0,
+      "reason": "interpret:context_budget_exceeded"
+    }
+  ],
+  "source_sha256": {
+    "src/claim_triage/config.py": "4357afed6e065e21e2bb98806ffc09d3aaf32d717fa8286bd963db9ec79641fa",
+    "src/claim_triage/facts.py": "b71158a29e589df01ed66a57e756d35ff67256131292a3dad254dea4bfdc8a83",
+    "src/claim_triage/llm_contracts.py": "2441adeca1bb6cce1a007a171fed3709761deb79682ee82102931493eaaad596",
+    "src/claim_triage/ollama_provider.py": "2c73545e60a2e97e20f0f2943681f202c25d8b372fa1d98d93c32c92f564fc8a",
+    "src/claim_triage/policy.py": "584e00db9e4af9c55f0f8c567a19053052f1bd342615dad9849fc8d56f4ff9ab",
+    "src/claim_triage/prompting.py": "703aabf1d1274aeab5a3d21d6760c82adf58f91beeee6e28f1e663c973746025",
+    "src/claim_triage/provider.py": "7de3157b83f5cc66a8dff3e5f06ec4f89510dbb48d4aada6353266cd39c7680b",
+    "src/claim_triage/reliability.py": "369ec9a1590cd4f34be8a0ed476854830a2fe9d6027dc4bd440a7cee3a91291f",
+    "src/claim_triage/rules.py": "8473f813a2a6418c2553ed8e7ba8c0470dada98cd9d3d6bd7b70461e1e8d48fb",
+    "src/claim_triage/schemas.py": "eacf1da4bf6ea770ac8c58a2b3097bb6c7c41f5d0b9e7610556f6aaa9c9ebfa8",
+    "src/claim_triage/service.py": "e9d584eb17ee43fef4ac0abaa7202c19ec5229f9750eda15756699c00a755508",
+    "src/claim_triage/resources/prompts/explain_ollama_v3.md": "dc8743ee6b17e4acbf58e1be0af8f87859aa8f2c2d36a378c876babec2a43f2d",
+    "src/claim_triage/resources/prompts/explain_v1.md": "79bcfacb33fcc712465872cb229d5cd22a08a1e0e8e4d867a5c9c7aa024e454a",
+    "src/claim_triage/resources/prompts/explain_v2.md": "9659a8ef1f672b5e329aabcad309e226ac1e8f9f9d0db9ac831f6d6d00ef92df",
+    "src/claim_triage/resources/prompts/explain_v4.md": "471a903b185188fa334bc2a8d83381b435389dedcd4c09cfb8856050135a7259",
+    "src/claim_triage/resources/prompts/explain_v5.md": "ec59188d5c7a62b0213b139079971ab3d333a85699a2981020e3398999817ded",
+    "src/claim_triage/resources/prompts/explain_v6.md": "e34907dd892e3a49750ab2ec17add8949ef939b572816ee93bf291958e5ed26d",
+    "src/claim_triage/resources/prompts/explain_v7.md": "5671e3cf24bda029ce48f1e9a1e8c1897cca5ccd744ee010926b6be00b9d7bcf",
+    "src/claim_triage/resources/prompts/interpret_ollama_v3.md": "738378603290b7c376e220b4407f1e8a719389ef2b1b6d750921b4d1dae55105",
+    "src/claim_triage/resources/prompts/interpret_ollama_v4.md": "8e7afa047cee3bbb923021a3368c02333abfbb44b08cc2c3424a15489328a571",
+    "src/claim_triage/resources/prompts/interpret_ollama_v5.md": "5d1cae6260652ef1e2bc1f6a0f06e4d5d67eb4c08f8d6f3323f722abf1270dcd",
+    "src/claim_triage/resources/prompts/interpret_ollama_v6.md": "cfbb525c013528aba07911ce7f2f8ebcfe79c9a0c80df3221c427940ca9c80f2",
+    "src/claim_triage/resources/prompts/interpret_ollama_v7.md": "23aaa70a8e7412c1b5eabafb83312af948206c97bfcd1762f4d629f689fb5045",
+    "src/claim_triage/resources/prompts/interpret_v1.md": "5e65074d67334feaf0867957c9a658d442807ad0c466771511aceb6bc461e7d9",
+    "src/claim_triage/resources/prompts/interpret_v2.md": "c35077c7b6ad6c72af4186beaae323765beed8dc6a8815e30d10f9c68d8593f6"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "severe_damage",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported severe front-end damage but provided only one unclear photo.",
+        "reasoning": "Fraud review. The initial coverage assessment is likely covered under accidental collision (COV-01). However, the severe damage has weak submitted/required damage evidence, which triggers a risk flag. The customer is requested to provide clearer damage photos. The recommendation is for Fraud review due to the weak evidence and severe damage.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The assessment is based on the provided unclear photo and the severity of the damage, which indicates weak evidence. The recommendation for Fraud review is supported by the inadequate damage evidence, but the final decision remains with the claim officer."
+      }
+    }
+  ]
+}

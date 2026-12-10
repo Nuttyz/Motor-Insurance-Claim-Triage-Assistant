@@ -1,0 +1,41 @@
+{
+  "case_id": "unknown_event",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "1fed7d5bda7c2e9821ee819babcf1945c24b16586759334322f01978898fbcca",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": null,
+    "observed_event": null,
+    "expected_observations": {},
+    "observed_observations": {},
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Manual review",
+  "confidence": "Low",
+  "run_id": "124cb0a9-7774-4671-8678-c30c6aa3205d",
+  "latency_ms": 10669.238207992748,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 4918,
+    "output_tokens": 223,
+    "total_tokens": 5141
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "unknown_event_repeat_1.run.json",
+  "input_file": "unknown_event_repeat_1.input.json",
+  "drafts_file": "unknown_event_repeat_1.drafts.json"
+}

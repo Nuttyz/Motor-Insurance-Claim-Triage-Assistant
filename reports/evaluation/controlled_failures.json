@@ -1,0 +1,95 @@
+{
+  "artifact_kind": "controlled_local_failure_checks",
+  "actual_model_generation": false,
+  "checks": [
+    {
+      "case": "controlled_unavailable_1",
+      "mode": "actual_controlled_connector_check",
+      "actual_generation": false,
+      "exit_code": 5,
+      "fallback_reason": "local_runtime_unavailable",
+      "generation_requests": 0,
+      "usage": null,
+      "artifacts": [
+        {
+          "path": "reports/evaluation/controlled_unavailable_1.result.json",
+          "sha256": "907e7eb33132f5474c88fa7b8e4ac2e27e8931f51a06a553b679ee66fc1cc0a3"
+        },
+        {
+          "path": "reports/evaluation/controlled_unavailable_1.run.json",
+          "sha256": "eec498afcaf2398c1595741ecf34ca31ac186e71e09e93aa65763cd8985fedef"
+        }
+      ]
+    },
+    {
+      "case": "controlled_unavailable_2",
+      "mode": "actual_controlled_connector_check",
+      "actual_generation": false,
+      "exit_code": 5,
+      "fallback_reason": "local_runtime_unavailable",
+      "generation_requests": 0,
+      "usage": null,
+      "artifacts": [
+        {
+          "path": "reports/evaluation/controlled_unavailable_2.result.json",
+          "sha256": "c9e2cfd12116d50582c916b005d053c992b20ced1742a86feeed658fdede79cf"
+        },
+        {
+          "path": "reports/evaluation/controlled_unavailable_2.run.json",
+          "sha256": "0d2483eb5d1911576d2a6402655d018ba81f077d94a33598237ece64d6f09384"
+        }
+      ]
+    },
+    {
+      "case": "controlled_unavailable_3",
+      "mode": "actual_controlled_connector_check",
+      "actual_generation": false,
+      "exit_code": 5,
+      "fallback_reason": "local_runtime_unavailable",
+      "generation_requests": 0,
+      "usage": null,
+      "artifacts": [
+        {
+          "path": "reports/evaluation/controlled_unavailable_3.result.json",
+          "sha256": "55c0d0e5d3b8c53ef62b042701b1ac92473507e685b07735abf438cbd3bfdd12"
+        },
+        {
+          "path": "reports/evaluation/controlled_unavailable_3.run.json",
+          "sha256": "3b320dc8aa16910d37216d4f84c3303dfb7c7edf033447f1f871fdbcd51936dc"
+        }
+      ]
+    },
+    {
+      "case": "controlled_context",
+      "mode": "actual_controlled_connector_check",
+      "actual_generation": false,
+      "exit_code": 5,
+      "fallback_reason": "interpret:context_budget_exceeded",
+      "generation_requests": 0,
+      "usage": null,
+      "artifacts": [
+        {
+          "path": "reports/evaluation/controlled_context.result.json",
+          "sha256": "0906583ae7fffbeed797b45ce776c2c47dfd2fac2594c16c299466df32eadc7d"
+        },
+        {
+          "path": "reports/evaluation/controlled_context.run.json",
+          "sha256": "0ada4a89efbfc83ca345f2a66c3af65d7e6fdb1baa7c20e0b4b6a530a3dca234"
+        }
+      ]
+    },
+    {
+      "case": "missing_model",
+      "mode": "observed_actual_CLI_invocation",
+      "actual_generation": false,
+      "exit_code": 3,
+      "error": "local_model_not_found",
+      "generation_requests": 0,
+      "result_exported": false,
+      "command": "python -m claim_triage triage --case data/edge_cases/standard.json --env-file reports/local/step10_missing_model.env"
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "note": "Inventory/connection checks may use local HTTP; no model generation was attempted. Temporary configs did not alter the main .env or stop the running server."
+}

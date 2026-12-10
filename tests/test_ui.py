@@ -7,9 +7,9 @@ from pathlib import Path
 import httpx
 import pytest
 import streamlit as st
+from provider_harness import SECRET
 from pydantic import BaseModel
 from streamlit.testing.v1 import AppTest
-from test_triage_cli import SECRET
 
 from claim_triage import ui
 from claim_triage.config import Settings
@@ -25,7 +25,6 @@ from claim_triage.ui_support import (
 )
 
 ROOT = Path(__file__).parents[1]
-pytest_plugins = ["test_triage_cli"]
 
 
 def app(number=0):

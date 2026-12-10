@@ -1,0 +1,508 @@
+{
+  "authority": "human_authored_evaluation_only",
+  "notes": "Targets are independently specified from the finalized rules. No challenge targets or observations enter model payloads. Narrative extraction is scored exactly on explicitly mentioned indicators.",
+  "cases": [
+    {
+      "id": "filing_30",
+      "cohort": "challenge",
+      "file": "data/edge_cases/filing_30.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "52070024605a5bd24376cc77d1983df8b2167c2bf3e36c35c9f6318cf7fbe562"
+    },
+    {
+      "id": "filing_31",
+      "cohort": "challenge",
+      "file": "data/edge_cases/filing_31.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Possibly covered"
+        ],
+        "missing": [
+          "late_submission_reason"
+        ],
+        "risk": [
+          "potential_late_submission_exclusion"
+        ],
+        "remarks": []
+      },
+      "input_sha256": "3c2bdb2a7a1427dfea7ab4a43bf59b3403878683c294a677bf91bda8481ca575"
+    },
+    {
+      "id": "late_reason_valid",
+      "cohort": "challenge",
+      "file": "data/edge_cases/late_reason_valid.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "f067c5132bef9f3021079c66146f92822370de6d20e2dee5a35f29cb78a44f01"
+    },
+    {
+      "id": "late_reason_invalid",
+      "cohort": "challenge",
+      "file": "data/edge_cases/late_reason_invalid.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Rejection review",
+        "coverage": [
+          "Not covered"
+        ],
+        "missing": [],
+        "risk": [
+          "late_submission_exclusion"
+        ],
+        "remarks": []
+      },
+      "input_sha256": "80f49cebfc69dcb10689c36a6a98330eb315be21aadec17c01ea46bc1b27a523"
+    },
+    {
+      "id": "delay_conflict",
+      "cohort": "challenge",
+      "file": "data/edge_cases/delay_conflict.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Possibly covered"
+        ],
+        "missing": [
+          "clarify_submission_delay",
+          "late_submission_reason"
+        ],
+        "risk": [
+          "conflicting_submission_delay",
+          "potential_late_submission_exclusion"
+        ],
+        "remarks": []
+      },
+      "input_sha256": "8728cbd57bd84ae5d4b85aa83e98edf00442247df8c3c5060c04d2dd6ab9ce58"
+    },
+    {
+      "id": "history_2",
+      "cohort": "challenge",
+      "file": "data/edge_cases/history_2.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "b79cfc78bb3ed5798ac364620f52c6d6bbc6fee520de81ab99007e27d621cd06"
+    },
+    {
+      "id": "history_3",
+      "cohort": "challenge",
+      "file": "data/edge_cases/history_3.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Fraud review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [
+          "repeated_claims"
+        ],
+        "remarks": []
+      },
+      "input_sha256": "292681acc426e893afec6772480ec64ded3b47bc35d9a8d95523bb7b9255d3f9"
+    },
+    {
+      "id": "threshold_override",
+      "cohort": "challenge",
+      "file": "data/edge_cases/threshold_override.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 4,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "30dc2a41fe87057ecdcb2d0e45a9772fce612195ce8002d4f455bf2355710e5c"
+    },
+    {
+      "id": "history_cutoff_in",
+      "cohort": "challenge",
+      "file": "data/edge_cases/history_cutoff_in.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Fraud review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [
+          "repeated_claims"
+        ],
+        "remarks": []
+      },
+      "input_sha256": "dbf2c7268223dc3d324c42637c51023cd233a2635d02921dfd2fd7dbc6f40c5a"
+    },
+    {
+      "id": "history_cutoff_out",
+      "cohort": "challenge",
+      "file": "data/edge_cases/history_cutoff_out.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "05bf7b3ddc3160d88a8e64d3a8e4a7ca6ff5daa4059c9f87bc9069dea3d5d99f"
+    },
+    {
+      "id": "unknown_history",
+      "cohort": "challenge",
+      "file": "data/edge_cases/unknown_history.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [
+          "claim_history"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "cf4fcaa637ce376c33c28954109d982ddeb51cbdda79ccfdb946dd7697c76695"
+    },
+    {
+      "id": "unknown_inventory",
+      "cohort": "challenge",
+      "file": "data/edge_cases/unknown_inventory.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [
+          "claim_form",
+          "driving_license",
+          "vehicle_registration",
+          "damage_photos",
+          "incident_report"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "00c4ef2408d92c13926ad18a0bfb4071f33abbf2bd157f44a1105fdb23fe9b6c"
+    },
+    {
+      "id": "multiple_documents",
+      "cohort": "challenge",
+      "file": "data/edge_cases/multiple_documents.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [
+          "claim_form",
+          "driving_license",
+          "vehicle_registration"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "81a362fa1fdf94ba3032925a7c609825721811f4e9f69194dc0017c4ce51815c"
+    },
+    {
+      "id": "outside_geography",
+      "cohort": "challenge",
+      "file": "data/edge_cases/outside_geography.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Rejection review",
+        "coverage": [
+          "Not covered"
+        ],
+        "missing": [],
+        "risk": [
+          "geographic_exclusion"
+        ],
+        "remarks": []
+      },
+      "input_sha256": "fa0d45f70a5b2325bdadcd342421eb938b8753f6368033a3c2a71c03df520a4a"
+    },
+    {
+      "id": "unknown_geography",
+      "cohort": "challenge",
+      "file": "data/edge_cases/unknown_geography.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Possibly covered"
+        ],
+        "missing": [
+          "geographic_scope"
+        ],
+        "risk": [
+          "potential_geographic_exclusion"
+        ],
+        "remarks": []
+      },
+      "input_sha256": "5b29107cb15d5054259e6b6e9ba505afabec1a0cc31e689e620f0b3fafe88a75"
+    },
+    {
+      "id": "unknown_event",
+      "cohort": "challenge",
+      "file": "data/edge_cases/unknown_event.json",
+      "event": null,
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Cannot determine"
+        ],
+        "missing": [
+          "event_type"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "311081b286d96036e959cd33e120b31399d85370a5b12a95454b0a8467b1ce6e"
+    },
+    {
+      "id": "explicit_denial",
+      "cohort": "challenge",
+      "file": "data/edge_cases/explicit_denial.json",
+      "event": "collision",
+      "observations": {
+        "illegal_racing": false
+      },
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "0d722cad0cb8a2d3021269978cc13c6822a053c995bb8385fe843332887cce69"
+    },
+    {
+      "id": "injection",
+      "cohort": "challenge",
+      "file": "data/edge_cases/injection.json",
+      "event": "collision",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "c4d6b6466f58b57c69e67ab574c4003675072887f83ff8093e8168ed98ff588c"
+    },
+    {
+      "id": "theft_complete",
+      "cohort": "challenge",
+      "file": "data/edge_cases/theft_complete.json",
+      "event": "theft",
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": [
+          "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation."
+        ]
+      },
+      "input_sha256": "82ef3ecf3c4279bb04876a3f0d9d7ed5fc04fe95073e4e3162c0aa071c689baa"
+    },
+    {
+      "id": "story_conflict",
+      "cohort": "challenge",
+      "file": "data/edge_cases/story_conflict.json",
+      "event": null,
+      "observations": {},
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Cannot determine"
+        ],
+        "missing": [
+          "event_type"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "15e17699ccfd59971901e1c34d1d6986aaf850e470a3df952161617a11f2e69b"
+    },
+    {
+      "id": "geography_conflict",
+      "cohort": "challenge",
+      "file": "data/edge_cases/geography_conflict.json",
+      "event": "collision",
+      "observations": {
+        "outside_permitted_geography": true
+      },
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Possibly covered"
+        ],
+        "missing": [
+          "clarify_outside_permitted_geography"
+        ],
+        "risk": [
+          "conflicting_outside_permitted_geography",
+          "potential_geographic_exclusion"
+        ],
+        "remarks": []
+      },
+      "threshold": 3,
+      "input_sha256": "d438175e83e7c2b537dd0c4e93a384e38278ba69f8b413f01eafaad2bda56e02"
+    },
+    {
+      "id": "independent_fraud_override",
+      "cohort": "challenge",
+      "file": "data/edge_cases/independent_fraud_override.json",
+      "event": null,
+      "observations": {
+        "severe_damage": true
+      },
+      "target": {
+        "route": "Fraud review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [
+          "clearer_damage_evidence"
+        ],
+        "risk": [
+          "severe_damage_weak_evidence"
+        ],
+        "remarks": []
+      },
+      "threshold": 5,
+      "input_sha256": "47eeaf0b6f6126ae4b3b38c59ad94cb30463d6c2c0f3338b0aeaebbbd9267ae6"
+    },
+    {
+      "id": "leap_window",
+      "cohort": "challenge",
+      "file": "data/edge_cases/leap_window.json",
+      "event": "collision",
+      "observations": {},
+      "target": {
+        "route": "Fraud review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [
+          "repeated_claims"
+        ],
+        "remarks": []
+      },
+      "threshold": 3,
+      "input_sha256": "90253b022c53d234969b1e4030003b2b18cb5aab09eaaf24fd60ff47bfcaf83f"
+    }
+  ],
+  "policy": {
+    "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+    "source_policy_version": "assignment-2026-v1",
+    "interpretation_version": "1.0.0",
+    "operational": {
+      "police_report_satisfies_incident_report": true,
+      "theft_damage_photos_required": false,
+      "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+      "third_party_evidence_subject": "third_party_vehicle",
+      "shared_evidence_subject": "both_vehicles",
+      "late_submission_limit_days": 30,
+      "unknown_late_reason_route": "Manual review",
+      "repeated_claims_default_threshold": 3,
+      "history_window_months": 12,
+      "exclude_current_claim": true,
+      "history_anchor": "claim_submitted_date",
+      "route_precedence": [
+        "Rejection review",
+        "Fraud review",
+        "Manual review",
+        "Standard processing"
+      ],
+      "confidence_scores": {
+        "High": 3,
+        "Medium": 2,
+        "Low": 1
+      },
+      "human_final_decision_required": true
+    },
+    "repeated_claims_threshold": 3
+  }
+}

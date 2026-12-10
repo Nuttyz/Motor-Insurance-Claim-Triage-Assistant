@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Standard processing. The event is classified as an accidental collision, which is covered under the policy. No exclusions apply based on the reported incident. The claim is routed for standard processing as the event type and documentation status are clear.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The event type (collision) is clearly covered under COV-01. The claim description provides sufficient detail to confirm coverage without requiring further clarification. No missing documents or risk flags are identified in the provided inventory. The routing to standard processing is appropriate given the clarity of the event and documentation status."
+      }
+    }
+  ]
+}

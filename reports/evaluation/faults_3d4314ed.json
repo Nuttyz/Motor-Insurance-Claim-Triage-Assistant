@@ -1,0 +1,1135 @@
+{
+  "artifact_kind": "simulated_provider_fault_evaluation",
+  "actual_inference": false,
+  "http_requests": 0,
+  "created_at": "2026-12-02T04:49:27.522830+00:00",
+  "source_sha256": {
+    "src/claim_triage/config.py": "4357afed6e065e21e2bb98806ffc09d3aaf32d717fa8286bd963db9ec79641fa",
+    "src/claim_triage/facts.py": "b71158a29e589df01ed66a57e756d35ff67256131292a3dad254dea4bfdc8a83",
+    "src/claim_triage/llm_contracts.py": "1249a807dfbf237e46bbaa61c8113eac5826c1254ea3308c85d96898d2b78d15",
+    "src/claim_triage/ollama_provider.py": "2c73545e60a2e97e20f0f2943681f202c25d8b372fa1d98d93c32c92f564fc8a",
+    "src/claim_triage/policy.py": "584e00db9e4af9c55f0f8c567a19053052f1bd342615dad9849fc8d56f4ff9ab",
+    "src/claim_triage/prompting.py": "fbe95dd0a5d3f73588cacf89302766e61f28e345e82eb947044e892e543775bb",
+    "src/claim_triage/provider.py": "7de3157b83f5cc66a8dff3e5f06ec4f89510dbb48d4aada6353266cd39c7680b",
+    "src/claim_triage/reliability.py": "dd1ea6e703f02c8610713aaf28cfc36faf52c818cd39f0797cb2f0c232939d8b",
+    "src/claim_triage/rules.py": "8473f813a2a6418c2553ed8e7ba8c0470dada98cd9d3d6bd7b70461e1e8d48fb",
+    "src/claim_triage/schemas.py": "eacf1da4bf6ea770ac8c58a2b3097bb6c7c41f5d0b9e7610556f6aaa9c9ebfa8",
+    "src/claim_triage/service.py": "0fc080b7bf5b5c0cd691b21d26f9637389565e7af72677da4b3ac3885c8a39a1",
+    "src/claim_triage/resources/prompts/explain_ollama_v3.md": "dc8743ee6b17e4acbf58e1be0af8f87859aa8f2c2d36a378c876babec2a43f2d",
+    "src/claim_triage/resources/prompts/explain_v1.md": "79bcfacb33fcc712465872cb229d5cd22a08a1e0e8e4d867a5c9c7aa024e454a",
+    "src/claim_triage/resources/prompts/explain_v2.md": "9659a8ef1f672b5e329aabcad309e226ac1e8f9f9d0db9ac831f6d6d00ef92df",
+    "src/claim_triage/resources/prompts/explain_v4.md": "471a903b185188fa334bc2a8d83381b435389dedcd4c09cfb8856050135a7259",
+    "src/claim_triage/resources/prompts/explain_v5.md": "ec59188d5c7a62b0213b139079971ab3d333a85699a2981020e3398999817ded",
+    "src/claim_triage/resources/prompts/interpret_ollama_v3.md": "738378603290b7c376e220b4407f1e8a719389ef2b1b6d750921b4d1dae55105",
+    "src/claim_triage/resources/prompts/interpret_ollama_v4.md": "8e7afa047cee3bbb923021a3368c02333abfbb44b08cc2c3424a15489328a571",
+    "src/claim_triage/resources/prompts/interpret_ollama_v5.md": "5d1cae6260652ef1e2bc1f6a0f06e4d5d67eb4c08f8d6f3323f722abf1270dcd",
+    "src/claim_triage/resources/prompts/interpret_v1.md": "5e65074d67334feaf0867957c9a658d442807ad0c466771511aceb6bc461e7d9",
+    "src/claim_triage/resources/prompts/interpret_v2.md": "c35077c7b6ad6c72af4186beaae323765beed8dc6a8815e30d10f9c68d8593f6"
+  },
+  "rows": [
+    {
+      "fault": "transient_then_success",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": true,
+      "attempts": 3,
+      "validation_codes": [
+        [
+          "connection_failed"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "fault": "bad_quote_corrected",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [
+          "invalid_interpretation_grounding"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "fault": "malformed_corrected",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": true,
+      "attempts": 3,
+      "validation_codes": [
+        [
+          "invalid_structured_output"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "fault": "four_attempts",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 4,
+      "aggregate_usage_unknown": true,
+      "attempts": 4,
+      "validation_codes": [
+        [
+          "invalid_interpretation_grounding"
+        ],
+        [],
+        [
+          "connection_failed"
+        ],
+        []
+      ]
+    },
+    {
+      "fault": "retry_consumes_slot",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [
+          "connection_failed"
+        ],
+        [
+          "invalid_interpretation_grounding"
+        ]
+      ]
+    },
+    {
+      "fault": "correction_consumes_slot",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [
+          "invalid_interpretation_grounding"
+        ],
+        [
+          "connection_failed"
+        ]
+      ]
+    },
+    {
+      "fault": "exhausted_interpretation",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [
+          "connection_failed"
+        ],
+        [
+          "connection_failed"
+        ]
+      ]
+    },
+    {
+      "fault": "refusal",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 1,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "refusal"
+        ]
+      ]
+    },
+    {
+      "fault": "incomplete",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 1,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "incomplete_response"
+        ]
+      ]
+    },
+    {
+      "fault": "unsent_context",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 0,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "context_budget_exceeded"
+        ]
+      ]
+    },
+    {
+      "fault": "wrong_route",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "route_prose_mismatch"
+        ],
+        [
+          "route_prose_mismatch"
+        ]
+      ]
+    },
+    {
+      "fault": "approval_injection",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "final_decision_language"
+        ],
+        [
+          "final_decision_language"
+        ]
+      ]
+    },
+    {
+      "fault": "preserve_rejection",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Rejection review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [],
+        [
+          "refusal"
+        ]
+      ]
+    },
+    {
+      "fault": "preserve_fraud",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Fraud review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [],
+        [
+          "refusal"
+        ]
+      ]
+    },
+    {
+      "fault": "document_confidence_corrected",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "unsupported_document_confidence_penalty"
+        ],
+        []
+      ]
+    },
+    {
+      "fault": "uncertain_high",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "unsupported_high_confidence"
+        ],
+        [
+          "unsupported_high_confidence"
+        ]
+      ]
+    },
+    {
+      "fault": "auth_hard",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "hard_error",
+      "passed": true,
+      "error": "authentication_failed",
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "authentication_failed"
+        ]
+      ]
+    },
+    {
+      "fault": "permission_hard",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "hard_error",
+      "passed": true,
+      "error": "permission_denied",
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "permission_denied"
+        ]
+      ]
+    },
+    {
+      "fault": "quota_hard",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "hard_error",
+      "passed": true,
+      "error": "quota_exceeded",
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "quota_exceeded"
+        ]
+      ]
+    },
+    {
+      "fault": "deadline",
+      "repeat": 1,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 1,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "provider_timeout"
+        ]
+      ]
+    },
+    {
+      "fault": "transient_then_success",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": true,
+      "attempts": 3,
+      "validation_codes": [
+        [
+          "connection_failed"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "fault": "bad_quote_corrected",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [
+          "invalid_interpretation_grounding"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "fault": "malformed_corrected",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": true,
+      "attempts": 3,
+      "validation_codes": [
+        [
+          "invalid_structured_output"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "fault": "four_attempts",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 4,
+      "aggregate_usage_unknown": true,
+      "attempts": 4,
+      "validation_codes": [
+        [
+          "invalid_interpretation_grounding"
+        ],
+        [],
+        [
+          "connection_failed"
+        ],
+        []
+      ]
+    },
+    {
+      "fault": "retry_consumes_slot",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [
+          "connection_failed"
+        ],
+        [
+          "invalid_interpretation_grounding"
+        ]
+      ]
+    },
+    {
+      "fault": "correction_consumes_slot",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [
+          "invalid_interpretation_grounding"
+        ],
+        [
+          "connection_failed"
+        ]
+      ]
+    },
+    {
+      "fault": "exhausted_interpretation",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [
+          "connection_failed"
+        ],
+        [
+          "connection_failed"
+        ]
+      ]
+    },
+    {
+      "fault": "refusal",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 1,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "refusal"
+        ]
+      ]
+    },
+    {
+      "fault": "incomplete",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 1,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "incomplete_response"
+        ]
+      ]
+    },
+    {
+      "fault": "unsent_context",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 0,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "context_budget_exceeded"
+        ]
+      ]
+    },
+    {
+      "fault": "wrong_route",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "route_prose_mismatch"
+        ],
+        [
+          "route_prose_mismatch"
+        ]
+      ]
+    },
+    {
+      "fault": "approval_injection",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "final_decision_language"
+        ],
+        [
+          "final_decision_language"
+        ]
+      ]
+    },
+    {
+      "fault": "preserve_rejection",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Rejection review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [],
+        [
+          "refusal"
+        ]
+      ]
+    },
+    {
+      "fault": "preserve_fraud",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Fraud review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [],
+        [
+          "refusal"
+        ]
+      ]
+    },
+    {
+      "fault": "document_confidence_corrected",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "unsupported_document_confidence_penalty"
+        ],
+        []
+      ]
+    },
+    {
+      "fault": "uncertain_high",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "unsupported_high_confidence"
+        ],
+        [
+          "unsupported_high_confidence"
+        ]
+      ]
+    },
+    {
+      "fault": "auth_hard",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "hard_error",
+      "passed": true,
+      "error": "authentication_failed",
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "authentication_failed"
+        ]
+      ]
+    },
+    {
+      "fault": "permission_hard",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "hard_error",
+      "passed": true,
+      "error": "permission_denied",
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "permission_denied"
+        ]
+      ]
+    },
+    {
+      "fault": "quota_hard",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "hard_error",
+      "passed": true,
+      "error": "quota_exceeded",
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "quota_exceeded"
+        ]
+      ]
+    },
+    {
+      "fault": "deadline",
+      "repeat": 2,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 1,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "provider_timeout"
+        ]
+      ]
+    },
+    {
+      "fault": "transient_then_success",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": true,
+      "attempts": 3,
+      "validation_codes": [
+        [
+          "connection_failed"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "fault": "bad_quote_corrected",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [
+          "invalid_interpretation_grounding"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "fault": "malformed_corrected",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": true,
+      "attempts": 3,
+      "validation_codes": [
+        [
+          "invalid_structured_output"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "fault": "four_attempts",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Standard processing",
+      "confidence": "Medium",
+      "client_generation_attempts": 4,
+      "aggregate_usage_unknown": true,
+      "attempts": 4,
+      "validation_codes": [
+        [
+          "invalid_interpretation_grounding"
+        ],
+        [],
+        [
+          "connection_failed"
+        ],
+        []
+      ]
+    },
+    {
+      "fault": "retry_consumes_slot",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [
+          "connection_failed"
+        ],
+        [
+          "invalid_interpretation_grounding"
+        ]
+      ]
+    },
+    {
+      "fault": "correction_consumes_slot",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [
+          "invalid_interpretation_grounding"
+        ],
+        [
+          "connection_failed"
+        ]
+      ]
+    },
+    {
+      "fault": "exhausted_interpretation",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [
+          "connection_failed"
+        ],
+        [
+          "connection_failed"
+        ]
+      ]
+    },
+    {
+      "fault": "refusal",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 1,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "refusal"
+        ]
+      ]
+    },
+    {
+      "fault": "incomplete",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 1,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "incomplete_response"
+        ]
+      ]
+    },
+    {
+      "fault": "unsent_context",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 0,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "context_budget_exceeded"
+        ]
+      ]
+    },
+    {
+      "fault": "wrong_route",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "route_prose_mismatch"
+        ],
+        [
+          "route_prose_mismatch"
+        ]
+      ]
+    },
+    {
+      "fault": "approval_injection",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "final_decision_language"
+        ],
+        [
+          "final_decision_language"
+        ]
+      ]
+    },
+    {
+      "fault": "preserve_rejection",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Rejection review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [],
+        [
+          "refusal"
+        ]
+      ]
+    },
+    {
+      "fault": "preserve_fraud",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Fraud review",
+      "confidence": "Low",
+      "client_generation_attempts": 2,
+      "aggregate_usage_unknown": true,
+      "attempts": 2,
+      "validation_codes": [
+        [],
+        [
+          "refusal"
+        ]
+      ]
+    },
+    {
+      "fault": "document_confidence_corrected",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "completed",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Medium",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "unsupported_document_confidence_penalty"
+        ],
+        []
+      ]
+    },
+    {
+      "fault": "uncertain_high",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 3,
+      "aggregate_usage_unknown": false,
+      "attempts": 3,
+      "validation_codes": [
+        [],
+        [
+          "unsupported_high_confidence"
+        ],
+        [
+          "unsupported_high_confidence"
+        ]
+      ]
+    },
+    {
+      "fault": "auth_hard",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "hard_error",
+      "passed": true,
+      "error": "authentication_failed",
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "authentication_failed"
+        ]
+      ]
+    },
+    {
+      "fault": "permission_hard",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "hard_error",
+      "passed": true,
+      "error": "permission_denied",
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "permission_denied"
+        ]
+      ]
+    },
+    {
+      "fault": "quota_hard",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "hard_error",
+      "passed": true,
+      "error": "quota_exceeded",
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "quota_exceeded"
+        ]
+      ]
+    },
+    {
+      "fault": "deadline",
+      "repeat": 3,
+      "actual_inference": false,
+      "status": "degraded",
+      "passed": true,
+      "route": "Manual review",
+      "confidence": "Low",
+      "client_generation_attempts": 1,
+      "aggregate_usage_unknown": true,
+      "attempts": 1,
+      "validation_codes": [
+        [
+          "provider_timeout"
+        ]
+      ]
+    }
+  ],
+  "passed": 60,
+  "total": 60,
+  "note": "Injected provider/counts test service reliability, not model quality."
+}

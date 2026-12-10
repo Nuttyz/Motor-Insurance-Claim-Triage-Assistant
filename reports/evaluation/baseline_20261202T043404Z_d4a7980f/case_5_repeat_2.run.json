@@ -1,0 +1,574 @@
+{
+  "output": {
+    "claim_summary": "The customer reported flood damage that occurred 45 days ago.",
+    "initial_coverage_assessment": "Possibly covered",
+    "missing_information": [
+      "Request the late-submission reason."
+    ],
+    "risk_flags": [
+      "Potential late-filing exclusion; timing or reason validity remains unresolved."
+    ],
+    "recommended_routing": "Manual review",
+    "reasoning": "Initial coverage: Possibly covered; event: flood. Potential late-filing exclusion; timing or reason validity remains unresolved. Request the late-submission reason. Recommend Manual review; final decisions remain with a claim officer.",
+    "confidence_level": "Low",
+    "confidence_score": 1,
+    "confidence_rationale": "Uncertainty about the validity of the late submission reason requires manual review and officer assessment.",
+    "remarks": [],
+    "metadata": {
+      "contract_version": "1.0.0",
+      "claim_id": "SYN-CASE-005",
+      "run_id": "c0def6d4-1202-4b92-a0be-55dc6b9a046f",
+      "generated_at": "2026-12-02T04:36:43.692808Z",
+      "policy": {
+        "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+        "source_policy_version": "assignment-2026-v1",
+        "interpretation_version": "1.0.0",
+        "operational": {
+          "police_report_satisfies_incident_report": true,
+          "theft_damage_photos_required": false,
+          "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+          "third_party_evidence_subject": "third_party_vehicle",
+          "shared_evidence_subject": "both_vehicles",
+          "late_submission_limit_days": 30,
+          "unknown_late_reason_route": "Manual review",
+          "repeated_claims_default_threshold": 3,
+          "history_window_months": 12,
+          "exclude_current_claim": true,
+          "history_anchor": "claim_submitted_date",
+          "route_precedence": [
+            "Rejection review",
+            "Fraud review",
+            "Manual review",
+            "Standard processing"
+          ],
+          "confidence_scores": {
+            "High": 3,
+            "Medium": 2,
+            "Low": 1
+          },
+          "human_final_decision_required": true
+        },
+        "repeated_claims_threshold": 3
+      },
+      "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+      "processing_status": "completed",
+      "generation_mode": "live_llm",
+      "provider": "ollama",
+      "model_name": "qwen3:8b",
+      "prompt_version": "interpret_ollama_v4@679e85966cef2073d832a539d6a885baaa30d9adc67e4b93f4c2d4a690da443e/explain_v4@f7034eeb079db079bff5d5f1b9502393b836ec580a75cafe92fcf140621f57e6",
+      "provider_requests": 2,
+      "latency_ms": 10948.864749996574,
+      "usage": {
+        "input_tokens": 5326,
+        "output_tokens": 344,
+        "total_tokens": 5670
+      },
+      "prior_claims_12m": 0,
+      "fallback_reason": null,
+      "replayed_from_run_id": null,
+      "human_review_required": true,
+      "references": [
+        {
+          "output_pointer": "/claim_summary",
+          "source_rule_ids": [
+            "COV-04"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported flood damage that happened 45 days ago.",
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/reasoning",
+          "source_rule_ids": [
+            "COV-04",
+            "ROUTE-02",
+            "EXC-05"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12",
+            "INT-04"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported flood damage that happened 45 days ago.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-10-08",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/reported_submission_delay_days",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_submission_reason",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_reason_validity",
+              "quote": "unknown",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_reason_assessment_source",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/confidence_rationale",
+          "source_rule_ids": [
+            "COV-04",
+            "ROUTE-02",
+            "EXC-05"
+          ],
+          "interpretation_ids": [
+            "INT-11"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/claim_description",
+              "quote": "The customer reported flood damage that happened 45 days ago.",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/incident_date",
+              "quote": "2026-10-08",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": "2026-11-22",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/reported_submission_delay_days",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_submission_reason",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_reason_validity",
+              "quote": "unknown",
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_reason_assessment_source",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/missing_information/0",
+          "source_rule_ids": [
+            "EXC-05"
+          ],
+          "interpretation_ids": [
+            "INT-04"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/incident_date",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/reported_submission_delay_days",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_submission_reason",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_reason_validity",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_reason_assessment_source",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/risk_flags/0",
+          "source_rule_ids": [
+            "EXC-05"
+          ],
+          "interpretation_ids": [
+            "INT-04"
+          ],
+          "evidence": [
+            {
+              "source_pointer": "/incident_date",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/claim_submitted_date",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/reported_submission_delay_days",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_submission_reason",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_reason_validity",
+              "quote": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "source_pointer": "/late_reason_assessment_source",
+              "quote": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        },
+        {
+          "output_pointer": "/recommended_routing",
+          "source_rule_ids": [
+            "ROUTE-02"
+          ],
+          "interpretation_ids": [
+            "INT-06",
+            "INT-12"
+          ],
+          "evidence": []
+        },
+        {
+          "output_pointer": "/initial_coverage_assessment",
+          "source_rule_ids": [
+            "COV-04"
+          ],
+          "interpretation_ids": [
+            "INT-09"
+          ],
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "interpreted_facts": {
+    "claim_id": "SYN-CASE-005",
+    "interpretation_source": "llm",
+    "event_type": "flood",
+    "event_evidence": [
+      {
+        "source_pointer": "/claim_description",
+        "quote": "The customer reported flood damage that happened 45 days ago.",
+        "start": null,
+        "end": null
+      }
+    ],
+    "observations": [
+      {
+        "name": "outside_permitted_geography",
+        "value": false,
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported flood damage that happened 45 days ago.",
+            "start": null,
+            "end": null
+          }
+        ]
+      },
+      {
+        "name": "third_party_involved",
+        "value": false,
+        "evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported flood damage that happened 45 days ago.",
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ]
+  },
+  "policy_result": {
+    "claim_id": "SYN-CASE-005",
+    "policy": {
+      "registry_fingerprint": "3b10ff212046b8bf2edf29c1eb4068a1288603397dd8370a37d9ec85997b742b",
+      "source_policy_version": "assignment-2026-v1",
+      "interpretation_version": "1.0.0",
+      "operational": {
+        "police_report_satisfies_incident_report": true,
+        "theft_damage_photos_required": false,
+        "theft_photo_remark": "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation.",
+        "third_party_evidence_subject": "third_party_vehicle",
+        "shared_evidence_subject": "both_vehicles",
+        "late_submission_limit_days": 30,
+        "unknown_late_reason_route": "Manual review",
+        "repeated_claims_default_threshold": 3,
+        "history_window_months": 12,
+        "exclude_current_claim": true,
+        "history_anchor": "claim_submitted_date",
+        "route_precedence": [
+          "Rejection review",
+          "Fraud review",
+          "Manual review",
+          "Standard processing"
+        ],
+        "confidence_scores": {
+          "High": 3,
+          "Medium": 2,
+          "Low": 1
+        },
+        "human_final_decision_required": true
+      },
+      "repeated_claims_threshold": 3
+    },
+    "effective_policy_fingerprint": "82b66b7086611bdddc51a0d5dc18d025b0970014cc955d987e69204dd8d9b684",
+    "narrative_interpretation": "llm",
+    "initial_coverage_assessment": "Possibly covered",
+    "recommended_routing": "Manual review",
+    "routing_rule_id": "ROUTE-02",
+    "coverage_rule_ids": [
+      "COV-04"
+    ],
+    "missing_information": [
+      {
+        "code": "late_submission_reason",
+        "message": "Request the late-submission reason.",
+        "state": "missing",
+        "source_rule_ids": [
+          "EXC-05"
+        ],
+        "interpretation_ids": [
+          "INT-04"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/incident_date",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/claim_submitted_date",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/reported_submission_delay_days",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/late_submission_reason",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/late_reason_validity",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/late_reason_assessment_source",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ],
+    "risk_flags": [
+      {
+        "code": "potential_late_submission_exclusion",
+        "message": "Potential late-filing exclusion; timing or reason validity remains unresolved.",
+        "state": "flag",
+        "source_rule_ids": [
+          "EXC-05"
+        ],
+        "interpretation_ids": [
+          "INT-04"
+        ],
+        "evidence": [
+          {
+            "source_pointer": "/incident_date",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/claim_submitted_date",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/reported_submission_delay_days",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/late_submission_reason",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/late_reason_validity",
+            "quote": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "source_pointer": "/late_reason_assessment_source",
+            "quote": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    ],
+    "matched_exclusion_ids": [],
+    "remarks": [],
+    "filing_delay_days": 45,
+    "prior_claims_12m": 0,
+    "prior_claims_lower_bound": 0,
+    "reasoning_components": [
+      "Initial coverage: Possibly covered; event: flood.",
+      "Potential late-filing exclusion; timing or reason validity remains unresolved.",
+      "Request the late-submission reason.",
+      "Recommend Manual review; final decisions remain with a claim officer."
+    ],
+    "human_review_required": true,
+    "ai_generated": false
+  },
+  "calls": [
+    {
+      "stage": "interpret",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 7250.765417004004,
+      "prompt_version": "interpret_ollama_v4",
+      "prompt_sha256": "679e85966cef2073d832a539d6a885baaa30d9adc67e4b93f4c2d4a690da443e",
+      "response_schema_sha256": "954a16b9524c09f3494c0e996f77c9e4dc59d5cdab077e7d2055c68bbe466c11",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2770,
+        "output_tokens": 232,
+        "total_tokens": 3002
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    },
+    {
+      "stage": "explain",
+      "attempt": 1,
+      "kind": "initial",
+      "status": "response_completed",
+      "elapsed_ms": 3696.584624995012,
+      "prompt_version": "explain_v4",
+      "prompt_sha256": "f7034eeb079db079bff5d5f1b9502393b836ec580a75cafe92fcf140621f57e6",
+      "response_schema_sha256": "9805e103c4af0fabe2ce5c1af00a41df3641811d9f5bd77c8f2892bc8c2317b8",
+      "response_id": null,
+      "model_name": "qwen3:8b",
+      "usage": {
+        "input_tokens": 2556,
+        "output_tokens": 112,
+        "total_tokens": 2668
+      },
+      "error_code": null,
+      "accepted": true,
+      "validation_issues": [],
+      "request_attempted": true
+    }
+  ],
+  "usage_complete": true,
+  "input_sha256": "2d12f6bad44d24f24e693bb1194abde6c0a1bea0280c7cd6f18b94e9b45049ee",
+  "request_timeout_seconds": 120.0,
+  "total_timeout_seconds": 300.0,
+  "max_retries": 1,
+  "max_output_tokens": 4096,
+  "provider_configuration": {
+    "base_url": "http://127.0.0.1:11434",
+    "context_length": 16384,
+    "think": false,
+    "temperature": 0
+  },
+  "reliability_version": "2.0.0",
+  "max_corrections": 1,
+  "max_provider_requests": 4,
+  "reference_strategy": "application_checked_sources_v1"
+}

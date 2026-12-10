@@ -1,0 +1,43 @@
+{
+  "case_id": "case_5",
+  "cohort": "core",
+  "repeat": 3,
+  "threshold": 3,
+  "canonical_input_sha256": "2d12f6bad44d24f24e693bb1194abde6c0a1bea0280c7cd6f18b94e9b45049ee",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": false,
+    "expected_event": "flood",
+    "observed_event": "flood",
+    "expected_observations": {},
+    "observed_observations": {
+      "outside_permitted_geography": false,
+      "third_party_involved": false
+    },
+    "completed": true,
+    "targeted_pass": false,
+    "note": "Targeted checks are not a general semantic truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Manual review",
+  "confidence": "Low",
+  "run_id": "24e4db15-3b50-43eb-9f5c-8a63ff012363",
+  "latency_ms": 10663.543750008103,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 5326,
+    "output_tokens": 344,
+    "total_tokens": 5670
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "case_5_repeat_3.run.json",
+  "input_file": "case_5_repeat_3.input.json"
+}

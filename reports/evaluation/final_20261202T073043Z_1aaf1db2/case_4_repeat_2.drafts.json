@@ -1,0 +1,45 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "severe_damage",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported severe front-end damage but provided only one unclear photo.",
+        "reasoning": "Fraud review. The initial coverage assessment is likely covered under accidental collision (COV-01). However, the claim is routed for Fraud review (ROUTE-03) due to a history of 4 prior claims within the 12-month window (threshold is 3), severe damage with weak evidence, and a request for clearer damage photos. The remarks indicate the need for additional clarification and evidence.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The claim has a history of repeated claims and severe damage with weak evidence, which introduces material uncertainty. The unclear photo and lack of detailed damage evidence reduce confidence in the assessment, leading to a Medium confidence level. The final decision remains with the claim officer after further review and clarification of the evidence provided."
+      }
+    }
+  ]
+}

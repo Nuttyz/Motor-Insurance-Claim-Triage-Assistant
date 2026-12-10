@@ -2,11 +2,10 @@
 
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, StrictBool, model_validator
+from pydantic import Field, model_validator
 
 from claim_triage.facts import FactObservation
 from claim_triage.schemas import (
-    AssessmentReference,
     Confidence,
     Contract,
     EventType,
@@ -44,7 +43,7 @@ class LocalEvidence(Contract):
 
 
 class LocalObservation(Contract):
-    value: StrictBool | Literal["unresolved"]
+    value: Literal["present", "explicitly_denied", "unresolved"]
     evidence: tuple[LocalEvidence, ...] = Field(min_length=1, max_length=3)
 
 
@@ -62,20 +61,26 @@ class LocalObservations(Contract):
     conflicting_information: LocalObservation | None
 
 
+class LocalEvent(Contract):
+    event_type: EventType
+    evidence: tuple[LocalEvidence, ...] = Field(min_length=1, max_length=3)
+
+
 class LocalInterpretationDraft(Contract):
-    event_type: EventType | None
-    event_evidence: tuple[LocalEvidence, ...] = Field(max_length=3)
+    event: LocalEvent | None
     observations: LocalObservations
 
     def common_draft(self) -> InterpretationDraft:
         return InterpretationDraft(
-            event_type=self.event_type,
-            event_evidence=[e.model_dump() for e in self.event_evidence],
+            event_type=self.event.event_type if self.event else None,
+            event_evidence=[e.model_dump() for e in self.event.evidence] if self.event else [],
             observations=[
                 {
                     "name": name,
                     **observation.model_dump(),
-                    "value": None if observation.value == "unresolved" else observation.value,
+                    "value": {"present": True, "explicitly_denied": False, "unresolved": None}[
+                        observation.value
+                    ],
                 }
                 for name in LocalObservations.model_fields
                 if (observation := getattr(self.observations, name)) is not None
@@ -83,68 +88,17 @@ class LocalInterpretationDraft(Contract):
         )
 
 
-class ExplanationReference(AssessmentReference):
-    output_pointer: Literal["/claim_summary", "/reasoning", "/confidence_rationale"]
-    evidence: tuple[EvidenceReference, ...] = Field(min_length=1, max_length=20)
+class LocalWritingDraft(Contract):
+    """The AI assesses a label; Python applies the agreed ordinal score mapping."""
 
-    @model_validator(mode="after")
-    def require_policy_reference(self) -> Self:
-        if not self.source_rule_ids and not self.interpretation_ids:
-            raise ValueError("Explanation references must identify policy or interpretation")
-        return self
-
-
-class ExplanationDraft(Contract):
     claim_summary: ShortText
-    reasoning: Text
+    explanation: Text
     confidence_level: Confidence
-    confidence_score: Annotated[int, Field(ge=1, le=3, strict=True)]
     confidence_rationale: ShortText
-    references: tuple[ExplanationReference, ...] = Field(min_length=3, max_length=30)
 
-    @model_validator(mode="after")
-    def validate_confidence_and_references(self) -> Self:
-        if self.confidence_score != {"High": 3, "Medium": 2, "Low": 1}[self.confidence_level]:
-            raise ValueError("Confidence label and score disagree")
-        if {r.output_pointer for r in self.references} != {
-            "/claim_summary",
-            "/reasoning",
-            "/confidence_rationale",
-        }:
-            raise ValueError("Each generated explanation field needs its own references")
-        return self
-
-
-class LocalReference(Contract):
-    source_rule_ids: tuple[str, ...] = Field(max_length=3)
-    interpretation_ids: tuple[str, ...] = Field(max_length=2)
-    evidence: tuple[LocalEvidence, ...] = Field(min_length=1, max_length=3)
-
-
-class LocalReasoningReference(LocalReference):
-    pass
-
-
-class LocalExplanationReferences(Contract):
-    claim_summary: LocalReference
-    reasoning: LocalReasoningReference
-    confidence_rationale: LocalReference
-
-
-class LocalExplanationDraft(Contract):
-    claim_summary: ShortText
-    reasoning: Text
-    confidence_level: Confidence
-    confidence_score: Annotated[int, Field(ge=1, le=3, strict=True)]
-    confidence_rationale: ShortText
-    references: LocalExplanationReferences
-
-    def common_draft(self) -> ExplanationDraft:
-        data = self.model_dump(exclude={"references"})
-        return ExplanationDraft(
-            **data,
-            references=[
-                {"output_pointer": "/" + name, **getattr(self.references, name).model_dump()}
-                for name in LocalExplanationReferences.model_fields
-            ],
+    def common_draft(self, route: str) -> WritingDraft:
+        return WritingDraft(
+            **self.model_dump(exclude={"explanation"}),
+            reasoning=f"{route}. {self.explanation}",
+            confidence_score={"High": 3, "Medium": 2, "Low": 1}[self.confidence_level],
         )

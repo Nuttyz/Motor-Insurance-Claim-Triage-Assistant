@@ -1,0 +1,25 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": null,
+        "event_evidence": [],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The vehicle was damaged; the cause has not been established.",
+        "reasoning": "Manual review. Initial coverage: Cannot determine; event: unknown. Clarify the event and its policy applicability. Recommend Manual review; final decisions remain with a claim officer.",
+        "confidence_level": "Low",
+        "confidence_score": 1,
+        "confidence_rationale": "The event type is unknown, and the cause of damage has not been established. This creates material uncertainty, which calls for a Medium/Low confidence level. The absence of clear event details prevents a definitive coverage assessment, necessitating further clarification and officer review."
+      }
+    }
+  ]
+}

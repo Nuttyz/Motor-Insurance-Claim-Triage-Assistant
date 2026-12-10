@@ -25,7 +25,7 @@ The files are generated from Pydantic models and checked for drift by tests. Run
 
 ## Input: `ClaimInput`
 
-Only a nonblank `claim_id` is required to preserve the distinction between a malformed input and an incomplete claim. A sparse claim is valid input for later uncertainty handling; it is not a complete claim or a recommendation to process it normally. Empty strings are rejected for supplied text fields; use `null` for an unknown value. Unknown fields are rejected rather than silently ignored.
+Only a nonblank `claim_id` is required to preserve the distinction between a malformed input and an incomplete claim. A sparse claim is valid input for uncertainty handling; it is not a complete claim or a recommendation to process it normally. Empty strings are rejected for supplied text fields; use `null` for an unknown value. Unknown fields are rejected rather than silently ignored.
 
 | Field | Meaning |
 |---|---|
@@ -77,7 +77,7 @@ Police reports retain their own type. Satisfying the incident-report requirement
 - `records_completeness`: `complete`, `partial`, or `unknown` (default); a completeness assertion requires a record inventory.
 - `notes`: optional source information.
 
-Raw records may include the current claim; the later history calculator must exclude it by ID before counting. Summary counts already mean prior claims. Partial inventories are not silently treated as complete. Aggregate/record discrepancies are preserved for review rather than resolved through an invented count.
+Raw records may include the current claim; the history calculator excludes it by ID before counting. Summary counts already mean prior claims. Partial inventories are not silently treated as complete. Aggregate/record discrepancies are preserved for review rather than resolved through an invented count.
 
 The accepted trigger remains 3 prior claims within a rolling 12-month period, anchored to the current submission date, with the threshold configurable. This schema does not calculate the window, annualize a 24-month count, or infer unknown history as zero. Counts reject booleans, numeric strings, fractional values, and negatives.
 
@@ -127,7 +127,7 @@ Audit metadata includes claim/run IDs; timezone-aware generation time; full effe
 
 Unknown token counts/latency remain `null`; zero means an observed zero. Counts are nonnegative integers, and a supplied total must equal supplied input plus output tokens. Latency must be finite and nonnegative. The run's effective threshold and registry versions are retained in the policy snapshot; changing a threshold changes its effective fingerprint.
 
-Schema-valid audit fields are assertions, not proof a provider request occurred. The future application must populate them from actual runtime events. Unit tests use explicitly synthetic objects, not fabricated live-evaluation results.
+Schema-valid audit fields are assertions, not proof a provider request occurred. The implemented service populates them from actual runtime events. The contract can represent a labeled replay, but the CLI/UI expose no replay mode and never present saved output as new inference. Unit tests use explicitly synthetic objects, not fabricated live-evaluation results.
 
 ## Validation boundaries
 

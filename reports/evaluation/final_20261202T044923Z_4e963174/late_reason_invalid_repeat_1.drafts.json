@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Rejection review. The event is classified as a collision, which is covered under the policy. However, the claim was filed 31 days after the incident, and there is no valid reason provided to justify the late submission. This triggers the exclusion for late submissions, leading to a recommendation for Rejection review.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The policy explicitly excludes claims filed more than 30 days after the incident without a valid reason. The absence of a valid reason and the clear exclusion rule support a Medium confidence level in the assessment, as the exclusion is established by the policy and the claim data."
+      }
+    }
+  ]
+}

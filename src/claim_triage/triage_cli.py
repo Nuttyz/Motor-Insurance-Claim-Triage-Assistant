@@ -208,6 +208,10 @@ def run_triage(args) -> int:
                 "DEGRADED RESULT: deterministic fallback, Low confidence; manual review required.\n"
             )
         print("Preliminary claim triage. A human claim officer makes the final decision.\n")
+        print(
+            "Scope: narrative conflict and inconsistent-story detection is deferred to "
+            "the officer; concrete input consistency checks remain active.\n"
+        )
         print(render_required_fields(result))
         print(
             f"\nConfidence Score:\n{result.confidence_score}"

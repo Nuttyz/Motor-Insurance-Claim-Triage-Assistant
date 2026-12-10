@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Rejection review. The event is classified as a collision, which is covered under the policy. However, the claim is routed to Rejection review due to the reported incident occurring outside the permitted geographic coverage, which is an exclusion under the policy. The exclusion applies based on the provided information, and the final decision remains with the claim officer.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The exclusion applies based on the reported geographic status, but the exact permitted territory is not provided. The assessment is based on the given information, which lacks explicit confirmation of the geographic exclusion status, leading to medium confidence."
+      }
+    }
+  ]
+}

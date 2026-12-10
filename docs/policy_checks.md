@@ -70,11 +70,11 @@ Apply reported intoxicated driving, illegal racing, intentional damage, or outsi
 Routing uses the registry's accepted precedence:
 
 1. **Rejection review:** a clear exclusion applies.
-2. **Fraud review:** supported repeated history, suspicious pattern, material inconsistent story, or severe damage with weak evidence.
+2. **Fraud review:** supported repeated history, suspicious pattern, or severe damage with weak evidence. Automated inconsistent-story detection is deferred.
 3. **Manual review:** missing information, unresolved policy applicability, ordinary discrepancies, or incomplete narrative interpretation.
 4. **Standard processing:** clear covered event, complete applicable information/documents, no established flags, and narrative review available.
 
-Retain secondary risk flags and information requests when a higher-priority route wins. Ordinary conflicting information is distinct from a material inconsistent story; it does not become fraud by default.
+Retain secondary risk flags and information requests when a higher-priority route wins. Concrete input discrepancies retain Manual review. Narrative conflicting-information and inconsistent-story labels are deferred and cannot trigger routing, including when legacy fact records contain them.
 
 Coverage is separate: a clear exclusion -> Not covered; unknown/conflicting event -> Cannot determine; known covered event with a potential unresolved exclusion -> Possibly covered; otherwise known covered event -> Likely covered. Document gaps can change routing without implying noncoverage.
 

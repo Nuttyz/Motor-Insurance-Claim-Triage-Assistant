@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under COV-01. However, the claim was filed 31 days after the incident, which exceeds the 30-day limit for late submission (EXC-05). The reason for the late submission is missing, and its validity is unknown. This raises a potential exclusion for late filing. The claim requires further clarification on the late submission reason before a final determination can be made.",
+        "confidence_level": "Low",
+        "confidence_score": 1,
+        "confidence_rationale": "The late submission reason is missing, and its validity is unknown. This introduces uncertainty regarding the applicability of the late-filing exclusion. The absence of a valid reason may lead to a clear exclusion, but the validity of the reason remains unresolved. Therefore, the confidence in the assessment is Low due to the unresolved validity of the late submission reason."
+      }
+    }
+  ]
+}

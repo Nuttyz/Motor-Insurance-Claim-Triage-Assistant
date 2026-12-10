@@ -1,0 +1,13 @@
+{
+  "assignment_pdf_sha256": "c0d301b5cc30a8856eaea05acca9d48be5cd2853fbdff9b7888feabe372fc2a5",
+  "all_21_source_rule_fragments_match_assignment": true,
+  "separate_interpretations": 12,
+  "design_pages": 8,
+  "required_design_topics_mapped": 11,
+  "minimum_actual_cases_required": 3,
+  "supplied_cases_with_actual_results": 5,
+  "extra_standard_case_with_actual_results": true,
+  "exact_seven_headings_verified": true,
+  "new_clean_cli_result_context_validated": true,
+  "quality_residuals_must_remain_disclosed": true
+}

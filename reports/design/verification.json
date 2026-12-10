@@ -1,0 +1,284 @@
+{
+  "step": 13,
+  "date": "2026-12-02",
+  "pdf": "docs/solution_design.pdf",
+  "pdf_sha256": "4965619fdac6ab07efe9a1fc86245d57f34be6a1f83fb0d6e40c3231d5b98771",
+  "editable_source": "docs/solution_design.md",
+  "builder": "scripts/build_solution_design.py",
+  "authoring_libraries": {
+    "reportlab": "4.4.9",
+    "pypdf": "6.21.4",
+    "pdfplumber": "0.11.9",
+    "pillow": "13.0.0"
+  },
+  "font_directory": "/System/Library/Fonts/Supplemental",
+  "used_fonts": [
+    "AAAAAA+Arial-BoldMT",
+    "AAAAAA+ArialMT",
+    "AAAAAA+CourierNewPSMT"
+  ],
+  "all_used_fonts_embedded": true,
+  "pages": [
+    {
+      "page": 1,
+      "a4": true,
+      "characters_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_finding": "Title, business/user tables and source note legible; consistent margins and footer."
+    },
+    {
+      "page": 2,
+      "a4": true,
+      "characters_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_finding": "Five-stage workflow arrows/labels and human-decision endpoint clear; no table clipping."
+    },
+    {
+      "page": 3,
+      "a4": true,
+      "characters_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_finding": "Three-stage vector pipeline and validation strip legible; alternatives table fits."
+    },
+    {
+      "page": 4,
+      "a4": true,
+      "characters_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_finding": "Implemented architecture separated from dashed unconnected future boundary; no overlap."
+    },
+    {
+      "page": 5,
+      "a4": true,
+      "characters_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_finding": "Actual seven-field theft output wraps cleanly; full reasoning and labels remain visible."
+    },
+    {
+      "page": 6,
+      "a4": true,
+      "characters_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_finding": "Actual metrics and all six repeated-result rows readable; degraded/quality caveats retained."
+    },
+    {
+      "page": 7,
+      "a4": true,
+      "characters_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_finding": "Risk matrix and measured usage/latency table readable; no clipping or footer collision."
+    },
+    {
+      "page": 8,
+      "a4": true,
+      "characters_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_finding": "Commands, roadmap and evidence index fit; final paragraph stays above footer."
+    }
+  ],
+  "render_dpi": 130,
+  "render_command": "pdftoppm -r 130 -png docs/solution_design.pdf tmp/pdfs/solution_design",
+  "page_renders": [
+    {
+      "page": 1,
+      "sha256": "4a0e8e519e4ad560abf279d93add5405acb03d6ac8ae6551283532158731bc2c",
+      "pixel_dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 2,
+      "sha256": "54abdcccb2176320866c91c40c66d0e1360bae01abf7637e9b1ae9ee59544b53",
+      "pixel_dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 3,
+      "sha256": "f9f0696e7c819f5f4bda212c104743b6c8d27c45bc80cf808579dcf8ffdd5148",
+      "pixel_dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 4,
+      "sha256": "e14e78ff0e12fe3614fad2f01fc60d80f5c015f0ade8f5bc754f948fa7574c3e",
+      "pixel_dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 5,
+      "sha256": "daa0a3255c90c534ed867d430f29a6e726e61f278c2d7f17a47255014866ab5e",
+      "pixel_dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 6,
+      "sha256": "a2bb92ac50a2b4158fafcd2a4048b4fd52762d3537bf25e6d108e07626c19499",
+      "pixel_dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 7,
+      "sha256": "c19bbb34e791e87f0917edc0ad1b8729bfbb7fda97ffe2218ca3b85e26165e64",
+      "pixel_dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 8,
+      "sha256": "96175c659c4fd56a0040321859239018e1555ba6c5372725ef6db32815e7fc32",
+      "pixel_dimensions": [
+        1075,
+        1521
+      ]
+    }
+  ],
+  "contact_sheet": "reports/design/contact_sheet.jpg",
+  "contact_sheet_sha256": "ac0583ce07959da0cb04538644df47535bf70b33aaa2ed1e1e8b2439ee82841a",
+  "visual_review_scope": "Assistant inspected the contact sheet and all eight individual PNGs; no independent human signoff",
+  "page_layout": [
+    {
+      "page": 1,
+      "content_height_pt": 581.15,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 2,
+      "content_height_pt": 623.9,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 3,
+      "content_height_pt": 678.5500000000001,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 4,
+      "content_height_pt": 662.95,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 5,
+      "content_height_pt": 647.15,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 6,
+      "content_height_pt": 640.5500000000001,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 7,
+      "content_height_pt": 633.15,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 8,
+      "content_height_pt": 709.45,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    }
+  ],
+  "byte_identical_rebuild": true,
+  "actual_example_seven_fields_match": true,
+  "all_six_core_result_rows_match": true,
+  "latency_usage_counts_match": true,
+  "assignment_required_topics": {
+    "business_problem_and_pain_points": [
+      1
+    ],
+    "target_users_and_user_journey": [
+      1,
+      2
+    ],
+    "ai_use_case_definition": [
+      2
+    ],
+    "conceptual_solution_design": [
+      3
+    ],
+    "technical_architecture_design": [
+      4
+    ],
+    "model_and_technique_selection": [
+      3,
+      8
+    ],
+    "data_requirements": [
+      2,
+      5
+    ],
+    "prompting_grounding_workflow": [
+      3,
+      5
+    ],
+    "evaluation_method": [
+      6
+    ],
+    "risks_and_mitigation": [
+      7
+    ],
+    "mvp_scope_and_roadmap": [
+      2,
+      8
+    ]
+  },
+  "evidence_source": "reports/test_results.json",
+  "evidence_source_sha256": "5235803bd3c1421a6cf47613d1bd24f2d07816b6ac812c852f3389ee85b1d4dc",
+  "actual_generation_requests": 0,
+  "paid_requests": 0,
+  "private_environment_modified": false,
+  "final_clean_install_and_submission_archive_pending_step": 14,
+  "local_documentation_links_checked": 127,
+  "broken_local_links": 0,
+  "source_and_wheel_build": true,
+  "design_and_authoring_source_in_source_distribution": true,
+  "configured_secret_and_private_files_excluded": true,
+  "lint": true,
+  "format": true,
+  "frozen_results_report_fresh": true,
+  "application_runtime_changed": false,
+  "documentation_snapshot_sha256": {
+    "README.md": "8993978c30f885ac9709847120db984cc18c45c1afaf728fcec8115c16d2e1f5",
+    "prompts/README.md": "595276d5384a05237d49fcca6b28647e4b3b6ad3df9d8da3bc9e788575614980",
+    "docs/assumptions.md": "db96a7f661a7bb112d04bb69ab124adc0f0da86c811a45d09ef6fda59091403f",
+    "docs/cli.md": "ded409471461a2708bdf9e04404b408f7ff2c004387b310ce14aa7d799e3fd7c",
+    "docs/data_contracts.md": "b43ebec5398f492c52af83ab8b4dcf9ffed2d8ce8b51804dab92b9ba7d186f02",
+    "docs/evaluation.md": "2d00aecf471ed7e34a9d8c53dba2756d0918c6d75c35cee813f5d37dde804971",
+    "docs/limitations.md": "891e5c36fd6c00e4a877bd8544f3ac88abedf96e91b70d1485978daeb1c77b83",
+    "docs/llm_integration.md": "fb27844bcc457071c140d976ea99ffe01f4045753e685a555b2575f1064e757a",
+    "docs/local_ai.md": "6f52460dda6543b3b5d5b39da9b2595fa3b907b0a845485f3dffcadb78dabf39",
+    "docs/policy_checks.md": "bb13136421477c1930f78a1f08d18255d05f14b9e6d7e4d3416aba75616c2b68",
+    "docs/reliability.md": "87bbed33deb8fa15072613046f184e45892db180c3399ef9a00d0111129a5e47",
+    "docs/scenarios.md": "ffa7973a36804d847c1a03ded4c43978797c2bd1ff99a7124461f5dac9f624cd",
+    "docs/solution_design.md": "5f3b9b8d4199a08b449b7612bfc47f30c5f3e63d46aea56fc1c132ffa3af45fc",
+    "docs/solution_design_authoring.md": "de9a67298f167c5aa886f855bee93403873c4c0ea86b3b99ad5cdd8a4a118cd2",
+    "docs/streamlit.md": "f2436f06522f033622f911317331abd787ff5e49530c5ce3c3ce0f3c020d2a73",
+    "docs/submission_guide.md": "8acd428358d5b98824fd22fc816fa3506862f80663ba7af9cb3fb8a39e325e0d",
+    "TODO.md": "cf2bb7893f19fb5583b042cab764513ddec7d27fe3b7d70ff8bfe09296498dce",
+    "pyproject.toml": "82ca8f6d1847d437befe4b29128e168fd9cf97dea3bb4e30fbe732b96130d2a5",
+    "scripts/build_solution_design.py": "d97595dacde0836f14607d999c569cad78365f5a276d3626ca2c7587f661ed87"
+  },
+  "unpacked_source_pdf_rebuild_identical": true,
+  "individual_page_renders_retained": false,
+  "temporary_pngs_removed_after_visual_review": true,
+  "retained_visual_evidence": "Contact sheet retained; individual 130-DPI render hashes and dimensions recorded for regeneration."
+}

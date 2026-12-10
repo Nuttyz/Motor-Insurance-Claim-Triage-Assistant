@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under the policy. However, the claim requires manual review due to the need for claim history verification within the twelve-month period prior to submission. The absence of claim history information necessitates further investigation to ensure there are no repeated claims or other risk factors.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The event type is clearly covered, but the missing claim history introduces uncertainty. The absence of this information prevents a definitive assessment, hence the medium confidence level. The claim history is required to evaluate potential risk flags or repeated claims, which are critical for final decision-making by the officer."
+      }
+    }
+  ]
+}

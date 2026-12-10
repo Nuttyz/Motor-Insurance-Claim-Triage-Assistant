@@ -1,0 +1,42 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under the policy. However, the submission status of required documents is unknown, necessitating further verification.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The event type is clearly covered, but the submission status of required documents is unknown, leading to medium confidence in the assessment. Missing documents alone do not establish fraud, and the routing requires manual review for completeness and clarity before final decision-making by the officer."
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under the policy. However, the submission status of required documents is unknown, necessitating further verification.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The event type is clearly covered, but the submission status of required documents is unknown, leading to a medium confidence level in the assessment. No fraud indicators or clear exclusions are present, so a manual review is recommended for final determination by the officer."
+      }
+    }
+  ]
+}

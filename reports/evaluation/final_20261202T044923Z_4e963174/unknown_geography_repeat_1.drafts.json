@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The event is classified as an accidental collision, which is covered under COV-01. However, the geographic coverage of the incident is unknown, which may trigger an exclusion under EXC-04. The claim requires confirmation of whether the incident occurred within the permitted geographic coverage. The absence of this information necessitates further investigation.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The coverage is potentially valid, but the geographic coverage remains unconfirmed, leading to uncertainty in the assessment. This uncertainty justifies a Medium confidence level as the basis for the Manual review recommendation."
+      }
+    }
+  ]
+}

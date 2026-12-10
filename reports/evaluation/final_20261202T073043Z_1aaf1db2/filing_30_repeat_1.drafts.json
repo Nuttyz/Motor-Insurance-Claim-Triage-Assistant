@@ -1,0 +1,42 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Standard processing. The event is classified as an accidental collision, which is covered under the policy. No exclusions apply based on the provided information. The claim is recommended for standard processing as there are no unresolved discrepancies or risk flags.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The event type (collision) is clearly covered, and the claim description aligns with the policy's covered events. No missing documents or risk flags are identified in the provided inventory. The assessment is based on the factual information provided without uncertainty or conflicting data."
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Standard processing. The event is classified as an accidental collision, which is covered under the policy. No exclusions apply based on the provided information. The claim is recommended for standard processing as there are no unresolved discrepancies or risk flags.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The event type (collision) is clearly covered, and no conflicting or missing information is present. The claim meets the criteria for standard processing without requiring further review or documentation verification."
+      }
+    }
+  ]
+}

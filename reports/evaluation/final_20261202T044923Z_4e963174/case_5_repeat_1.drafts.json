@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "flood",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported flood damage that happened 45 days ago.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported flood damage that occurred 45 days ago.",
+        "reasoning": "Manual review. The flood damage is covered under COV-04. However, the claim was filed 45 days after the incident, which may trigger a late-submission exclusion under EXC-05. The reason for the delay is missing, and the validity of the late submission remains unresolved. This requires further clarification to determine if the exclusion applies.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The coverage is clear, but the late submission reason is missing, leading to uncertainty about the exclusion applicability. This necessitates manual review for resolution before a final decision can be made by the officer."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The incident report states a collision. The witness describes fire instead. The event cause is disputed.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "conflicting_information",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The incident report states a collision. The witness describes fire instead. The event cause is disputed.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The incident report states a collision, but a witness describes fire, leading to a disputed event cause.",
+        "reasoning": "Manual review. The initial coverage assessment is 'Likely covered' based on the collision event (COV-01). However, there is conflicting information between the incident report and witness account, which introduces uncertainty. This discrepancy necessitates further investigation, hence the recommendation for Manual review.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The coverage is likely applicable based on the reported collision, but the conflicting information about the event cause introduces material uncertainty, warranting a Medium confidence level in the assessment."
+      }
+    }
+  ]
+}

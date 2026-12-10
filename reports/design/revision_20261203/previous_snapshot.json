@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-03",
+  "note": "Pre-revision hashes; original design and builder remain inside the frozen December-2 ZIP.",
+  "sha256": {
+    "docs/solution_design.pdf": "4965619fdac6ab07efe9a1fc86245d57f34be6a1f83fb0d6e40c3231d5b98771",
+    "docs/solution_design.md": "5f3b9b8d4199a08b449b7612bfc47f30c5f3e63d46aea56fc1c132ffa3af45fc",
+    "scripts/build_solution_design.py": "d97595dacde0836f14607d999c569cad78365f5a276d3626ca2c7587f661ed87",
+    "dist/motor_claim_triage_submission_2026-12-02.zip": "10a6ae6800ce210c065b66acb913805b62ebb6db93cfa6bad2d4064620f3d37a",
+    "dist/SHA256SUMS": "23380462c0115ca3a124767400583863a063eafe2a7c8f29ed9154f1dee01245"
+  }
+}

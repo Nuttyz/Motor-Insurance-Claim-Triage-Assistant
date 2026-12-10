@@ -1,6 +1,6 @@
 # Five synthetic assignment scenarios
 
-Status: inputs and human-authored expected results prepared in step 4. Step 5 now compares actual deterministic policy results against them using manual observations; live-model results remain future work. See [policy checks](policy_checks.md) and `reports/rules/results.json` for the separate rules-only evidence.
+Status: inputs and human-authored expected results prepared in step 4. The rules-only runner compares deterministic results using manual observations; actual local-model evaluation is complete in the [results report](../reports/test_results.md), including all repeats and residual findings. See [policy checks](policy_checks.md) and `reports/rules/results.json` for the separate rules-only evidence.
 
 ## Artifacts and separation
 
@@ -37,7 +37,7 @@ The original summaries are preserved separately because these inputs intentional
 
 Coverage remains preliminary. The manifest explicitly lists acceptable alternative coverage labels, which still require consistent reasoning. Reference confidence is advisory: the exact High/3, Medium/2, Low/1 mapping is mandatory, but a model's supported confidence need not match the example word for word.
 
-The expected information requests are exact in meaning; an evaluator should allow equivalent wording while rejecting invented unrelated omissions. The step 5 rules-only check compares actual finding codes and routes against these targets; AI wording/interpretation evaluation remains future work.
+The expected information requests are exact in meaning; an evaluator should allow equivalent wording while rejecting invented unrelated omissions. The step 5 rules-only check compares actual finding codes and routes against these targets; the separate [actual results report](../reports/test_results.md) assesses AI interpretation and prose without treating correct rule fields as proof of semantic correctness.
 
 ### Case 1
 
@@ -65,7 +65,7 @@ Four prior claims have synthetic submission dates **2026-01-15**, **2026-03-20**
 
 Flood, the 45-day delay, and absence of a late reason are preserved. All routine documents are supplied. History is mocked as zero, dates are exactly 45 days apart, and both late reason and assessment source remain `null`; validity remains `unknown`.
 
-The brief permits Manual review or Rejection review, but our finalized default is **Manual review pending a reason and officer assessment**. The manifest preserves both facts separately: the human reference's canonical route is Manual review, while `brief_accepted_routes` records the broader assignment allowance. A future report should distinguish agreement with our rule from the brief's allowed direction set. Missing reason must not be presented as a confirmed invalid reason.
+The brief permits Manual review or Rejection review, but our finalized default is **Manual review pending a reason and officer assessment**. The manifest preserves both facts separately: the human reference's canonical route is Manual review, while `brief_accepted_routes` records the broader assignment allowance. The results report distinguishes agreement with our rule from the brief's allowed direction set. Missing reason must not be presented as a confirmed invalid reason.
 
 ## Expected findings and reasoning
 

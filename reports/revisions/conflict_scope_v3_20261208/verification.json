@@ -1,0 +1,51 @@
+{
+  "revision_date": "2026-12-08",
+  "reliability_version": "3.2.0",
+  "scope": "Conflict-denial wording validation; defer narrative conflicting_information and material_story_inconsistency while retaining objective checks.",
+  "offline_tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 382,
+    "failed": 0
+  },
+  "lint": {
+    "tool": "ruff",
+    "scope": "changed application/test Python files",
+    "passed": true
+  },
+  "real_model_verification": {
+    "file": "verified_case2.run.json",
+    "completed": true,
+    "route": "Rejection review",
+    "coverage": "Not covered",
+    "confidence": "High/3",
+    "claim": "One local smoke only, not a new benchmark. Initial sandbox-only runtime probe returned an explicit zero-generation fallback."
+  },
+  "source_v2_sha256": {
+    "deliverables/motor_insurance_claim_triage_solution_design_updated_v2.docx": "703720a8171e59c89a32acd044e37a4ae7b5b66b9b95b8116096b57b5282d8b7",
+    "deliverables/motor_insurance_claim_triage_solution_design_updated_v2.pptx": "339564b8c1b81f248180b0ad18248a6a531be060c2ea91f9446bab5d1e91a112"
+  },
+  "v2_unchanged": true,
+  "deliverables": {
+    "deliverables/motor_insurance_claim_triage_solution_design_updated_v3.docx": "6e265183b006c5ecc40643732d413c9bb20645e4e0a70f497ad0558c09569e13",
+    "deliverables/motor_insurance_claim_triage_solution_design_updated_v3.pptx": "2900164cde58eb0192a6f110a44746d8d440f3f7de511b2d04db55fb7a952a1a"
+  },
+  "document_review": {
+    "pages": 8,
+    "all_pages_rendered_and_visually_reviewed": true,
+    "preserved_parts": "Only word/document.xml and word/footer1.xml changed from v2."
+  },
+  "presentation_review": {
+    "slides": 8,
+    "all_slides_rendered_and_visually_reviewed": true,
+    "native_notes_checked": true,
+    "package_and_layout_checks": "passed",
+    "first_party_import": "passed",
+    "native_powerpoint_execution": false,
+    "cover_style": "Unchanged title, visually compared with source import. Optional style resolver could not resolve the source title inheritance; separate font/geometry checks passed."
+  },
+  "limitations": [
+    "Narrative judgments require insurer-approved definitions and independent annotations.",
+    "English wording checks are bounded and do not prove semantic correctness.",
+    "Frozen December 2 metrics and archives remain historical; no full revised real-model batch was run."
+  ]
+}

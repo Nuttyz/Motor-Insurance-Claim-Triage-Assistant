@@ -1,0 +1,22 @@
+{
+  "step": 10,
+  "date": "2026-12-02",
+  "final_report": "reports/evaluation/final_20261202T073043Z_1aaf1db2/report.json",
+  "offline_tests_passed": 364,
+  "simulated_faults_passed": 60,
+  "simulated_faults_total": 60,
+  "simulated_fault_report": "reports/evaluation/faults_aa3479ae.json",
+  "final_source_connector_checks_passed": 4,
+  "final_source_connector_generation_requests": 0,
+  "result_audits_validated": 41,
+  "source_and_evaluator_hashes_match": true,
+  "artifact_hashes_match": true,
+  "lint": true,
+  "format": true,
+  "dependencies": true,
+  "source_and_wheel_build": true,
+  "configured_secret_excluded": true,
+  "isolated_wheel_prompts_inputs_fallback_verified": true,
+  "paid_calls": 0,
+  "quality_caveat": "41 policy passes are not 41 fully correct AI explanations. See prose_review.json; targeted quality 27/41 with six explicit degraded outputs."
+}

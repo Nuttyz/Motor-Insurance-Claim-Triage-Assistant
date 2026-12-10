@@ -17,6 +17,9 @@ htmlcov/
 dist/
 build/
 
+# Temporary authoring files
+/tmp/
+
 # Local audit output is not automatically submission evidence.
 logs/
 reports/local/
@@ -26,5 +29,11 @@ reports/local/
 .idea/
 .vscode/
 
-# Assignment file
-2026 AI Engineer test case.pdf
+# Local work notes and original assignment
+/CONTINUATION_NOTES.md
+/IMPLEMENTATION_PLAN.md
+/TODO.md
+/2026 AI Engineer test case.pdf
+
+# Office lock files
+~$*

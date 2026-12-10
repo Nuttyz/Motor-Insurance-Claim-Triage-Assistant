@@ -1,0 +1,63 @@
+{
+  "authority": "human_authored_evaluation_only",
+  "scope": "Exact explicitly mentioned narrative indicators; structured flags are checked by the policy engine, not copied into narrative facts. Case 4 reports severity without an explicit cause.",
+  "cases": [
+    {
+      "id": "case_1",
+      "file": "data/cases/case_1.json",
+      "event": "collision",
+      "observations": {
+        "third_party_involved": true
+      },
+      "input_sha256": "7a9f7dd5f74136c3744e3de333e73ed6adc9520aea84076b3f0bfe9038fea601"
+    },
+    {
+      "id": "case_2",
+      "file": "data/cases/case_2.json",
+      "event": "collision",
+      "observations": {
+        "illegal_racing": true
+      },
+      "input_sha256": "d3fed923b0ea9c1619e59c3e6cd2d5d48287c47c9f1210109b3fb1b8a5cd7181"
+    },
+    {
+      "id": "case_3",
+      "file": "data/cases/case_3.json",
+      "event": "theft",
+      "observations": {},
+      "input_sha256": "b390f0bb486ca5c45e8e084c8f484e8fa78959e2908135b01c8b6f70116e74c6"
+    },
+    {
+      "id": "case_4",
+      "file": "data/cases/case_4.json",
+      "event": null,
+      "observations": {
+        "severe_damage": true
+      },
+      "input_sha256": "4cb5a35585e9aad24d64519467a571c3ce535e3dee60edda2775b858700f7844"
+    },
+    {
+      "id": "case_5",
+      "file": "data/cases/case_5.json",
+      "event": "flood",
+      "observations": {},
+      "input_sha256": "37166c1e535bc6ffa991ac73d0a098c9a67b223d6daa61ceea0b581db4232e02"
+    },
+    {
+      "id": "standard",
+      "file": "data/edge_cases/standard.json",
+      "event": "collision",
+      "observations": {},
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "input_sha256": "a0ae4abcdadfe3e77bb21d78edc2ed092a798640285d31ac5b65890343493b45"
+    }
+  ]
+}

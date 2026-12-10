@@ -1,0 +1,97 @@
+<div id="claim-triage-flow">
+  <h2>From claim input to officer review</h2>
+  <div class="flow-legend" aria-label="Layer colors">
+    <span><i class="user-mark"></i>User</span>
+    <span><i class="system-mark"></i>Python system</span>
+    <span><i class="model-mark"></i>LLM</span>
+  </div>
+  <svg class="flow-diagram" role="img" aria-label="Eleven steps flowing downward: user input, Python validation and preparation, first LLM interpretation, Python evidence and policy checks, second LLM explanation, Python output checks and display, then human review."></svg>
+  <div class="text-small text-muted">Normal successful flow. Both LLM calls use the same local qwen3:8b model through Ollama.</div>
+</div>
+<style>
+  #claim-triage-flow { color:var(--foreground); }
+  #claim-triage-flow h2 { margin-bottom:calc(var(--font-size-base) * .75); }
+  #claim-triage-flow .flow-legend { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base) * 1.2); margin-bottom:calc(var(--font-size-base) * 1); }
+  #claim-triage-flow .flow-legend span { display:flex; align-items:center; gap:calc(var(--font-size-base) * .4); }
+  #claim-triage-flow .flow-legend i { display:inline-block; width:12px; height:12px; }
+  #claim-triage-flow .user-mark { background:var(--viz-series-1); }
+  #claim-triage-flow .system-mark { background:var(--viz-series-2); }
+  #claim-triage-flow .model-mark { background:var(--viz-series-3); }
+  #claim-triage-flow .flow-diagram { width:100%; display:block; }
+  #claim-triage-flow .flow-diagram text { fill:var(--foreground); font-family:inherit; }
+  #claim-triage-flow .flow-diagram .node-title { font-weight:500; }
+  #claim-triage-flow .flow-diagram .node-detail { fill:var(--muted-foreground); }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('claim-triage-flow');
+  const svg = root.querySelector('.flow-diagram');
+  const ns = 'http://www.w3.org/2000/svg';
+  const steps = [
+    ['USER',1,'Enter the claim','Provide claim details, document metadata and history. Click Run triage.'],
+    ['PYTHON SYSTEM',2,'Validate the input','Check field formats, dates and document records.'],
+    ['PYTHON SYSTEM',2,'Prepare the first request','Check the local model, load policy and prepare narrative text with instructions.'],
+    ['LLM · FIRST CALL',3,'Interpret the incident','Extract the event and observations, with supporting text from the input.'],
+    ['PYTHON SYSTEM',2,'Check the extracted facts','Validate the response structure and its evidence references.'],
+    ['PYTHON SYSTEM',2,'Apply policy and checklist rules','Combine user fields with accepted facts. Calculate coverage, missing items, risks and routing.'],
+    ['PYTHON SYSTEM',2,'Prepare the explanation request','Package the checked findings and relevant uncertainty for the model.'],
+    ['LLM · SECOND CALL',3,'Write the explanation','Generate the summary and explanation. Choose an allowed confidence label.'],
+    ['PYTHON SYSTEM',2,'Check and assemble the result','Check wording, map the confidence score and attach source references.'],
+    ['PYTHON SYSTEM',2,'Display the assessment','Show the results and offer JSON downloads.'],
+    ['USER',1,'Review and decide','Review the evidence and recommendation. Request information or decide the next action.']
+  ];
+  function element(name,attrs,parent=svg) {
+    const e=document.createElementNS(ns,name);
+    for(const [key,value] of Object.entries(attrs)) e.setAttribute(key,value);
+    parent.appendChild(e); return e;
+  }
+  const canvas=document.createElement('canvas');
+  const measure=canvas.getContext('2d');
+  function wrap(text,maxWidth,font) {
+    measure.font=font;
+    const lines=[]; let line='';
+    for(const word of text.split(' ')) {
+      const next=line ? line+' '+word : word;
+      if(line && measure.measureText(next).width>maxWidth) {lines.push(line);line=word;} else line=next;
+    }
+    if(line) lines.push(line);
+    return lines;
+  }
+  function draw() {
+    const width=Math.max(280,root.clientWidth);
+    const font=getComputedStyle(root);
+    const size=parseFloat(font.fontSize)||14;
+    const family=font.fontFamily;
+    const lh=size*1.45;
+    const boxW=Math.min(width-4,560), x=(width-boxW)/2, textW=boxW-40;
+    svg.replaceChildren();
+    const defs=element('defs',{});
+    const marker=element('marker',{id:'triage-down-arrow',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},defs);
+    element('path',{d:'M 1 1 L 9 5 L 1 9',fill:'none',stroke:'var(--muted-foreground)','stroke-width':1.5},marker);
+    let y=2;
+    steps.forEach(([role,color,title,detail],index)=>{
+      const titles=wrap((index+1)+'. '+title,textW,`500 ${size}px ${family}`);
+      const details=wrap(detail,textW,`400 ${size}px ${family}`);
+      const h=24+lh+titles.length*lh+8+details.length*lh+16;
+      const group=element('g',{});
+      element('rect',{x,y,width:boxW,height:h,rx:10,fill:`var(--viz-series-${color})`,'fill-opacity':'.13',stroke:'var(--border)','stroke-width':1},group);
+      element('rect',{x:x+1,y:y+12,width:4,height:h-24,rx:2,fill:`var(--viz-series-${color})`},group);
+      let ty=y+24;
+      const label=element('text',{x:width/2,y:ty,'text-anchor':'middle',class:'text-small'},group);label.textContent=role;
+      ty+=lh;
+      titles.forEach(line=>{const t=element('text',{x:width/2,y:ty,'text-anchor':'middle',class:'node-title'},group);t.textContent=line;ty+=lh;});
+      ty+=8;
+      details.forEach(line=>{const t=element('text',{x:width/2,y:ty,'text-anchor':'middle',class:'node-detail'},group);t.textContent=line;ty+=lh;});
+      y+=h;
+      if(index<steps.length-1) {
+        element('line',{x1:width/2,y1:y+4,x2:width/2,y2:y+25,stroke:'var(--muted-foreground)','stroke-width':1.5,'marker-end':'url(#triage-down-arrow)'});
+        y+=32;
+      }
+    });
+    svg.setAttribute('viewBox',`0 0 ${width} ${y+6}`);
+    svg.setAttribute('height',y+6);
+  }
+  new ResizeObserver(draw).observe(root);
+  draw();
+})();
+</script>

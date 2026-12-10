@@ -1,0 +1,42 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Rejection review. The event is classified as a collision, which is covered under the policy. However, the claim is flagged for geographic exclusion as the incident occurred outside the permitted geography. This exclusion is explicitly stated in the policy, and the structured assessment confirms the event is outside the allowed territory. The narrative assessment is null, indicating no additional details were provided. The exclusion applies without requiring further geographic boundary definitions. The claim is routed for Rejection review, and the final decision remains with the claim officer.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The geographic exclusion is explicitly stated in the policy and confirmed by the structured assessment. However, the narrative assessment is null, which introduces uncertainty about the exact nature of the geographic exclusion. This uncertainty reduces confidence to Medium, as the exclusion is based on a structured assessment without narrative confirmation. The claim is flagged for Rejection review, and the officer will make the final determination."
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Rejection review. The event is classified as a collision, which is covered under the policy. However, the claim is flagged for geographic exclusion as the incident occurred outside the permitted geography. This exclusion is explicitly stated in the policy, and the structured assessment confirms the event is outside the permitted geography. The narrative assessment is not provided, so there is a potential disagreement between the structured and narrative assessments. The claim is routed for Rejection review, and the final decision remains with the claim officer.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The structured assessment confirms the geographic exclusion, but the narrative assessment is missing. This creates uncertainty about the validity of the exclusion. The absence of a narrative assessment means the officer must assess whether the structured assessment is accurate and whether the exclusion applies. This uncertainty justifies a Medium confidence level in the assessment."
+      }
+    }
+  ]
+}

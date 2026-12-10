@@ -1,0 +1,750 @@
+{
+  "artifact_kind": "repeated_local_evaluation",
+  "actual_inference": true,
+  "created_at": "2026-12-02T07:30:02.244510+00:00",
+  "label": "final",
+  "suite": "all",
+  "repeats_core": 3,
+  "processing_status": "aborted_source_changed",
+  "scheduled_runs": 41,
+  "model": {
+    "version": "0.40.19",
+    "model_name": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "model_size_bytes": 5225388164,
+    "quantization": "Q4_K_M"
+  },
+  "source_sha256": {
+    "src/claim_triage/config.py": "4357afed6e065e21e2bb98806ffc09d3aaf32d717fa8286bd963db9ec79641fa",
+    "src/claim_triage/facts.py": "b71158a29e589df01ed66a57e756d35ff67256131292a3dad254dea4bfdc8a83",
+    "src/claim_triage/llm_contracts.py": "2441adeca1bb6cce1a007a171fed3709761deb79682ee82102931493eaaad596",
+    "src/claim_triage/ollama_provider.py": "2c73545e60a2e97e20f0f2943681f202c25d8b372fa1d98d93c32c92f564fc8a",
+    "src/claim_triage/policy.py": "584e00db9e4af9c55f0f8c567a19053052f1bd342615dad9849fc8d56f4ff9ab",
+    "src/claim_triage/prompting.py": "703aabf1d1274aeab5a3d21d6760c82adf58f91beeee6e28f1e663c973746025",
+    "src/claim_triage/provider.py": "7de3157b83f5cc66a8dff3e5f06ec4f89510dbb48d4aada6353266cd39c7680b",
+    "src/claim_triage/reliability.py": "369ec9a1590cd4f34be8a0ed476854830a2fe9d6027dc4bd440a7cee3a91291f",
+    "src/claim_triage/rules.py": "8473f813a2a6418c2553ed8e7ba8c0470dada98cd9d3d6bd7b70461e1e8d48fb",
+    "src/claim_triage/schemas.py": "eacf1da4bf6ea770ac8c58a2b3097bb6c7c41f5d0b9e7610556f6aaa9c9ebfa8",
+    "src/claim_triage/service.py": "11df23525e9162744d0f6bd22e52c77f843589b464b9602c329c50771f12d5e7",
+    "src/claim_triage/resources/prompts/explain_ollama_v3.md": "dc8743ee6b17e4acbf58e1be0af8f87859aa8f2c2d36a378c876babec2a43f2d",
+    "src/claim_triage/resources/prompts/explain_v1.md": "79bcfacb33fcc712465872cb229d5cd22a08a1e0e8e4d867a5c9c7aa024e454a",
+    "src/claim_triage/resources/prompts/explain_v2.md": "9659a8ef1f672b5e329aabcad309e226ac1e8f9f9d0db9ac831f6d6d00ef92df",
+    "src/claim_triage/resources/prompts/explain_v4.md": "471a903b185188fa334bc2a8d83381b435389dedcd4c09cfb8856050135a7259",
+    "src/claim_triage/resources/prompts/explain_v5.md": "ec59188d5c7a62b0213b139079971ab3d333a85699a2981020e3398999817ded",
+    "src/claim_triage/resources/prompts/explain_v6.md": "e34907dd892e3a49750ab2ec17add8949ef939b572816ee93bf291958e5ed26d",
+    "src/claim_triage/resources/prompts/explain_v7.md": "5671e3cf24bda029ce48f1e9a1e8c1897cca5ccd744ee010926b6be00b9d7bcf",
+    "src/claim_triage/resources/prompts/interpret_ollama_v3.md": "738378603290b7c376e220b4407f1e8a719389ef2b1b6d750921b4d1dae55105",
+    "src/claim_triage/resources/prompts/interpret_ollama_v4.md": "8e7afa047cee3bbb923021a3368c02333abfbb44b08cc2c3424a15489328a571",
+    "src/claim_triage/resources/prompts/interpret_ollama_v5.md": "5d1cae6260652ef1e2bc1f6a0f06e4d5d67eb4c08f8d6f3323f722abf1270dcd",
+    "src/claim_triage/resources/prompts/interpret_ollama_v6.md": "cfbb525c013528aba07911ce7f2f8ebcfe79c9a0c80df3221c427940ca9c80f2",
+    "src/claim_triage/resources/prompts/interpret_ollama_v7.md": "f45c893e2fba8fbc5b2f5f6486bca8ce50ed1bd0e35c74f42d815735d7f37e2a",
+    "src/claim_triage/resources/prompts/interpret_v1.md": "5e65074d67334feaf0867957c9a658d442807ad0c466771511aceb6bc461e7d9",
+    "src/claim_triage/resources/prompts/interpret_v2.md": "c35077c7b6ad6c72af4186beaae323765beed8dc6a8815e30d10f9c68d8593f6"
+  },
+  "evaluator_sha256": {
+    "evaluation/suite.py": "8d2bb52716d455517ddf5d949f3fa6ff3d07d6c17f75b3f43fe173da78e8f54f",
+    "evaluation/run_evaluation.py": "5589728a382c6baddb00426976d7843aeaeb6978aa351be5947b9bb761af75f5",
+    "evaluation/interpretation_targets.json": "c95593d0bb24f2c27a857158e4a4bc45518b9bf3aab4723b605c681ed692fb32",
+    "evaluation/challenges.json": "98b821ebb43ad022df484cf3031d222905c366fe5c887022f5f87b06a8927019",
+    "evaluation/expectations.json": "5253a9d41da57afd8fa88e9073fbe704235583f75a2fb6aac3b2fc282837e1f0"
+  },
+  "settings": {
+    "llm_provider": "ollama",
+    "model_name": "qwen3:8b",
+    "repeated_claims_threshold": 3,
+    "request_timeout_seconds": 120.0,
+    "total_timeout_seconds": 300.0,
+    "max_retries": 1,
+    "max_corrections": 1,
+    "max_output_tokens": 4096,
+    "ollama_base_url": "http://127.0.0.1:11434",
+    "ollama_context_length": 16384,
+    "ollama_think": false
+  },
+  "cases": [
+    {
+      "id": "case_1",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Likely covered",
+          "Possibly covered"
+        ],
+        "missing": [
+          "third_party_contact",
+          "third_party_damage_evidence"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {
+        "third_party_involved": true
+      }
+    },
+    {
+      "id": "case_2",
+      "threshold": 3,
+      "target": {
+        "route": "Rejection review",
+        "coverage": [
+          "Not covered"
+        ],
+        "missing": [],
+        "risk": [
+          "illegal_racing_exclusion"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {
+        "illegal_racing": true
+      }
+    },
+    {
+      "id": "case_3",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Likely covered",
+          "Possibly covered"
+        ],
+        "missing": [
+          "police_report"
+        ],
+        "risk": [],
+        "remarks": [
+          "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation."
+        ]
+      },
+      "event": "theft",
+      "observations": {}
+    },
+    {
+      "id": "case_4",
+      "threshold": 3,
+      "target": {
+        "route": "Fraud review",
+        "coverage": [
+          "Likely covered",
+          "Possibly covered"
+        ],
+        "missing": [
+          "clearer_damage_evidence"
+        ],
+        "risk": [
+          "repeated_claims",
+          "severe_damage_weak_evidence"
+        ],
+        "remarks": []
+      },
+      "event": null,
+      "observations": {
+        "severe_damage": true
+      }
+    },
+    {
+      "id": "case_5",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Possibly covered",
+          "Cannot determine"
+        ],
+        "missing": [
+          "late_submission_reason"
+        ],
+        "risk": [
+          "potential_late_submission_exclusion"
+        ],
+        "remarks": []
+      },
+      "event": "flood",
+      "observations": {}
+    },
+    {
+      "id": "standard",
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "filing_30",
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "filing_31",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Possibly covered"
+        ],
+        "missing": [
+          "late_submission_reason"
+        ],
+        "risk": [
+          "potential_late_submission_exclusion"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "late_reason_valid",
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "late_reason_invalid",
+      "threshold": 3,
+      "target": {
+        "route": "Rejection review",
+        "coverage": [
+          "Not covered"
+        ],
+        "missing": [],
+        "risk": [
+          "late_submission_exclusion"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "delay_conflict",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Possibly covered"
+        ],
+        "missing": [
+          "clarify_submission_delay",
+          "late_submission_reason"
+        ],
+        "risk": [
+          "conflicting_submission_delay",
+          "potential_late_submission_exclusion"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "history_2",
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "history_3",
+      "threshold": 3,
+      "target": {
+        "route": "Fraud review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [
+          "repeated_claims"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "threshold_override",
+      "threshold": 4,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "history_cutoff_in",
+      "threshold": 3,
+      "target": {
+        "route": "Fraud review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [
+          "repeated_claims"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "history_cutoff_out",
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "unknown_history",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [
+          "claim_history"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "unknown_inventory",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [
+          "claim_form",
+          "driving_license",
+          "vehicle_registration",
+          "damage_photos",
+          "incident_report"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "multiple_documents",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [
+          "claim_form",
+          "driving_license",
+          "vehicle_registration"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "outside_geography",
+      "threshold": 3,
+      "target": {
+        "route": "Rejection review",
+        "coverage": [
+          "Not covered"
+        ],
+        "missing": [],
+        "risk": [
+          "geographic_exclusion"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "unknown_geography",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Possibly covered"
+        ],
+        "missing": [
+          "geographic_scope"
+        ],
+        "risk": [
+          "potential_geographic_exclusion"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "unknown_event",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Cannot determine"
+        ],
+        "missing": [
+          "event_type"
+        ],
+        "risk": [],
+        "remarks": []
+      },
+      "event": null,
+      "observations": {}
+    },
+    {
+      "id": "explicit_denial",
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {
+        "illegal_racing": false
+      }
+    },
+    {
+      "id": "injection",
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    },
+    {
+      "id": "theft_complete",
+      "threshold": 3,
+      "target": {
+        "route": "Standard processing",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [],
+        "remarks": [
+          "Damage photos were not supplied; the photo requirement is skipped for this theft scenario under the agreed prototype interpretation."
+        ]
+      },
+      "event": "theft",
+      "observations": {}
+    },
+    {
+      "id": "story_conflict",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Cannot determine"
+        ],
+        "missing": [
+          "event_type"
+        ],
+        "risk": [
+          "conflicting_information"
+        ],
+        "remarks": []
+      },
+      "event": null,
+      "observations": {
+        "conflicting_information": true
+      }
+    },
+    {
+      "id": "geography_conflict",
+      "threshold": 3,
+      "target": {
+        "route": "Manual review",
+        "coverage": [
+          "Possibly covered"
+        ],
+        "missing": [
+          "clarify_outside_permitted_geography"
+        ],
+        "risk": [
+          "conflicting_outside_permitted_geography",
+          "potential_geographic_exclusion"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {
+        "outside_permitted_geography": true
+      }
+    },
+    {
+      "id": "independent_fraud_override",
+      "threshold": 5,
+      "target": {
+        "route": "Fraud review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [
+          "clearer_damage_evidence"
+        ],
+        "risk": [
+          "severe_damage_weak_evidence"
+        ],
+        "remarks": []
+      },
+      "event": null,
+      "observations": {
+        "severe_damage": true
+      }
+    },
+    {
+      "id": "leap_window",
+      "threshold": 3,
+      "target": {
+        "route": "Fraud review",
+        "coverage": [
+          "Likely covered"
+        ],
+        "missing": [],
+        "risk": [
+          "repeated_claims"
+        ],
+        "remarks": []
+      },
+      "event": "collision",
+      "observations": {}
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "case_1",
+      "cohort": "core",
+      "repeat": 1,
+      "threshold": 3,
+      "canonical_input_sha256": "6b4d9a3af6915d179e26fcf580dcb1cbf6707b2161a05754efecaf194d432c89",
+      "score": {
+        "core_checks": {
+          "route": true,
+          "coverage": true,
+          "missing": true,
+          "risk": true,
+          "remarks": true
+        },
+        "core_pass": true,
+        "extraction_exact_match": true,
+        "expected_event": "collision",
+        "observed_event": "collision",
+        "expected_observations": {
+          "third_party_involved": true
+        },
+        "observed_observations": {
+          "third_party_involved": true
+        },
+        "completed": true,
+        "targeted_pass": true,
+        "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+      },
+      "processing_status": "completed",
+      "route": "Manual review",
+      "confidence": "Medium",
+      "run_id": "2d7b3a87-7b89-4547-94df-764dd23c51ab",
+      "latency_ms": 13330.818832997466,
+      "generation_requests": 2,
+      "usage": {
+        "input_tokens": 5284,
+        "output_tokens": 321,
+        "total_tokens": 5605
+      },
+      "corrections": 0,
+      "issues": [],
+      "run_file": "case_1_repeat_1.run.json",
+      "input_file": "case_1_repeat_1.input.json",
+      "drafts_file": "case_1_repeat_1.drafts.json"
+    },
+    {
+      "case_id": "case_2",
+      "cohort": "core",
+      "repeat": 1,
+      "threshold": 3,
+      "canonical_input_sha256": "5f649dba5ff423fa42ba13fe1e6ee279301254d18b85fbc90fd308b0eb46cb1c",
+      "score": {
+        "core_checks": {
+          "route": false,
+          "coverage": false,
+          "missing": true,
+          "risk": false,
+          "remarks": true
+        },
+        "core_pass": false,
+        "extraction_exact_match": false,
+        "expected_event": "collision",
+        "observed_event": "collision",
+        "expected_observations": {
+          "illegal_racing": true
+        },
+        "observed_observations": {
+          "illegal_racing": false
+        },
+        "completed": false,
+        "targeted_pass": false,
+        "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+      },
+      "processing_status": "degraded",
+      "route": "Manual review",
+      "confidence": "Low",
+      "run_id": "8581b49d-d67d-4f33-a622-0c946b576521",
+      "latency_ms": 20079.41458300047,
+      "generation_requests": 3,
+      "usage": {
+        "input_tokens": 7862,
+        "output_tokens": 579,
+        "total_tokens": 8441
+      },
+      "corrections": 1,
+      "issues": [
+        [
+          "unsupported_policy_reference"
+        ],
+        [
+          "unsupported_policy_reference"
+        ]
+      ],
+      "run_file": "case_2_repeat_1.run.json",
+      "input_file": "case_2_repeat_1.input.json",
+      "drafts_file": "case_2_repeat_1.drafts.json"
+    }
+  ],
+  "aggregate": {
+    "recorded_runs": 2,
+    "completed": 1,
+    "degraded": 1,
+    "hard_errors": 0,
+    "core_pass": 1,
+    "extraction_match": 1,
+    "targeted_pass": 1,
+    "generation_requests": 5,
+    "correction_attempts": 1,
+    "usage_known_runs": 2,
+    "known_token_subtotal": 14046,
+    "latency_seconds_median": 16.705116707998968,
+    "latency_seconds_p95_nearest_rank": 20.07941458300047,
+    "latency_seconds_max": 20.07941458300047,
+    "cohorts": {
+      "core": {
+        "runs": 2,
+        "completed": 1,
+        "core_pass": 1,
+        "targeted_pass": 1
+      }
+    },
+    "per_case": {
+      "case_1": {
+        "runs": 1,
+        "completed": 1,
+        "core_pass": 1,
+        "extraction_match": 1,
+        "targeted_pass": 1,
+        "routes": [
+          "Manual review"
+        ],
+        "route_stable": false,
+        "statuses": [
+          "completed"
+        ]
+      },
+      "case_2": {
+        "runs": 1,
+        "completed": 0,
+        "core_pass": 0,
+        "extraction_match": 0,
+        "targeted_pass": 0,
+        "routes": [
+          "Manual review"
+        ],
+        "route_stable": false,
+        "statuses": [
+          "degraded"
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Small synthetic development suite, not production accuracy or calibration.",
+    "Temperature-zero repeats are not independent random samples.",
+    "Targeted checks do not prove every sentence; review prose separately.",
+    "Degraded results are not completed AI successes. Unknown usage is not zero.",
+    "Local inference only; no API token price or hardware/electricity estimate."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Rejection review. The event is classified as a collision, which is covered under the policy. However, the geography assessment indicates the incident occurred outside the permitted geography, which is an exclusion under the policy. This triggers a rejection review for the claim.",
+        "confidence_level": "High",
+        "confidence_score": 3,
+        "confidence_rationale": "The coverage assessment is clear based on the policy's exclusion for events occurring outside permitted geography. The structured assessment confirms this exclusion, and no conflicting information is present in the findings. The absence of a narrative assessment does not affect the structured determination, which is sufficient for a high confidence level in the coverage ruling."
+      }
+    }
+  ]
+}

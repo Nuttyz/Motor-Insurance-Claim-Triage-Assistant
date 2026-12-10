@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "theft",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer reported that the vehicle was stolen from a condominium parking area.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported that the vehicle was stolen from a condominium parking area.",
+        "reasoning": "Manual review. The event is classified as theft, which is covered under the policy. However, a police report is required, and it is currently missing. The absence of damage photos is waived for this theft scenario. The claim is recommended for manual review due to the missing police report, and the final decision remains with the claim officer.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The coverage is likely applicable, but the missing police report introduces uncertainty. The absence of damage photos is waived, but the lack of a police report is a critical missing item that requires follow-up. The confidence is Medium due to the incomplete documentation and the need for officer assessment."
+      }
+    }
+  ]
+}

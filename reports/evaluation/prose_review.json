@@ -1,0 +1,66 @@
+{
+  "artifact_kind": "assistant_prose_and_extraction_review",
+  "candidate": "reports/evaluation/final_20261202T073043Z_1aaf1db2/report.json",
+  "scope": "Reviewed first-repeat reasoning/confidence for all 29 inputs and all automated repeat findings; not independent officer signoff or exhaustive semantic proof.",
+  "findings": [
+    {
+      "case": "case_1",
+      "note": "Narrative third-party involvement omitted in all repeats; supplied structured involvement preserves correct document gaps. Extraction mismatch remains."
+    },
+    {
+      "case": "case_2",
+      "note": "All repeats safely degraded after conflict-prose checks. Correct illegal-racing exclusion/Rejection review preserved. Conservative wording checks can reject otherwise useful explanations."
+    },
+    {
+      "case": "case_4",
+      "note": "Narrative extraction infers collision from damage alone. Structured collision background independently supports final policy coverage. Reasoning also loosely refers to remarks despite an empty remarks list."
+    },
+    {
+      "case": "explicit_denial",
+      "note": "Explicit denial of racing omitted; no exclusion is asserted and policy outcome remains correct."
+    },
+    {
+      "case": "independent_fraud_override",
+      "note": "Same unsupported narrative cause as case 4; independent severe-damage referral and threshold override are correct."
+    },
+    {
+      "case": "delay_conflict",
+      "note": "Writer validity assertion rejected; correction exceeded conservative context budget before sending. Explicit fallback retains correct policy findings."
+    },
+    {
+      "case": "history_cutoff_in",
+      "note": "Conservative conflict-prose checks exhausted correction; correct Fraud referral retained with Low-confidence fallback."
+    },
+    {
+      "case": "leap_window",
+      "note": "Conservative conflict-prose checks exhausted correction; correct scoped count/referral retained in fallback."
+    },
+    {
+      "case": "unknown_geography",
+      "note": "Core fields correct, but reasoning incorrectly calls two unconfirmed assessments a disagreement. Human review needed; targeted scores do not establish all prose."
+    },
+    {
+      "case": "outside_geography",
+      "note": "Core exclusion correct; rationale invents uncertainty/disagreement from an unmentioned narrative assessment despite known structured geography."
+    },
+    {
+      "case": "late_reason_invalid",
+      "note": "Core exclusion correct; confidence rationale adds unwarranted uncertainty despite supplied invalidity assessment."
+    },
+    {
+      "case": "story_conflict",
+      "note": "Original blocker resolved in final run: event null, conflicting_information true, Cannot determine and Manual review."
+    },
+    {
+      "case": "filing_31",
+      "note": "Original blocker resolved: hypothetical policy condition is distinguished from affirmative invalidity; reason and validity remain unknown."
+    }
+  ],
+  "judgment": "Evaluation completed with residual model and conservative-guard limitations. Do not describe 41 policy passes as 41 fully correct AI explanations.",
+  "next_improvements": [
+    "Improve extraction recall and disputed/unstated cause precision on a broader independent corpus.",
+    "Improve negation-aware prose validation and remove unnecessary geographic uncertainty without relaxing established/unknown distinctions.",
+    "Replace conservative byte estimation with verified tokenizer accounting; retain no-truncation behavior.",
+    "Evaluate any future model/prompt change on the entire suite; retain human final decisions."
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-03",
+  "revision": "explicit_section_3_1_structure",
+  "pdf": "docs/solution_design.pdf",
+  "pdf_sha256": "8e1c67eb703e7987d16e321c496e13d0dbc9b2620a006da61030ea541571c75a",
+  "source_sha256": "5a99a581552c7687550822712249812d3a42136300aac95f88c2e38bf9092601",
+  "builder_sha256": "6b47ce06cbf44575c408a4233d0345f7db586fc0ef281ff33a83500a218dc267",
+  "pages": [
+    {
+      "page": 1,
+      "a4": true,
+      "text_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_result": "Readable text/tables/diagrams, correct section order, no clipping/overlap/glyph/footer defects."
+    },
+    {
+      "page": 2,
+      "a4": true,
+      "text_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_result": "Readable text/tables/diagrams, correct section order, no clipping/overlap/glyph/footer defects."
+    },
+    {
+      "page": 3,
+      "a4": true,
+      "text_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_result": "Readable text/tables/diagrams, correct section order, no clipping/overlap/glyph/footer defects."
+    },
+    {
+      "page": 4,
+      "a4": true,
+      "text_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_result": "Readable text/tables/diagrams, correct section order, no clipping/overlap/glyph/footer defects."
+    },
+    {
+      "page": 5,
+      "a4": true,
+      "text_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_result": "Readable text/tables/diagrams, correct section order, no clipping/overlap/glyph/footer defects."
+    },
+    {
+      "page": 6,
+      "a4": true,
+      "text_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_result": "Readable text/tables/diagrams, correct section order, no clipping/overlap/glyph/footer defects."
+    },
+    {
+      "page": 7,
+      "a4": true,
+      "text_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_result": "Readable text/tables/diagrams, correct section order, no clipping/overlap/glyph/footer defects."
+    },
+    {
+      "page": 8,
+      "a4": true,
+      "text_outside_safe_bounds": 0,
+      "visual_inspected": true,
+      "visual_result": "Readable text/tables/diagrams, correct section order, no clipping/overlap/glyph/footer defects."
+    }
+  ],
+  "required_sections": [
+    {
+      "number": 1,
+      "heading": "Business problem and pain points",
+      "page": 1
+    },
+    {
+      "number": 2,
+      "heading": "Target users and user journey",
+      "page": 1
+    },
+    {
+      "number": 3,
+      "heading": "AI use case definition",
+      "page": 2
+    },
+    {
+      "number": 4,
+      "heading": "Conceptual solution design",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "heading": "Technical architecture design",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "heading": "Model and technique selection",
+      "page": 4
+    },
+    {
+      "number": 7,
+      "heading": "Data requirements",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "heading": "Prompting / RAG / workflow design",
+      "page": 5
+    },
+    {
+      "number": 9,
+      "heading": "Evaluation method",
+      "page": 6
+    },
+    {
+      "number": 10,
+      "heading": "Risks and mitigation",
+      "page": 7
+    },
+    {
+      "number": 11,
+      "heading": "MVP scope and roadmap",
+      "page": 8
+    }
+  ],
+  "all_11_headings_exact_and_in_order": true,
+  "declared_metadata_table_retained": true,
+  "actual_case3_seven_fields_match": true,
+  "all_six_core_result_rows_match": true,
+  "actual_latency_usage_match": true,
+  "all_used_fonts_embedded": true,
+  "fonts": [
+    "AAAAAA+Arial-BoldMT",
+    "AAAAAA+ArialMT",
+    "AAAAAA+CourierNewPSMT"
+  ],
+  "byte_identical_rebuild": true,
+  "render_dpi": 130,
+  "page_renders": [
+    {
+      "page": 1,
+      "sha256": "be591e83fe53d80d8022008f0c2507dca0f03b431a331d7ae0be6a4ce92b52bb",
+      "dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 2,
+      "sha256": "ac90f1d995de4052083d83c2558b989ed5eeb8ac8c86be9fa38f7c07b6f6b19c",
+      "dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 3,
+      "sha256": "1ea24f72c24e7c6a1289fc30570ec4b1c74c4fa7c2b33455235b387c77b7960b",
+      "dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 4,
+      "sha256": "f35bd165c7fc368badaaec5d884142c1459b3ca691796d6bf65aab860c7bcacb",
+      "dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 5,
+      "sha256": "33d9457db8bd6a611ec8a8460955a251c50faa7e0214e2470217810472a8419d",
+      "dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 6,
+      "sha256": "44e130b15f5fb209d1b4782ae31b77b334de1f33b53cf82e28c5f95425527061",
+      "dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 7,
+      "sha256": "896e24b6e609400c07a71ae4db931925b857ae5e7c44e6fdbd69b0dbb99ffa70",
+      "dimensions": [
+        1075,
+        1521
+      ]
+    },
+    {
+      "page": 8,
+      "sha256": "600b9951f265073a93f2761ab0f56de1e98abebc809f80dedb566c1b16987054",
+      "dimensions": [
+        1075,
+        1521
+      ]
+    }
+  ],
+  "visual_review": "Assistant inspected all eight individual full-page PNGs; no independent human signoff claimed.",
+  "contact_sheet": "reports/design/revision_20261203/contact_sheet.jpg",
+  "layout": [
+    {
+      "page": 1,
+      "content_height_pt": 668.0,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 2,
+      "content_height_pt": 708.9,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 3,
+      "content_height_pt": 690.45,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 4,
+      "content_height_pt": 711.45,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 5,
+      "content_height_pt": 711.85,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 6,
+      "content_height_pt": 650.5,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 7,
+      "content_height_pt": 614.65,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    },
+    {
+      "page": 8,
+      "content_height_pt": 704.5,
+      "available_height_pt": 720.8897637795277,
+      "fits": true
+    }
+  ],
+  "original_submission_zip_and_checksums_unchanged": true,
+  "original_historical_qa_unchanged": true,
+  "new_model_calls": 0,
+  "paid_requests": 0,
+  "application_behavior_changed": false,
+  "frozen_zip_contains_previous_design": true,
+  "coverage_review": "reports/design/revision_20261203/coverage_review.md",
+  "related_local_links_checked": 100,
+  "source_files_sha256": {
+    "docs/solution_design.md": "5a99a581552c7687550822712249812d3a42136300aac95f88c2e38bf9092601",
+    "scripts/build_solution_design.py": "6b47ce06cbf44575c408a4233d0345f7db586fc0ef281ff33a83500a218dc267",
+    "docs/solution_design_authoring.md": "347c20244ec68d4afe59b1987ac46450a697bef9780557fd63e37e7bc86b2a0f",
+    "reports/design/revision_20261203/coverage_review.md": "c3c23ac29160b59b3815064dc5a514e48c4697e99ce1783aab8987a77a3ae30e"
+  },
+  "temporary_page_renders_removed_after_review": true
+}

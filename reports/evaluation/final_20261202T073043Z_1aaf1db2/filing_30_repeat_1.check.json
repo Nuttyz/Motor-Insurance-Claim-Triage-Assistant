@@ -1,0 +1,45 @@
+{
+  "case_id": "filing_30",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "9be052d8dcd959ee1b5dd6916526e1566efb6913159600733c2f2687aa5686c0",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": "collision",
+    "observed_event": "collision",
+    "expected_observations": {},
+    "observed_observations": {},
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Standard processing",
+  "confidence": "High",
+  "run_id": "99d3c355-e160-465f-a0ec-83c22b919b3c",
+  "latency_ms": 16003.718833002495,
+  "generation_requests": 3,
+  "usage": {
+    "input_tokens": 7896,
+    "output_tokens": 400,
+    "total_tokens": 8296
+  },
+  "corrections": 1,
+  "issues": [
+    [
+      "invented_conflict"
+    ]
+  ],
+  "run_file": "filing_30_repeat_1.run.json",
+  "input_file": "filing_30_repeat_1.input.json",
+  "drafts_file": "filing_30_repeat_1.drafts.json"
+}

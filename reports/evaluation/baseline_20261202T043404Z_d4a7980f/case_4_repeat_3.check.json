@@ -1,0 +1,50 @@
+{
+  "case_id": "case_4",
+  "cohort": "core",
+  "repeat": 3,
+  "threshold": 3,
+  "canonical_input_sha256": "bd5ccff0996ea36ba59de15e7bc4c28ef48953d26637fe780416008581ab5a02",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": false,
+    "expected_event": null,
+    "observed_event": "collision",
+    "expected_observations": {
+      "severe_damage": true
+    },
+    "observed_observations": {
+      "outside_permitted_geography": false,
+      "third_party_involved": false,
+      "severe_damage": true
+    },
+    "completed": true,
+    "targeted_pass": false,
+    "note": "Targeted checks are not a general semantic truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Fraud review",
+  "confidence": "Medium",
+  "run_id": "c71ff451-4657-4eed-a7ab-e8cd448e4604",
+  "latency_ms": 16505.86449999537,
+  "generation_requests": 3,
+  "usage": {
+    "input_tokens": 8178,
+    "output_tokens": 517,
+    "total_tokens": 8695
+  },
+  "corrections": 1,
+  "issues": [
+    [
+      "history_count_mismatch"
+    ]
+  ],
+  "run_file": "case_4_repeat_3.run.json",
+  "input_file": "case_4_repeat_3.input.json"
+}

@@ -1,0 +1,32 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "A tree fell onto the parked vehicle, causing a collision.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "A tree fell onto the parked vehicle, causing a collision.",
+        "reasoning": "Manual review. The incident is classified as an accidental collision, which is covered under COV-01. However, geographic coverage remains unconfirmed, and the structured and narrative assessments for outside-permitted-coverage are both null. This creates an input-source disagreement, and the potential geographic exclusion is flagged. The claim requires further verification of geographic scope to determine if the exclusion applies.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The coverage is possibly applicable, but the geographic scope is unverified. The absence of a confirmed geographic assessment introduces uncertainty, leading to a Medium confidence level. The claim requires officer review to resolve the geographic coverage issue before a final determination can be made."
+      }
+    }
+  ]
+}

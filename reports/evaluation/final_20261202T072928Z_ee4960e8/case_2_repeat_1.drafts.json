@@ -1,0 +1,55 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": "collision",
+        "event_evidence": [
+          {
+            "source_pointer": "/claim_description",
+            "quote": "The customer crashed while participating in an illegal street race.",
+            "start": null,
+            "end": null
+          }
+        ],
+        "observations": [
+          {
+            "name": "illegal_racing",
+            "value": false,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer crashed while participating in an illegal street race.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported a collision incident during an illegal street race.",
+        "reasoning": "Standard processing. The event is classified as an accidental collision, which is covered under the policy. However, the involvement in an illegal street race may raise concerns regarding the exclusion for illegal racing. The initial coverage assessment is 'Likely covered,' but the exclusion for illegal racing (EXC-02) may apply. Further review is required to determine if the activity falls under the exclusion.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The event is clearly a collision, which is covered. However, the involvement in an illegal street race introduces uncertainty regarding the exclusion. The policy does not explicitly cover illegal racing, and the exclusion applies to damage caused from such activities. The absence of a clear determination on whether the activity constitutes illegal racing necessitates a Medium confidence level due to the potential exclusion risk."
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer crashed while participating in an illegal street race.",
+        "reasoning": "Standard processing. The event is classified as an accidental collision, which is covered under COV-01. However, the involvement in an illegal street race may trigger exclusion EXC-02 (illegal racing). The policy does not explicitly cover damage caused by illegal racing, and this requires further assessment. The initial coverage assessment is 'Likely covered,' but the exclusion may apply if the illegal racing is confirmed.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The event is clearly an accidental collision, which is covered. However, the involvement in illegal racing is a potential exclusion. The policy does not explicitly cover such scenarios, and the exclusion requires confirmation. The absence of a clear policy reference for illegal racing in the initial assessment leads to a medium confidence level in the coverage determination. Further review is needed to confirm whether the exclusion applies in this case."
+      }
+    }
+  ]
+}

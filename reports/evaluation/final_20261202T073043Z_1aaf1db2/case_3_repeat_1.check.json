@@ -1,0 +1,41 @@
+{
+  "case_id": "case_3",
+  "cohort": "core",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "04a95566e53f74a1df7930d8c4c98390c8bb0d5877bd2892a9aeb62b27b58806",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": "theft",
+    "observed_event": "theft",
+    "expected_observations": {},
+    "observed_observations": {},
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Manual review",
+  "confidence": "Medium",
+  "run_id": "13462b95-9381-466d-a2a9-b859e07411be",
+  "latency_ms": 12946.439332998125,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 5285,
+    "output_tokens": 310,
+    "total_tokens": 5595
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "case_3_repeat_1.run.json",
+  "input_file": "case_3_repeat_1.input.json",
+  "drafts_file": "case_3_repeat_1.drafts.json"
+}

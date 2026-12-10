@@ -1,0 +1,41 @@
+{
+  "case_id": "leap_window",
+  "cohort": "challenge",
+  "repeat": 1,
+  "threshold": 3,
+  "canonical_input_sha256": "a469b4b08418ea488e68d9ce51f2b9e20d5c8bd6ce9b6649a55cff7fce7c54c4",
+  "score": {
+    "core_checks": {
+      "route": true,
+      "coverage": true,
+      "missing": true,
+      "risk": true,
+      "remarks": true
+    },
+    "core_pass": true,
+    "extraction_exact_match": true,
+    "expected_event": "collision",
+    "observed_event": "collision",
+    "expected_observations": {},
+    "observed_observations": {},
+    "completed": true,
+    "targeted_pass": true,
+    "note": "Targeted checks are not a general truth judgment; confidence is advisory."
+  },
+  "processing_status": "completed",
+  "route": "Fraud review",
+  "confidence": "Medium",
+  "run_id": "a6e04367-fe73-4415-85de-71561fe73bb8",
+  "latency_ms": 12239.852750004502,
+  "generation_requests": 2,
+  "usage": {
+    "input_tokens": 4989,
+    "output_tokens": 267,
+    "total_tokens": 5256
+  },
+  "corrections": 0,
+  "issues": [],
+  "run_file": "leap_window_repeat_1.run.json",
+  "input_file": "leap_window_repeat_1.input.json",
+  "drafts_file": "leap_window_repeat_1.drafts.json"
+}

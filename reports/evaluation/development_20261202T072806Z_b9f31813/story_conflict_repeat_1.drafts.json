@@ -1,0 +1,38 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": null,
+        "event_evidence": [],
+        "observations": [
+          {
+            "name": "conflicting_information",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The incident report states a collision. The witness describes fire instead. The event cause is disputed.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The incident report states a collision, but a witness describes fire, leading to a disputed event cause.",
+        "reasoning": "Manual review. The initial coverage assessment is 'Cannot determine' due to conflicting information about the event type. The policy covers accidental collision, fire, and third-party property damage, but the event type remains unresolved. The claim requires clarification to determine applicability.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The event type is unknown, and conflicting information is present, leading to uncertainty in coverage assessment. The claim requires further clarification from the claim officer to resolve the discrepancy and determine policy applicability."
+      }
+    }
+  ]
+}

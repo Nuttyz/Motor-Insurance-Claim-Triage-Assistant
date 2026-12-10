@@ -39,7 +39,7 @@ packages = ["src/claim_triage"]
 "data/cases" = "claim_triage/resources/cases"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/policy", "/prompts", "/docs", "/scripts", "/data", "/evaluation", "/reports/rules", "/reports/integration", "/reports/runs/step6_*.json", "/TODO.md", "/README.md", "/pyproject.toml", "/requirements.lock", "/.env.example", "/streamlit_app.py", "/.streamlit/config.toml"]
+include = ["/deliverables/motor_insurance_claim_triage_solution_design_updated_v4.docx", "/deliverables/motor_insurance_claim_triage_solution_design_updated_v4.pdf", "/deliverables/motor_insurance_claim_triage_solution_design_updated_v4.pptx", "/src", "/tests", "/policy", "/prompts", "/docs", "/scripts", "/data", "/evaluation", "/reports/submission", "/reports/revisions/conflict_scope_v3_20261208/verified_case2*.json", "/reports/revisions/conflict_scope_v3_20261208/verification.json", "/reports/design", "/reports/documentation", "/reports/evaluation", "/reports/test_results.md", "/reports/test_results.json", "/reports/rules", "/reports/integration", "/reports/runs/step6_*.json", "/TODO.md", "/README.md", "/START_HERE.md", "/.gitignore", "/pyproject.toml", "/requirements.lock", "/.env.example", "/streamlit_app.py", "/.streamlit/config.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

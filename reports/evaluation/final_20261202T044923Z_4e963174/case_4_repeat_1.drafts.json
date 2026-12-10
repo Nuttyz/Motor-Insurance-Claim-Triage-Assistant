@@ -1,0 +1,38 @@
+{
+  "catalog_synthetic_data_only": true,
+  "may_include_rejected_drafts": true,
+  "note": "Diagnostic drafts, not final output. Check call acceptance.",
+  "drafts": [
+    {
+      "type": "InterpretationDraft",
+      "parsed_value": {
+        "event_type": null,
+        "event_evidence": [],
+        "observations": [
+          {
+            "name": "severe_damage",
+            "value": true,
+            "evidence": [
+              {
+                "source_pointer": "/claim_description",
+                "quote": "The customer reported severe front-end damage but provided only one unclear photo.",
+                "start": null,
+                "end": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "WritingDraft",
+      "parsed_value": {
+        "claim_summary": "The customer reported severe front-end damage but provided only one unclear photo.",
+        "reasoning": "Fraud review. The claim is likely covered under accidental collision (COV-01). However, the severity of the damage is not adequately supported by the submitted evidence, which includes only one unclear photo. Additionally, the customer has 4 prior claims within the 12-month window, exceeding the threshold of 3, which triggers a repeated claims risk flag. These factors necessitate a fraud review.",
+        "confidence_level": "Medium",
+        "confidence_score": 2,
+        "confidence_rationale": "The initial coverage assessment is clear, but the evidence for severe damage is inadequate, and the repeated claims flag introduces uncertainty. These factors justify a Medium confidence level in the assessment, as the outcome depends on further human review and clarification of the evidence provided."
+      }
+    }
+  ]
+}
