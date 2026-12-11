@@ -132,11 +132,10 @@ def package(source, output):
                 raise ValueError("Duplicate source entry")
             payload[name] = archive.extractfile(member).read()
     inspect_payload(payload)
-    for extension in (".pdf", ".docx", ".pptx"):
-        if DESIGN + extension not in payload:
-            raise ValueError(f"Missing submission design file: {DESIGN}{extension}")
+    if "docs/solution_design.pdf" not in payload:
+        raise ValueError("Missing repository design reference: docs/solution_design.pdf")
     release_date = date.today()
-    payload["solution_design.pdf"] = payload[DESIGN + ".pdf"]
+    payload["solution_design.pdf"] = payload["docs/solution_design.pdf"]
     manifest = {
         "artifact_kind": "assignment_submission_manifest",
         "date": release_date.isoformat(),
@@ -145,7 +144,7 @@ def package(source, output):
         "source_archive_sha256": digest(source.read_bytes()),
         "payload_file_count": len(payload),
         "manifest_excludes_itself": True,
-        "design_alias": {"solution_design.pdf": DESIGN + ".pdf"},
+        "design_alias": {"solution_design.pdf": "docs/solution_design.pdf"},
         "payload_sha256": {name: digest(body) for name, body in sorted(payload.items())},
         "scope": "Local preparation only; no external submission or publication",
     }

@@ -20,6 +20,9 @@ build/
 # Temporary authoring files
 /tmp/
 
+# Design files shared separately by email
+/deliverables/
+
 # Local audit output is not automatically submission evidence.
 logs/
 reports/local/

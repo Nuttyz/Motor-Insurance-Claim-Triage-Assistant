@@ -53,7 +53,7 @@ reports/
   evaluation/                  Saved model inputs, outputs, checks and v8 case review
   test_results.md              December 2 benchmark and retrospective assessment
 docs/                          Operating guides, assumptions and limitations
-deliverables/                  Solution design document, presentation and PDF
+deliverables/                  Local design files shared separately by email (not in Git)
 scripts/                       Ollama startup and submission packaging
 pyproject.toml                 Dependencies, entry points and build settings
 requirements.lock              Pinned dependencies for the verified environment
@@ -186,6 +186,6 @@ Use the supplied `.env.example` to select local inference. A CLI threshold overr
 
 ## Repository contents
 
-The repository includes the prototype, tests, versioned prompts, saved evaluation evidence and solution designs. Start with the [reviewer guide](START_HERE.md), then follow [installation](#install-and-configure) from your local checkout.
+The repository includes the prototype, tests, versioned prompts and saved evaluation evidence. The Word design document, evaluation appendix and PowerPoint presentation are shared separately by email. Start with the [reviewer guide](START_HERE.md), then follow [installation](#install-and-configure) from your local checkout.
 
-The primary v4 design PDF has 11 pages, with evaluation detail on pages 9–11. The earlier design PDF has eight pages. [Primary v4 PDF](deliverables/motor_insurance_claim_triage_solution_design_updated_v4.pdf) · [Earlier design PDF](docs/solution_design.pdf)
+The current Word design document has eight pages, with detailed case review and the rubric in a separate appendix. The [earlier eight-page design PDF](docs/solution_design.pdf) remains in the repository as historical context.

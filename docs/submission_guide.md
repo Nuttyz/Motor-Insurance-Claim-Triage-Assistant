@@ -4,7 +4,7 @@
 
 Start with the [five v8 assessments and Standard-processing comparison](../reports/evaluation/v8_core_review_2026-12-09.md). Review the actual outputs beside the inputs, especially the missing case-4 risk flag. The [limitations summary](limitations.md) distinguishes confirmed findings from questions for a broader evaluation. The adjacent release checksum and verification record identify the packaged bytes and checks performed on the extracted copy.
 
-The [v4 design document](../deliverables/motor_insurance_claim_triage_solution_design_updated_v4.docx), [presentation](../deliverables/motor_insurance_claim_triage_solution_design_updated_v4.pptx) and [PDF](../deliverables/motor_insurance_claim_triage_solution_design_updated_v4.pdf) are the design deliverables in this package. The records below retain the earlier submission history.
+The current Word design document, separate evaluation appendix and PowerPoint presentation are sent by email. They are excluded from the GitHub repository. The records below retain the earlier submission history.
 
 ## Find the evidence
 
