@@ -55,6 +55,6 @@ limits instead of repeating each code statement. Internal rule helpers can
 stay brief because `evaluate_claim` is the policy entry point. When changing a
 function's contract, update its docstring in the same change.
 
-For a concrete example of `claim`, `facts`, `result`, and final output, compare
-the [saved theft input](../reports/evaluation/final_20261209T155433Z_745a472f/case_3_repeat_1.input.json)
-with its [saved run](../reports/evaluation/final_20261209T155433Z_745a472f/case_3_repeat_1.run.json).
+For a short worked example of `claim`, `facts`, `result`, final output, and
+`_triage`, read the [Case 3 walkthrough](triage_walkthrough.md). Its excerpts
+link to the complete saved input and run.
